@@ -1,8 +1,9 @@
 ---
 title: "📘 🧮 Por que 0! = 1?"
-description: "Exploramos **10 justificativas distintas** para o valor de $0!$."
+description: "Dez abordagens para compreender por que o fatorial de zero é igual a um, da análise combinatória à função gama e à computação."
 author: 'Blog do Marcellini -- Apresentação adaptada de slides em LaTeX Beamer'
 date: 2025-06-22
+date-modified: 2026-12-02
 lang: pt-BR
 format:
   html:
@@ -32,13 +33,25 @@ execute:
 
 # 📘 🧮 Por que 0! = 1?
 
-Nesta publicação exploramos **10 justificativas distintas** para o valor de $0!$. Cada seção abaixo foi adaptada de uma apresentação original em LaTeX Beamer e mantém o espírito didático com fórmulas matemáticas e exemplos.
+Nesta publicação exploramos **10 abordagens** para compreender por que $0!=1$. O texto foi adaptado de uma apresentação original em LaTeX Beamer e mantém o espírito didático, com fórmulas matemáticas e exemplos.
+
+Para um inteiro positivo $n$, o fatorial é definido pelo produto
+
+$$
+n!=1\cdot 2\cdots n.
+$$
+
+Como estender essa definição ao inteiro zero? O valor $0!=1$ não é uma escolha arbitrária: é a extensão natural que preserva as propriedades fundamentais do fatorial.
+
+::: {.callout-note appearance="simple"}
+As dez abordagens não constituem dez demonstrações independentes. Algumas fundamentam a definição, outras mostram sua compatibilidade com identidades matemáticas, e a última ilustra sua adoção em sistemas computacionais.
+:::
 
 ---
 
 ## 🧠 Forma 1: Interpretação Combinatória
 
-O fatorial $n!$ representa o número de maneiras de organizar $n$ elementos distintos.
+O fatorial $n!$ representa o número de maneiras de ordenar $n$ elementos distintos. Uma permutação de um conjunto pode também ser entendida como uma bijeção desse conjunto em si mesmo.
 
 - Para $n = 3$: $3! = 6$ permutações  
 - Para $n = 2$: $2! = 2$ permutações  
@@ -46,12 +59,10 @@ O fatorial $n!$ representa o número de maneiras de organizar $n$ elementos dist
 - Para $n = 0$: **Quantas permutações do conjunto vazio?**
 
 
-Resposta: 
+Há exatamente uma bijeção $\varnothing\to\varnothing$: a função vazia. Equivalentemente, há exatamente uma sequência de comprimento zero, a sequência vazia. Não se deve confundir a ausência de elementos com a ausência de maneiras de ordená-los.
+
 $$
-\boxed{1 \text{ permutação (o conjunto vazio em si)}}
-$$
-$$
-\Rightarrow \boxed{0! = 1}
+\boxed{0!=1}
 $$
 
 ---
@@ -61,17 +72,19 @@ $$
 ::: {.columns}
 ::: {.column width="60%"}
 
-O fatorial $n!$ representa o número de permutações de $n$ elementos.
+As sequências ordenadas tornam visível a interpretação combinatória.
 
-**Exemplo: permutações de $\{a, b\}$**
+**Exemplo: ordenações de conjuntos com dois, um e zero elementos**
 
 $$
 \begin{aligned}
-2! &= 2: \{a,b\}, \{b,a\} \\\\
-1! &= 1: \{a\} \\\\
-0! &= 1: \{\,\} \text{ (conjunto vazio)}
+2! &= 2: \quad (a,b),\ (b,a),\\
+1! &= 1: \quad (a),\\
+0! &= 1: \quad ().
 \end{aligned}
 $$
+
+Os parênteses representam sequências ordenadas; $()$ denota a sequência vazia.
 
 :::
 
@@ -94,19 +107,19 @@ $$
 
 ## 🔁 Forma 2: Definição Recursiva
 
-A função fatorial é definida recursivamente:
+Para inteiros positivos, o fatorial satisfaz a relação recursiva. Queremos que ela continue válida também quando $n=1$:
 
 $$
-n! = n \cdot (n - 1)!, \quad \text{com } 1! = 1
+n! = n \cdot (n - 1)!, \quad n\geq 1,\quad 1! = 1
 $$
 
-Aplicando a definição para $n = 1$:
+Exigindo a validade da relação para $n = 1$:
 
 $$
 1! = 1 \cdot 0! \Rightarrow 1 = 1 \cdot 0! \Rightarrow \boxed{0! = 1}
 $$
 
-Essa definição é essencial para que a função fatorial seja válida a partir de $n = 1$ em diante.
+Assim, a definição recursiva usual em todos os inteiros não negativos toma $0!=1$ como caso inicial e aplica a relação para $n\geq 1$.
 
 ---
 
@@ -121,31 +134,38 @@ Essa definição é essencial para que a função fatorial seja válida a partir
 - $1! = 1 \cdot 0! \Rightarrow 0! = 1$
 
 <div style="text-align:center; margin-top: 1rem;">
-$\boxed{0! = 1}$ é necessário para que a recursão “termine” corretamente.
+$\boxed{0! = 1}$ é o caso inicial que permite aplicar a recursão até zero.
 </div>
 
 ---
 
 ## 🔢 Forma 3: Coeficiente Binomial
 
-Usamos a fórmula do coeficiente binomial:
+O coeficiente binomial $\binom{n}{k}$ conta os subconjuntos de $k$ elementos de um conjunto de $n$ elementos, para inteiros $0\leq k\leq n$.
+
+A fórmula fatorial, inicialmente considerada para $0<k<n$, é
 
 $$
-\binom{n}{k} = \frac{n!}{k!(n-k)!}
+\binom{n}{k}=\frac{n!}{k!(n-k)!}.
 $$
 
-Caso especial:
+Existe exatamente um subconjunto de zero elementos de um conjunto unitário: o conjunto vazio. Portanto, pela interpretação combinatória, $\binom{1}{0}=1$.
+
+Para que a fórmula continue válida nesse caso, o denominador deve ser não nulo e
 
 $$
-\binom{0}{0} = \frac{0!}{0! \cdot 0!}
-\Rightarrow 1 = \frac{0!}{(0!)^2}
-\Rightarrow (0!)^2 = 0!
-$$
-$$
-\Rightarrow \boxed{0! = 1}
+\binom{1}{0}
+=\frac{1!}{0!\,1!}
+=\frac{1}{0!}=1.
 $$
 
-Isso garante que as fórmulas da análise combinatória continuem válidas para $n = 0$.
+Consequentemente,
+
+$$
+\boxed{0!=1}.
+$$
+
+Com esse valor, a fórmula também fornece $\binom{0}{0}=1$, como exige a contagem dos subconjuntos do conjunto vazio.
 
 ---
 
@@ -160,73 +180,72 @@ Isso garante que as fórmulas da análise combinatória continuem válidas para 
 
 ## 🧬 Forma 4: Função Gama
 
-A função gama é uma generalização do fatorial para números reais e complexos:
+A função gama permite estender o fatorial a argumentos não inteiros. Para um número complexo $z$ com $\operatorname{Re}(z)>0$, ela é definida pela integral convergente
 
 $$
-\Gamma(n) = \int_0^{\infty} x^{n-1} e^{-x} \, dx, \quad \text{para } n > 0
+\Gamma(z)=\int_0^\infty t^{z-1}e^{-t}\,dt.
 $$
 
-Ela satisfaz a relação:
+Para $t>0$, entende-se $t^{z-1}=\exp((z-1)\log t)$, com $\log t$ real. Para os argumentos reais positivos que utilizaremos aqui, a integral é uma integral imprópria usual.
+
+A relação funcional $\Gamma(x+1)=x\Gamma(x)$, para $x>0$, permite obter $\Gamma(n+1)=n!$ para todo inteiro positivo $n$.
+
+Se estendermos o fatorial por $F(x)=\Gamma(x+1)$, então, no ponto $x=0$,
 
 $$
-\Gamma(n+1) = n! \quad \text{quando } n \in \mathbb{N}
+\begin{aligned}
+F(0)=\Gamma(1)
+&=\int_0^\infty e^{-t}\,dt\\
+&=\lim_{b\to\infty}[-e^{-t}]_0^b\\
+&=1.
+\end{aligned}
 $$
 
-Portanto:
-
-$$
-0! = \Gamma(1) = \int_0^{\infty} e^{-x} \, dx = \left[ -e^{-x} \right]_0^{\infty} =
-$$ 
-$$
-= 0 - (-1) = 1
-$$
-
-<div style="text-align:center; margin-top: 1rem;">
-<em>Assim, a definição de $0! = 1$ é coerente com a função gama.</em>
-</div>
+Portanto, essa extensão fornece precisamente $\boxed{0!=1}$.
 
 ---
 
 ### 🧠 Demonstração de $\Gamma(n+1) = n!$
 
-**1. Definição da função gama:**
+Para inteiros positivos, podemos demonstrar a identidade sem pressupor o valor de $0!$.
+
+**1. Relação funcional:**
 
 $$
-\Gamma(x) = \int_0^{\infty} t^{x-1} e^{-t} \, dt
+\Gamma(x+1)=x\Gamma(x),\qquad x>0.
 $$
 
-**2. Propriedade fundamental:**
+**2. Base da indução ($n=1$):**
+
+Como $\Gamma(1)=1$, temos
 
 $$
-\Gamma(x+1) = x \cdot \Gamma(x)
+\Gamma(2)=1\cdot\Gamma(1)=1=1!.
 $$
 
-**3. Base da indução:**  
-$\Gamma(1) = \int_0^{\infty} e^{-t} \, dt = 1 = 0!$
+**3. Passo indutivo:**
 
-**4. Passo indutivo:**  
-Suponha que $\Gamma(k+1) = k!$. Então:
+Suponha que $\Gamma(k+1)=k!$ para algum inteiro $k\geq 1$. Então
 
 $$
-\Gamma(k+2) = (k+1) \cdot \Gamma(k+1) =
-$$
-$$
-= (k+1) \cdot k! = (k+1)!
+\begin{aligned}
+\Gamma(k+2)&=(k+1)\Gamma(k+1)\\
+&=(k+1)k!\\
+&=(k+1)!.
+\end{aligned}
 $$
 
----
-
-**Conclusão:**
+Logo, $\Gamma(n+1)=n!$ para todo inteiro positivo $n$. Com a extensão $0!:=\Gamma(1)=1$, a identidade passa a valer também para $n=0$:
 
 $$
-\boxed{\Gamma(n+1) = n! \quad \text{para todo } n \in \mathbb{N}}
+\boxed{\Gamma(n+1)=n!,\qquad n\in\mathbb{Z}_{\geq 0}.}
 $$
 
 ---
 
 ### 📐 Prova da Propriedade $\Gamma(x+1) = x \cdot \Gamma(x)$
 
-**Objetivo:** Mostrar que
+**Objetivo:** Mostrar, para todo real $x>0$, que
 
 $$
 \Gamma(x+1) = x \cdot \Gamma(x)
@@ -244,7 +263,7 @@ $$
 \int u \, dv = uv - \int v \, du
 $$
 
-Aplicando integração por partes:
+Aplicamos a integração por partes primeiro em um intervalo finito $[a,b]$, com $0<a<b$:
 
 - Seja $u = t^x \Rightarrow du = x t^{x-1} \, dt$
 - Seja $dv = e^{-t} \, dt \Rightarrow v = -e^{-t}$
@@ -254,8 +273,12 @@ Aplicando integração por partes:
 **Aplicando a fórmula:**
 
 $$
-\Gamma(x+1) = -t^x e^{-t} \Big|_0^\infty + \int_0^{\infty} x t^{x-1} e^{-t} \, dt
+\int_a^b t^x e^{-t}\,dt
+=[-t^x e^{-t}]_a^b
++x\int_a^b t^{x-1}e^{-t}\,dt.
 $$
+
+Passamos aos limites $a\to 0^+$ e $b\to\infty$. As integrais convergem: perto de zero, a potência $t^{x-1}$ é integrável para $x>0$; no infinito, a exponencial garante a convergência.
 
 **Analisando o primeiro termo:**
 
@@ -299,7 +322,13 @@ $$
 \frac{t^x}{e^t} \to 0
 $$
 
-pois a exponencial domina qualquer potência.
+pois
+
+$$
+t^xe^{-t}=\exp(x\log t-t)
+$$
+
+e $x\log t-t=t(x\log t/t-1)\to-\infty$, já que $\log t/t\to0$.
 
 Portanto:
 
@@ -341,7 +370,7 @@ $$
 
 ![](../../images/figura5.png){width=80% fig-align="center"}
 
-*O gráfico mostra que $\Gamma(x)$ é contínua e satisfaz $\Gamma(1) = 1$, logo $0! = 1$.*
+*O gráfico ilustra a continuidade de $\Gamma(x)$ para $x>0$ e o valor $\Gamma(1)=1$.*
 
 ---
 
@@ -349,137 +378,163 @@ $$
 
 ![](../../images/figura6.png){width=80% fig-align="center"}
 
-*O gráfico destaca que $\Gamma(1) = 1$, o que justifica que $0! = 1$.*
+*O gráfico destaca $\Gamma(1)=1$, correspondente ao valor da extensão do fatorial em zero.*
 
 ---
 
 ## 🧩 Forma 5: Limite da Função Gama
 
-A função Gama estende o fatorial para além dos inteiros positivos. Podemos definir:
+A extensão $F(x)=\Gamma(x+1)$ é contínua em $x=0$, pois $\Gamma$ é contínua nos reais positivos (e, mais geralmente, holomorfa no semiplano $\operatorname{Re}(z)>0$).
+
+Por isso, o valor da extensão contínua em zero é
 
 $$
-0! = \lim_{x \to 0^+} \Gamma(x + 1) = \Gamma(1) = 1
+F(0)=\lim_{x\to 0^+}F(x)
+=\lim_{x\to 0^+}\Gamma(x+1)
+=\Gamma(1)=1.
 $$
 
-*Justificativa via continuidade da extensão analítica da função fatorial.*
+Esta abordagem retoma a função gama da seção anterior, agora sob a perspectiva da continuidade. A continuidade, sozinha, não determina uma extensão única dos valores do fatorial nos inteiros positivos; aqui utilizamos especificamente a extensão dada por $\Gamma(x+1)$.
 
 ---
 
 ## ✴️ Forma 6: Produto Vazio e Definição com Produtório
 
-A definição geral do fatorial como produto:
+Uma maneira de definir o fatorial para todo inteiro não negativo é utilizar o produtório:
 
 $$
-n! = \prod_{k=1}^{n} k
+n!=\prod_{k=1}^n k.
 $$
 
-Aplicando essa definição para $n = 0$:
+Para compreender o caso $n=0$, recordemos a convenção algébrica do **produto vazio**. Se $Q_n=\prod_{k=1}^n a_k$, a relação $Q_{n+1}=Q_na_{n+1}$ deve continuar válida quando $n=0$.
+
+O elemento neutro da multiplicação é $1$: multiplicar um número por $1$ não altera seu valor. Por isso, define-se o produto de zero fatores como $1$, de modo que a mesma regra seja válida desde o primeiro fator.
+
+Assim,
 
 $$
-0! = \prod_{k=1}^{0} k = 1
+\boxed{0!=\prod_{k=1}^0 k=1}.
 $$
 
-*Na álgebra, o produto sobre um conjunto vazio é igual a 1, pois 1 é o elemento neutro da multiplicação.*
+Essa é uma das fundamentações algébricas mais diretas da definição de $0!$.
 
 ---
 
 ## 🔄 Forma 7: Permutação $P(0,0)$
 
-A fórmula geral das permutações é:
+Seja $P(n,r)$ o número de sequências ordenadas de $r$ elementos distintos escolhidos de um conjunto de $n$ elementos (também chamadas de arranjos simples, na terminologia usual brasileira).
+
+Para $0<r<n$, temos
 
 $$
-P(n, r) = \frac{n!}{(n - r)!}
+P(n,r)=\frac{n!}{(n-r)!}.
 $$
 
-Aplicando com $n = 0$ e $r = 0$:
+Quando $r=n$ e $n\geq1$, todas as ordenações dos $n$ elementos são possíveis, logo $P(n,n)=n!$. Para que a fórmula seja válida também nesse caso, devemos ter
 
 $$
-P(0, 0) = \frac{0!}{0!} = 1
+n!=P(n,n)=\frac{n!}{0!}.
 $$
 
-*Para que o número de permutações de $0$ elementos seja $1$, é necessário que $0! = 1$.*
+Como $n!>0$, segue que
+
+$$
+\boxed{0!=1}.
+$$
+
+Com esse valor, a fórmula também se aplica ao caso $P(0,0)=1$, correspondente à única sequência vazia.
+
+Observe que a igualdade $P(0,0)=0!/0!=1$, isoladamente, não determina o valor de $0!$: o quociente de qualquer número não nulo por ele mesmo é igual a $1$.
 
 ---
 
 ## 🔢 Forma 8: Série de Taylor de $e^x$
 
-A função exponencial possui a seguinte expansão em série de Taylor:
+A função exponencial satisfaz $(e^x)^{(n)}=e^x$ para todo inteiro positivo $n$. Seu polinômio de Taylor tem termo constante $e^0=1$, independentemente de qualquer convenção sobre $0!$.
+
+A expansão em série de Maclaurin pode, portanto, ser escrita como
 
 $$
-e^x = \sum_{n=0}^\infty \frac{x^n}{n!}
+e^x=1+\sum_{n=1}^\infty\frac{x^n}{n!}.
 $$
 
-O termo constante da série é:
+Queremos reunir todos os termos em uma única soma, atribuindo ao termo de grau zero o coeficiente $1/0!$. Como $x^0$ representa o monômio constante $1$ (inclusive quando avaliado em $x=0$), a igualdade entre os coeficientes constantes exige
 
 $$
-\frac{1}{0!}
+\frac{1}{0!}=1
+\quad\Longrightarrow\quad\boxed{0!=1}.
 $$
 
-Sabemos que:
+Com essa definição, obtemos a notação uniforme
 
 $$
-e^0 = 1 \quad \Rightarrow \quad \frac{1}{0!} = 1 \quad \Rightarrow \boxed{0! = 1}
+e^x=\sum_{n=0}^\infty\frac{x^n}{n!}.
 $$
+
+Trata-se de uma justificativa de compatibilidade com a série de Taylor, e não de uma demonstração independente da definição.
 
 ---
 
 ## 🧮 Forma 9: Logaritmo do Fatorial
 
-Uma identidade conhecida relaciona o fatorial com logaritmos:
+Para todo inteiro positivo $n$, a propriedade do logaritmo de um produto fornece
 
 $$
-\log(n!) = \sum_{k=1}^{n} \log(k)
+\log(n!)=\sum_{k=1}^n\log k,
 $$
 
-Aplicando com \( n = 0 \):
+em que $\log$ é o logaritmo natural.
+
+Na álgebra, uma soma sem parcelas é definida como zero, o elemento neutro da adição. Para que a identidade se estenda ao caso $n=0$ com $0!>0$, é necessário que
 
 $$
-\log(0!) = \sum_{k=1}^{0} \log(k) = 0 \quad \Rightarrow \quad \boxed{0! = 1}
+\log(0!)=\sum_{k=1}^0\log k=0.
 $$
 
-*A soma vazia retorna zero, preservando a coerência da propriedade do logaritmo.*
+Aplicando a função exponencial,
+
+$$
+\boxed{0!=e^0=1}.
+$$
+
+Essa abordagem é a versão aditiva da convenção do produto vazio, por meio da relação entre logaritmos e produtos.
 
 ---
 
 ## 💻 Forma 10: Sistemas Computacionais
 
-A definição $0! = 1$ é adotada universalmente em linguagens e softwares computacionais:
+A convenção matemática $0!=1$ também é adotada por sistemas computacionais. Eis alguns exemplos de expressões e seus resultados esperados:
 
-- `Python:` `math.factorial(0)` retorna `1`
-- `R:` `factorial(0)` retorna `1`
-- `Julia:` `gamma(1)` retorna `1`
-- `Mathematica:` `Factorial[0]` retorna `1`
+| Sistema | Expressão | Resultado |
+|---|---|---:|
+| Python (após `import math`) | `math.factorial(0)` | 1 |
+| R | `factorial(0)` | 1 |
+| Julia | `factorial(0)` | 1 |
+| Wolfram Mathematica | `Factorial[0]` | 1 |
 
-\vspace{1ex}
+Em Python, por exemplo, podemos escrever:
 
-Todos seguem a convenção matemática padrão:
+```python
+import math
 
-$$
-\boxed{0! = 1}
-$$
+print(math.factorial(0))  # 1
+```
+
+Esses exemplos ilustram a implementação da definição matemática. O resultado de um programa não constitui, por si só, uma demonstração da identidade.
 
 ---
 
 ## 🧠 Conclusão
 
-Cada abordagem nos leva ao mesmo resultado:
+As dez abordagens convergem para a mesma definição:
 
 $$
-\boxed{0! = 1}
+\boxed{0!=1}.
 $$
 
-Essa igualdade é coerente com:
+A interpretação combinatória e o produto vazio oferecem fundamentos naturais. A relação recursiva, os coeficientes binomiais, as permutações, a série de Taylor e a identidade logarítmica mostram por que esse valor preserva fórmulas e propriedades fundamentais. A função gama oferece uma extensão a argumentos não inteiros, e os exemplos computacionais ilustram a convenção na prática.
 
-- a lógica combinatória,  
-- a definição recursiva,  
-- as fórmulas algébricas dos binomiais,  
-- a generalização via função gama,  
-- a continuidade da função gama,  
-- a definição de produto vazio,  
-- a coerência com permutações $P(n,n)$,  
-- a validade da série de Taylor de $e^x$,  
-- a definição de logaritmo do fatorial,  
-- e a implementação computacional.
+O ponto essencial é que zero elementos não significam zero possibilidades de ordenação, assim como um produto sem fatores não deve ser confundido com um produto que contém um fator igual a zero.
 
 > **Uma definição bem escolhida é uma ponte entre ideias.**
 
@@ -491,7 +546,7 @@ Essa igualdade é coerente com:
 
 *Blog do Marcellini — Explorando a Matemática com Rigor e Beleza.*
 
-:::{.callout-note}
+::: {.callout-note}
 *Criado por Blog do Marcellini com ❤️ e código.*
 :::
 
@@ -500,4 +555,3 @@ Essa igualdade é coerente com:
 - 🧑‍🏫 [Sobre o Blog](../../posts/pessoal/sobre-o-blog.qmd)
 - 💻 <a href="https://github.com/marcellini-celso/blog-marcellini-pt.git" target="_blank">GitHub do Projeto</a>
 - 📬 [Contato por E-mail](mailto:prof.marcellini@gmail.com)
-

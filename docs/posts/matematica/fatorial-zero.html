@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Blog do Marcellini – Apresentação adaptada de slides em LaTeX Beamer">
-<meta name="description" content="Exploramos 10 justificativas distintas para o valor de 0!.">
+<meta name="description" content="Dez abordagens para compreender por que o fatorial de zero é igual a um, da análise combinatória à função gama e à computação.">
 
 <title>📘 🧮 Por que 0! = 1? – Blog do Marcellini</title>
 <style>
@@ -27,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -127,14 +162,14 @@ window.Quarto = {
 <link rel="stylesheet" href="../../assets/css/cards.css">
 <link rel="stylesheet" href="../../assets/css/chips.css">
 <meta property="og:title" content="📘 🧮 Por que 0! = 1? – Blog do Marcellini">
-<meta property="og:description" content="Exploramos 10 justificativas distintas para o valor de \(0!\).">
+<meta property="og:description" content="Dez abordagens para compreender por que o fatorial de zero é igual a um, da análise combinatória à função gama e à computação.">
 <meta property="og:image" content="https://blogdomarcellini.com.br/images/placeholder-dark.png">
 <meta property="og:site_name" content="Blog do Marcellini">
 <meta property="og:image:height" content="1380">
 <meta property="og:image:width" content="1830">
 <meta property="og:image:alt" content="Blog do Marcellini">
 <meta name="twitter:title" content="📘 🧮 Por que 0! = 1? – Blog do Marcellini">
-<meta name="twitter:description" content="Exploramos 10 justificativas distintas para o valor de \(0!\).">
+<meta name="twitter:description" content="Dez abordagens para compreender por que o fatorial de zero é igual a um, da análise combinatória à função gama e à computação.">
 <meta name="twitter:image" content="https://blogdomarcellini.com.br/images/placeholder-dark.png">
 <meta name="twitter:image-height" content="1380">
 <meta name="twitter:image-width" content="1830">
@@ -306,7 +341,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Exploramos <strong>10 justificativas distintas</strong> para o valor de <span class="math inline">\(0!\)</span>.
+    Dez abordagens para compreender por que o fatorial de zero é igual a um, da análise combinatória à função gama e à computação.
   </div>
 </div>
 
@@ -327,6 +362,12 @@ window.Quarto = {
     </div>
   </div>
   
+    <div>
+    <div class="quarto-title-meta-heading">Data de Modificação</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">2 de dezembro de 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -345,11 +386,26 @@ window.Quarto = {
 </div>
 <section id="por-que-0-1" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> 📘 🧮 Por que 0! = 1?</h1>
-<p>Nesta publicação exploramos <strong>10 justificativas distintas</strong> para o valor de <span class="math inline">\(0!\)</span>. Cada seção abaixo foi adaptada de uma apresentação original em LaTeX Beamer e mantém o espírito didático com fórmulas matemáticas e exemplos.</p>
+<p>Nesta publicação exploramos <strong>10 abordagens</strong> para compreender por que <span class="math inline">\(0!=1\)</span>. O texto foi adaptado de uma apresentação original em LaTeX Beamer e mantém o espírito didático, com fórmulas matemáticas e exemplos.</p>
+<p>Para um inteiro positivo <span class="math inline">\(n\)</span>, o fatorial é definido pelo produto</p>
+<p><span class="math display">\[
+n!=1\cdot 2\cdots n.
+\]</span></p>
+<p>Como estender essa definição ao inteiro zero? O valor <span class="math inline">\(0!=1\)</span> não é uma escolha arbitrária: é a extensão natural que preserva as propriedades fundamentais do fatorial.</p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>As dez abordagens não constituem dez demonstrações independentes. Algumas fundamentam a definição, outras mostram sua compatibilidade com identidades matemáticas, e a última ilustra sua adoção em sistemas computacionais.</p>
+</div>
+</div>
+</div>
 <hr>
 <section id="forma-1-interpretação-combinatória" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="forma-1-interpretação-combinatória"><span class="header-section-number">1.1</span> 🧠 Forma 1: Interpretação Combinatória</h2>
-<p>O fatorial <span class="math inline">\(n!\)</span> representa o número de maneiras de organizar <span class="math inline">\(n\)</span> elementos distintos.</p>
+<p>O fatorial <span class="math inline">\(n!\)</span> representa o número de maneiras de ordenar <span class="math inline">\(n\)</span> elementos distintos. Uma permutação de um conjunto pode também ser entendida como uma bijeção desse conjunto em si mesmo.</p>
 <ul>
 <li>Para <span class="math inline">\(n = 3\)</span>: <span class="math inline">\(3! = 6\)</span> permutações<br>
 </li>
@@ -359,25 +415,25 @@ window.Quarto = {
 </li>
 <li>Para <span class="math inline">\(n = 0\)</span>: <strong>Quantas permutações do conjunto vazio?</strong></li>
 </ul>
-<p>Resposta: <span class="math display">\[
-\boxed{1 \text{ permutação (o conjunto vazio em si)}}
-\]</span> <span class="math display">\[
-\Rightarrow \boxed{0! = 1}
+<p>Há exatamente uma bijeção <span class="math inline">\(\varnothing\to\varnothing\)</span>: a função vazia. Equivalentemente, há exatamente uma sequência de comprimento zero, a sequência vazia. Não se deve confundir a ausência de elementos com a ausência de maneiras de ordená-los.</p>
+<p><span class="math display">\[
+\boxed{0!=1}
 \]</span></p>
 <hr>
 <section id="ilustração-interpretação-combinatória" class="level3" data-number="1.1.1">
 <h3 data-number="1.1.1" class="anchored" data-anchor-id="ilustração-interpretação-combinatória"><span class="header-section-number">1.1.1</span> 🌳 Ilustração: Interpretação Combinatória</h3>
 <div class="columns">
 <div class="column" style="width:60%;">
-<p>O fatorial <span class="math inline">\(n!\)</span> representa o número de permutações de <span class="math inline">\(n\)</span> elementos.</p>
-<p><strong>Exemplo: permutações de <span class="math inline">\(\{a, b\}\)</span></strong></p>
+<p>As sequências ordenadas tornam visível a interpretação combinatória.</p>
+<p><strong>Exemplo: ordenações de conjuntos com dois, um e zero elementos</strong></p>
 <p><span class="math display">\[
 \begin{aligned}
-2! &amp;= 2: \{a,b\}, \{b,a\} \\\\
-1! &amp;= 1: \{a\} \\\\
-0! &amp;= 1: \{\,\} \text{ (conjunto vazio)}
+2! &amp;= 2: \quad (a,b),\ (b,a),\\
+1! &amp;= 1: \quad (a),\\
+0! &amp;= 1: \quad ().
 \end{aligned}
 \]</span></p>
+<p>Os parênteses representam sequências ordenadas; <span class="math inline">\(()\)</span> denota a sequência vazia.</p>
 </div><div class="column" style="width:30%;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -397,15 +453,15 @@ window.Quarto = {
 </section>
 <section id="forma-2-definição-recursiva" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="forma-2-definição-recursiva"><span class="header-section-number">1.2</span> 🔁 Forma 2: Definição Recursiva</h2>
-<p>A função fatorial é definida recursivamente:</p>
+<p>Para inteiros positivos, o fatorial satisfaz a relação recursiva. Queremos que ela continue válida também quando <span class="math inline">\(n=1\)</span>:</p>
 <p><span class="math display">\[
-n! = n \cdot (n - 1)!, \quad \text{com } 1! = 1
+n! = n \cdot (n - 1)!, \quad n\geq 1,\quad 1! = 1
 \]</span></p>
-<p>Aplicando a definição para <span class="math inline">\(n = 1\)</span>:</p>
+<p>Exigindo a validade da relação para <span class="math inline">\(n = 1\)</span>:</p>
 <p><span class="math display">\[
 1! = 1 \cdot 0! \Rightarrow 1 = 1 \cdot 0! \Rightarrow \boxed{0! = 1}
 \]</span></p>
-<p>Essa definição é essencial para que a função fatorial seja válida a partir de <span class="math inline">\(n = 1\)</span> em diante.</p>
+<p>Assim, a definição recursiva usual em todos os inteiros não negativos toma <span class="math inline">\(0!=1\)</span> como caso inicial e aplica a relação para <span class="math inline">\(n\geq 1\)</span>.</p>
 <hr>
 <section id="ilustração-definição-recursiva" class="level3" data-number="1.2.1">
 <h3 data-number="1.2.1" class="anchored" data-anchor-id="ilustração-definição-recursiva"><span class="header-section-number">1.2.1</span> 🌳 Ilustração: Definição Recursiva</h3>
@@ -421,26 +477,30 @@ n! = n \cdot (n - 1)!, \quad \text{com } 1! = 1
 <li><span class="math inline">\(1! = 1 \cdot 0! \Rightarrow 0! = 1\)</span></li>
 </ul>
 <div style="text-align:center; margin-top: 1rem;">
-<p><span class="math inline">\(\boxed{0! = 1}\)</span> é necessário para que a recursão “termine” corretamente.</p>
+<p><span class="math inline">\(\boxed{0! = 1}\)</span> é o caso inicial que permite aplicar a recursão até zero.</p>
 </div>
 <hr>
 </section>
 </section>
 <section id="forma-3-coeficiente-binomial" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="forma-3-coeficiente-binomial"><span class="header-section-number">1.3</span> 🔢 Forma 3: Coeficiente Binomial</h2>
-<p>Usamos a fórmula do coeficiente binomial:</p>
+<p>O coeficiente binomial <span class="math inline">\(\binom{n}{k}\)</span> conta os subconjuntos de <span class="math inline">\(k\)</span> elementos de um conjunto de <span class="math inline">\(n\)</span> elementos, para inteiros <span class="math inline">\(0\leq k\leq n\)</span>.</p>
+<p>A fórmula fatorial, inicialmente considerada para <span class="math inline">\(0&lt;k&lt;n\)</span>, é</p>
 <p><span class="math display">\[
-\binom{n}{k} = \frac{n!}{k!(n-k)!}
+\binom{n}{k}=\frac{n!}{k!(n-k)!}.
 \]</span></p>
-<p>Caso especial:</p>
+<p>Existe exatamente um subconjunto de zero elementos de um conjunto unitário: o conjunto vazio. Portanto, pela interpretação combinatória, <span class="math inline">\(\binom{1}{0}=1\)</span>.</p>
+<p>Para que a fórmula continue válida nesse caso, o denominador deve ser não nulo e</p>
 <p><span class="math display">\[
-\binom{0}{0} = \frac{0!}{0! \cdot 0!}
-\Rightarrow 1 = \frac{0!}{(0!)^2}
-\Rightarrow (0!)^2 = 0!
-\]</span> <span class="math display">\[
-\Rightarrow \boxed{0! = 1}
+\binom{1}{0}
+=\frac{1!}{0!\,1!}
+=\frac{1}{0!}=1.
 \]</span></p>
-<p>Isso garante que as fórmulas da análise combinatória continuem válidas para <span class="math inline">\(n = 0\)</span>.</p>
+<p>Consequentemente,</p>
+<p><span class="math display">\[
+\boxed{0!=1}.
+\]</span></p>
+<p>Com esse valor, a fórmula também fornece <span class="math inline">\(\binom{0}{0}=1\)</span>, como exige a contagem dos subconjuntos do conjunto vazio.</p>
 <hr>
 <section id="ilustração-coeficiente-binomial" class="level3" data-number="1.3.1">
 <h3 data-number="1.3.1" class="anchored" data-anchor-id="ilustração-coeficiente-binomial"><span class="header-section-number">1.3.1</span> 🧩 Ilustração: Coeficiente Binomial</h3>
@@ -455,53 +515,53 @@ n! = n \cdot (n - 1)!, \quad \text{com } 1! = 1
 </section>
 <section id="forma-4-função-gama" class="level2" data-number="1.4">
 <h2 data-number="1.4" class="anchored" data-anchor-id="forma-4-função-gama"><span class="header-section-number">1.4</span> 🧬 Forma 4: Função Gama</h2>
-<p>A função gama é uma generalização do fatorial para números reais e complexos:</p>
+<p>A função gama permite estender o fatorial a argumentos não inteiros. Para um número complexo <span class="math inline">\(z\)</span> com <span class="math inline">\(\operatorname{Re}(z)&gt;0\)</span>, ela é definida pela integral convergente</p>
 <p><span class="math display">\[
-\Gamma(n) = \int_0^{\infty} x^{n-1} e^{-x} \, dx, \quad \text{para } n &gt; 0
+\Gamma(z)=\int_0^\infty t^{z-1}e^{-t}\,dt.
 \]</span></p>
-<p>Ela satisfaz a relação:</p>
+<p>Para <span class="math inline">\(t&gt;0\)</span>, entende-se <span class="math inline">\(t^{z-1}=\exp((z-1)\log t)\)</span>, com <span class="math inline">\(\log t\)</span> real. Para os argumentos reais positivos que utilizaremos aqui, a integral é uma integral imprópria usual.</p>
+<p>A relação funcional <span class="math inline">\(\Gamma(x+1)=x\Gamma(x)\)</span>, para <span class="math inline">\(x&gt;0\)</span>, permite obter <span class="math inline">\(\Gamma(n+1)=n!\)</span> para todo inteiro positivo <span class="math inline">\(n\)</span>.</p>
+<p>Se estendermos o fatorial por <span class="math inline">\(F(x)=\Gamma(x+1)\)</span>, então, no ponto <span class="math inline">\(x=0\)</span>,</p>
 <p><span class="math display">\[
-\Gamma(n+1) = n! \quad \text{quando } n \in \mathbb{N}
+\begin{aligned}
+F(0)=\Gamma(1)
+&amp;=\int_0^\infty e^{-t}\,dt\\
+&amp;=\lim_{b\to\infty}[-e^{-t}]_0^b\\
+&amp;=1.
+\end{aligned}
 \]</span></p>
-<p>Portanto:</p>
-<p><span class="math display">\[
-0! = \Gamma(1) = \int_0^{\infty} e^{-x} \, dx = \left[ -e^{-x} \right]_0^{\infty} =
-\]</span> <span class="math display">\[
-= 0 - (-1) = 1
-\]</span></p>
-<div style="text-align:center; margin-top: 1rem;">
-<p><em>Assim, a definição de <span class="math inline">\(0! = 1\)</span> é coerente com a função gama.</em></p>
-</div>
+<p>Portanto, essa extensão fornece precisamente <span class="math inline">\(\boxed{0!=1}\)</span>.</p>
 <hr>
 <section id="demonstração-de-gamman1-n" class="level3" data-number="1.4.1">
 <h3 data-number="1.4.1" class="anchored" data-anchor-id="demonstração-de-gamman1-n"><span class="header-section-number">1.4.1</span> 🧠 Demonstração de <span class="math inline">\(\Gamma(n+1) = n!\)</span></h3>
-<p><strong>1. Definição da função gama:</strong></p>
+<p>Para inteiros positivos, podemos demonstrar a identidade sem pressupor o valor de <span class="math inline">\(0!\)</span>.</p>
+<p><strong>1. Relação funcional:</strong></p>
 <p><span class="math display">\[
-\Gamma(x) = \int_0^{\infty} t^{x-1} e^{-t} \, dt
+\Gamma(x+1)=x\Gamma(x),\qquad x&gt;0.
 \]</span></p>
-<p><strong>2. Propriedade fundamental:</strong></p>
+<p><strong>2. Base da indução (<span class="math inline">\(n=1\)</span>):</strong></p>
+<p>Como <span class="math inline">\(\Gamma(1)=1\)</span>, temos</p>
 <p><span class="math display">\[
-\Gamma(x+1) = x \cdot \Gamma(x)
+\Gamma(2)=1\cdot\Gamma(1)=1=1!.
 \]</span></p>
-<p><strong>3. Base da indução:</strong><br>
-<span class="math inline">\(\Gamma(1) = \int_0^{\infty} e^{-t} \, dt = 1 = 0!\)</span></p>
-<p><strong>4. Passo indutivo:</strong><br>
-Suponha que <span class="math inline">\(\Gamma(k+1) = k!\)</span>. Então:</p>
+<p><strong>3. Passo indutivo:</strong></p>
+<p>Suponha que <span class="math inline">\(\Gamma(k+1)=k!\)</span> para algum inteiro <span class="math inline">\(k\geq 1\)</span>. Então</p>
 <p><span class="math display">\[
-\Gamma(k+2) = (k+1) \cdot \Gamma(k+1) =
-\]</span> <span class="math display">\[
-= (k+1) \cdot k! = (k+1)!
+\begin{aligned}
+\Gamma(k+2)&amp;=(k+1)\Gamma(k+1)\\
+&amp;=(k+1)k!\\
+&amp;=(k+1)!.
+\end{aligned}
 \]</span></p>
-<hr>
-<p><strong>Conclusão:</strong></p>
+<p>Logo, <span class="math inline">\(\Gamma(n+1)=n!\)</span> para todo inteiro positivo <span class="math inline">\(n\)</span>. Com a extensão <span class="math inline">\(0!:=\Gamma(1)=1\)</span>, a identidade passa a valer também para <span class="math inline">\(n=0\)</span>:</p>
 <p><span class="math display">\[
-\boxed{\Gamma(n+1) = n! \quad \text{para todo } n \in \mathbb{N}}
+\boxed{\Gamma(n+1)=n!,\qquad n\in\mathbb{Z}_{\geq 0}.}
 \]</span></p>
 <hr>
 </section>
 <section id="prova-da-propriedade-gammax1-x-cdot-gammax" class="level3" data-number="1.4.2">
 <h3 data-number="1.4.2" class="anchored" data-anchor-id="prova-da-propriedade-gammax1-x-cdot-gammax"><span class="header-section-number">1.4.2</span> 📐 Prova da Propriedade <span class="math inline">\(\Gamma(x+1) = x \cdot \Gamma(x)\)</span></h3>
-<p><strong>Objetivo:</strong> Mostrar que</p>
+<p><strong>Objetivo:</strong> Mostrar, para todo real <span class="math inline">\(x&gt;0\)</span>, que</p>
 <p><span class="math display">\[
 \Gamma(x+1) = x \cdot \Gamma(x)
 \]</span></p>
@@ -513,7 +573,7 @@ Suponha que <span class="math inline">\(\Gamma(k+1) = k!\)</span>. Então:</p>
 <p><span class="math display">\[
 \int u \, dv = uv - \int v \, du
 \]</span></p>
-<p>Aplicando integração por partes:</p>
+<p>Aplicamos a integração por partes primeiro em um intervalo finito <span class="math inline">\([a,b]\)</span>, com <span class="math inline">\(0&lt;a&lt;b\)</span>:</p>
 <ul>
 <li>Seja <span class="math inline">\(u = t^x \Rightarrow du = x t^{x-1} \, dt\)</span></li>
 <li>Seja <span class="math inline">\(dv = e^{-t} \, dt \Rightarrow v = -e^{-t}\)</span></li>
@@ -521,8 +581,11 @@ Suponha que <span class="math inline">\(\Gamma(k+1) = k!\)</span>. Então:</p>
 <hr>
 <p><strong>Aplicando a fórmula:</strong></p>
 <p><span class="math display">\[
-\Gamma(x+1) = -t^x e^{-t} \Big|_0^\infty + \int_0^{\infty} x t^{x-1} e^{-t} \, dt
+\int_a^b t^x e^{-t}\,dt
+=[-t^x e^{-t}]_a^b
++x\int_a^b t^{x-1}e^{-t}\,dt.
 \]</span></p>
+<p>Passamos aos limites <span class="math inline">\(a\to 0^+\)</span> e <span class="math inline">\(b\to\infty\)</span>. As integrais convergem: perto de zero, a potência <span class="math inline">\(t^{x-1}\)</span> é integrável para <span class="math inline">\(x&gt;0\)</span>; no infinito, a exponencial garante a convergência.</p>
 <p><strong>Analisando o primeiro termo:</strong></p>
 <p><span class="math display">\[
 \lim_{t \to \infty} t^x e^{-t} = 0, \quad \lim_{t \to 0^+} t^x e^{-t} = 0 \; \text{(para $x &gt; 0$)}
@@ -552,7 +615,11 @@ Suponha que <span class="math inline">\(\Gamma(k+1) = k!\)</span>. Então:</p>
 <p><span class="math display">\[
 \frac{t^x}{e^t} \to 0
 \]</span></p>
-<p>pois a exponencial domina qualquer potência.</p>
+<p>pois</p>
+<p><span class="math display">\[
+t^xe^{-t}=\exp(x\log t-t)
+\]</span></p>
+<p>e <span class="math inline">\(x\log t-t=t(x\log t/t-1)\to-\infty\)</span>, já que <span class="math inline">\(\log t/t\to0\)</span>.</p>
 <p>Portanto:</p>
 <p><span class="math display">\[
 \boxed{\lim_{t \to \infty} t^x e^{-t} = 0}
@@ -589,7 +656,7 @@ t^x \to 0, \quad e^{-t} \to 1 \quad \Rightarrow \quad t^x e^{-t} \to 0 \cdot 1 =
 <p><img src="../../images/figura5.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
 </figure>
 </div>
-<p><em>O gráfico mostra que <span class="math inline">\(\Gamma(x)\)</span> é contínua e satisfaz <span class="math inline">\(\Gamma(1) = 1\)</span>, logo <span class="math inline">\(0! = 1\)</span>.</em></p>
+<p><em>O gráfico ilustra a continuidade de <span class="math inline">\(\Gamma(x)\)</span> para <span class="math inline">\(x&gt;0\)</span> e o valor <span class="math inline">\(\Gamma(1)=1\)</span>.</em></p>
 <hr>
 </section>
 <section id="função-gama-ilustração-gráfica" class="level3" data-number="1.4.6">
@@ -599,117 +666,142 @@ t^x \to 0, \quad e^{-t} \to 1 \quad \Rightarrow \quad t^x e^{-t} \to 0 \cdot 1 =
 <p><img src="../../images/figura6.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
 </figure>
 </div>
-<p><em>O gráfico destaca que <span class="math inline">\(\Gamma(1) = 1\)</span>, o que justifica que <span class="math inline">\(0! = 1\)</span>.</em></p>
+<p><em>O gráfico destaca <span class="math inline">\(\Gamma(1)=1\)</span>, correspondente ao valor da extensão do fatorial em zero.</em></p>
 <hr>
 </section>
 </section>
 <section id="forma-5-limite-da-função-gama" class="level2" data-number="1.5">
 <h2 data-number="1.5" class="anchored" data-anchor-id="forma-5-limite-da-função-gama"><span class="header-section-number">1.5</span> 🧩 Forma 5: Limite da Função Gama</h2>
-<p>A função Gama estende o fatorial para além dos inteiros positivos. Podemos definir:</p>
+<p>A extensão <span class="math inline">\(F(x)=\Gamma(x+1)\)</span> é contínua em <span class="math inline">\(x=0\)</span>, pois <span class="math inline">\(\Gamma\)</span> é contínua nos reais positivos (e, mais geralmente, holomorfa no semiplano <span class="math inline">\(\operatorname{Re}(z)&gt;0\)</span>).</p>
+<p>Por isso, o valor da extensão contínua em zero é</p>
 <p><span class="math display">\[
-0! = \lim_{x \to 0^+} \Gamma(x + 1) = \Gamma(1) = 1
+F(0)=\lim_{x\to 0^+}F(x)
+=\lim_{x\to 0^+}\Gamma(x+1)
+=\Gamma(1)=1.
 \]</span></p>
-<p><em>Justificativa via continuidade da extensão analítica da função fatorial.</em></p>
+<p>Esta abordagem retoma a função gama da seção anterior, agora sob a perspectiva da continuidade. A continuidade, sozinha, não determina uma extensão única dos valores do fatorial nos inteiros positivos; aqui utilizamos especificamente a extensão dada por <span class="math inline">\(\Gamma(x+1)\)</span>.</p>
 <hr>
 </section>
 <section id="forma-6-produto-vazio-e-definição-com-produtório" class="level2" data-number="1.6">
 <h2 data-number="1.6" class="anchored" data-anchor-id="forma-6-produto-vazio-e-definição-com-produtório"><span class="header-section-number">1.6</span> ✴️ Forma 6: Produto Vazio e Definição com Produtório</h2>
-<p>A definição geral do fatorial como produto:</p>
+<p>Uma maneira de definir o fatorial para todo inteiro não negativo é utilizar o produtório:</p>
 <p><span class="math display">\[
-n! = \prod_{k=1}^{n} k
+n!=\prod_{k=1}^n k.
 \]</span></p>
-<p>Aplicando essa definição para <span class="math inline">\(n = 0\)</span>:</p>
+<p>Para compreender o caso <span class="math inline">\(n=0\)</span>, recordemos a convenção algébrica do <strong>produto vazio</strong>. Se <span class="math inline">\(Q_n=\prod_{k=1}^n a_k\)</span>, a relação <span class="math inline">\(Q_{n+1}=Q_na_{n+1}\)</span> deve continuar válida quando <span class="math inline">\(n=0\)</span>.</p>
+<p>O elemento neutro da multiplicação é <span class="math inline">\(1\)</span>: multiplicar um número por <span class="math inline">\(1\)</span> não altera seu valor. Por isso, define-se o produto de zero fatores como <span class="math inline">\(1\)</span>, de modo que a mesma regra seja válida desde o primeiro fator.</p>
+<p>Assim,</p>
 <p><span class="math display">\[
-0! = \prod_{k=1}^{0} k = 1
+\boxed{0!=\prod_{k=1}^0 k=1}.
 \]</span></p>
-<p><em>Na álgebra, o produto sobre um conjunto vazio é igual a 1, pois 1 é o elemento neutro da multiplicação.</em></p>
+<p>Essa é uma das fundamentações algébricas mais diretas da definição de <span class="math inline">\(0!\)</span>.</p>
 <hr>
 </section>
 <section id="forma-7-permutação-p00" class="level2" data-number="1.7">
 <h2 data-number="1.7" class="anchored" data-anchor-id="forma-7-permutação-p00"><span class="header-section-number">1.7</span> 🔄 Forma 7: Permutação <span class="math inline">\(P(0,0)\)</span></h2>
-<p>A fórmula geral das permutações é:</p>
+<p>Seja <span class="math inline">\(P(n,r)\)</span> o número de sequências ordenadas de <span class="math inline">\(r\)</span> elementos distintos escolhidos de um conjunto de <span class="math inline">\(n\)</span> elementos (também chamadas de arranjos simples, na terminologia usual brasileira).</p>
+<p>Para <span class="math inline">\(0&lt;r&lt;n\)</span>, temos</p>
 <p><span class="math display">\[
-P(n, r) = \frac{n!}{(n - r)!}
+P(n,r)=\frac{n!}{(n-r)!}.
 \]</span></p>
-<p>Aplicando com <span class="math inline">\(n = 0\)</span> e <span class="math inline">\(r = 0\)</span>:</p>
+<p>Quando <span class="math inline">\(r=n\)</span> e <span class="math inline">\(n\geq1\)</span>, todas as ordenações dos <span class="math inline">\(n\)</span> elementos são possíveis, logo <span class="math inline">\(P(n,n)=n!\)</span>. Para que a fórmula seja válida também nesse caso, devemos ter</p>
 <p><span class="math display">\[
-P(0, 0) = \frac{0!}{0!} = 1
+n!=P(n,n)=\frac{n!}{0!}.
 \]</span></p>
-<p><em>Para que o número de permutações de <span class="math inline">\(0\)</span> elementos seja <span class="math inline">\(1\)</span>, é necessário que <span class="math inline">\(0! = 1\)</span>.</em></p>
+<p>Como <span class="math inline">\(n!&gt;0\)</span>, segue que</p>
+<p><span class="math display">\[
+\boxed{0!=1}.
+\]</span></p>
+<p>Com esse valor, a fórmula também se aplica ao caso <span class="math inline">\(P(0,0)=1\)</span>, correspondente à única sequência vazia.</p>
+<p>Observe que a igualdade <span class="math inline">\(P(0,0)=0!/0!=1\)</span>, isoladamente, não determina o valor de <span class="math inline">\(0!\)</span>: o quociente de qualquer número não nulo por ele mesmo é igual a <span class="math inline">\(1\)</span>.</p>
 <hr>
 </section>
 <section id="forma-8-série-de-taylor-de-ex" class="level2" data-number="1.8">
 <h2 data-number="1.8" class="anchored" data-anchor-id="forma-8-série-de-taylor-de-ex"><span class="header-section-number">1.8</span> 🔢 Forma 8: Série de Taylor de <span class="math inline">\(e^x\)</span></h2>
-<p>A função exponencial possui a seguinte expansão em série de Taylor:</p>
+<p>A função exponencial satisfaz <span class="math inline">\((e^x)^{(n)}=e^x\)</span> para todo inteiro positivo <span class="math inline">\(n\)</span>. Seu polinômio de Taylor tem termo constante <span class="math inline">\(e^0=1\)</span>, independentemente de qualquer convenção sobre <span class="math inline">\(0!\)</span>.</p>
+<p>A expansão em série de Maclaurin pode, portanto, ser escrita como</p>
 <p><span class="math display">\[
-e^x = \sum_{n=0}^\infty \frac{x^n}{n!}
+e^x=1+\sum_{n=1}^\infty\frac{x^n}{n!}.
 \]</span></p>
-<p>O termo constante da série é:</p>
+<p>Queremos reunir todos os termos em uma única soma, atribuindo ao termo de grau zero o coeficiente <span class="math inline">\(1/0!\)</span>. Como <span class="math inline">\(x^0\)</span> representa o monômio constante <span class="math inline">\(1\)</span> (inclusive quando avaliado em <span class="math inline">\(x=0\)</span>), a igualdade entre os coeficientes constantes exige</p>
 <p><span class="math display">\[
-\frac{1}{0!}
+\frac{1}{0!}=1
+\quad\Longrightarrow\quad\boxed{0!=1}.
 \]</span></p>
-<p>Sabemos que:</p>
+<p>Com essa definição, obtemos a notação uniforme</p>
 <p><span class="math display">\[
-e^0 = 1 \quad \Rightarrow \quad \frac{1}{0!} = 1 \quad \Rightarrow \boxed{0! = 1}
+e^x=\sum_{n=0}^\infty\frac{x^n}{n!}.
 \]</span></p>
+<p>Trata-se de uma justificativa de compatibilidade com a série de Taylor, e não de uma demonstração independente da definição.</p>
 <hr>
 </section>
 <section id="forma-9-logaritmo-do-fatorial" class="level2" data-number="1.9">
 <h2 data-number="1.9" class="anchored" data-anchor-id="forma-9-logaritmo-do-fatorial"><span class="header-section-number">1.9</span> 🧮 Forma 9: Logaritmo do Fatorial</h2>
-<p>Uma identidade conhecida relaciona o fatorial com logaritmos:</p>
+<p>Para todo inteiro positivo <span class="math inline">\(n\)</span>, a propriedade do logaritmo de um produto fornece</p>
 <p><span class="math display">\[
-\log(n!) = \sum_{k=1}^{n} \log(k)
+\log(n!)=\sum_{k=1}^n\log k,
 \]</span></p>
-<p>Aplicando com <span class="math inline">\(n = 0\)</span>:</p>
+<p>em que <span class="math inline">\(\log\)</span> é o logaritmo natural.</p>
+<p>Na álgebra, uma soma sem parcelas é definida como zero, o elemento neutro da adição. Para que a identidade se estenda ao caso <span class="math inline">\(n=0\)</span> com <span class="math inline">\(0!&gt;0\)</span>, é necessário que</p>
 <p><span class="math display">\[
-\log(0!) = \sum_{k=1}^{0} \log(k) = 0 \quad \Rightarrow \quad \boxed{0! = 1}
+\log(0!)=\sum_{k=1}^0\log k=0.
 \]</span></p>
-<p><em>A soma vazia retorna zero, preservando a coerência da propriedade do logaritmo.</em></p>
+<p>Aplicando a função exponencial,</p>
+<p><span class="math display">\[
+\boxed{0!=e^0=1}.
+\]</span></p>
+<p>Essa abordagem é a versão aditiva da convenção do produto vazio, por meio da relação entre logaritmos e produtos.</p>
 <hr>
 </section>
 <section id="forma-10-sistemas-computacionais" class="level2" data-number="1.10">
 <h2 data-number="1.10" class="anchored" data-anchor-id="forma-10-sistemas-computacionais"><span class="header-section-number">1.10</span> 💻 Forma 10: Sistemas Computacionais</h2>
-<p>A definição <span class="math inline">\(0! = 1\)</span> é adotada universalmente em linguagens e softwares computacionais:</p>
-<ul>
-<li><code>Python:</code> <code>math.factorial(0)</code> retorna <code>1</code></li>
-<li><code>R:</code> <code>factorial(0)</code> retorna <code>1</code></li>
-<li><code>Julia:</code> <code>gamma(1)</code> retorna <code>1</code></li>
-<li><code>Mathematica:</code> <code>Factorial[0]</code> retorna <code>1</code></li>
-</ul>
-<p>Todos seguem a convenção matemática padrão:</p>
-<p><span class="math display">\[
-\boxed{0! = 1}
-\]</span></p>
+<p>A convenção matemática <span class="math inline">\(0!=1\)</span> também é adotada por sistemas computacionais. Eis alguns exemplos de expressões e seus resultados esperados:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Sistema</th>
+<th>Expressão</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Python (após <code>import math</code>)</td>
+<td><code>math.factorial(0)</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>R</td>
+<td><code>factorial(0)</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>Julia</td>
+<td><code>factorial(0)</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>Wolfram Mathematica</td>
+<td><code>Factorial[0]</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Em Python, por exemplo, podemos escrever:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(math.factorial(<span class="dv">0</span>))  <span class="co"># 1</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Esses exemplos ilustram a implementação da definição matemática. O resultado de um programa não constitui, por si só, uma demonstração da identidade.</p>
 <hr>
 </section>
 <section id="conclusão" class="level2" data-number="1.11">
 <h2 data-number="1.11" class="anchored" data-anchor-id="conclusão"><span class="header-section-number">1.11</span> 🧠 Conclusão</h2>
-<p>Cada abordagem nos leva ao mesmo resultado:</p>
+<p>As dez abordagens convergem para a mesma definição:</p>
 <p><span class="math display">\[
-\boxed{0! = 1}
+\boxed{0!=1}.
 \]</span></p>
-<p>Essa igualdade é coerente com:</p>
-<ul>
-<li>a lógica combinatória,<br>
-</li>
-<li>a definição recursiva,<br>
-</li>
-<li>as fórmulas algébricas dos binomiais,<br>
-</li>
-<li>a generalização via função gama,<br>
-</li>
-<li>a continuidade da função gama,<br>
-</li>
-<li>a definição de produto vazio,<br>
-</li>
-<li>a coerência com permutações <span class="math inline">\(P(n,n)\)</span>,<br>
-</li>
-<li>a validade da série de Taylor de <span class="math inline">\(e^x\)</span>,<br>
-</li>
-<li>a definição de logaritmo do fatorial,<br>
-</li>
-<li>e a implementação computacional.</li>
-</ul>
+<p>A interpretação combinatória e o produto vazio oferecem fundamentos naturais. A relação recursiva, os coeficientes binomiais, as permutações, a série de Taylor e a identidade logarítmica mostram por que esse valor preserva fórmulas e propriedades fundamentais. A função gama oferece uma extensão a argumentos não inteiros, e os exemplos computacionais ilustram a convenção na prática.</p>
+<p>O ponto essencial é que zero elementos não significam zero possibilidades de ordenação, assim como um produto sem fatores não deve ser confundido com um produto que contém um fator igual a zero.</p>
 <blockquote class="blockquote">
 <p><strong>Uma definição bem escolhida é uma ponte entre ideias.</strong></p>
 </blockquote>
