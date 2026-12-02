@@ -1,8 +1,9 @@
 ---
-title: "📘 🧮 Hipótese de Riemann e IA — uma prova anunciada, uma verificação em curso"
-description: "Levent Alpöge anunciou uma possível prova com Claude. Entenda o que a hipótese diz sobre os primos e o que precisa ser conferido no código Lean."
+title: "📘 🧮 Hipótese de Riemann e IA — de uma prova anunciada à verificação formal"
+description: "Entenda a relação entre a hipótese de Riemann e os números primos, a demonstração desenvolvida por Levent Alpöge com Claude, sua verificação em Lean e o reconhecimento institucional."
 author: "Blog do Marcellini"
 date: 2026-11-20
+date-modified: 2026-12-02
 lang: pt-BR
 categories: [matemática, inteligência artificial]
 tags: [matemática, teoria dos números, hipótese de Riemann, inteligência artificial, lean]
@@ -24,10 +25,10 @@ page-layout: full
 ---
 
 ::: {.callout-note appearance="simple"}
-**Atualização de 22 de novembro de 2026.** Em 21 de novembro, as comunidades Lean e Mathlib confirmaram a validade da demonstração formal de Levent Alpöge. Verificadores independentes também checaram a prova, e a comparação com a Mathlib confirmou que o enunciado demonstrado é o da hipótese de Riemann clássica. [Leia a declaração conjunta](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/).
+**Atualização de 2 de dezembro de 2026.** Em 21 de novembro, a Lean FRO e a Mathlib Initiative certificaram a correção do enunciado e da demonstração formal da hipótese de Riemann clássica. Em 25 de novembro, foi publicada uma formalização muito mais curta, que também abrange a versão generalizada para funções $L$ de Dirichlet e passou por verificações independentes. Na consulta de 2 de dezembro, o Instituto Clay ainda classificava a hipótese clássica como um problema ativo. A validade formal, a compreensão matemática da demonstração e o reconhecimento institucional são aspectos distintos. [Declaração conjunta](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Verificações de Michael Rubinstein](https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/) · [Instituto Clay](https://www.claymath.org/millennium/riemann-hypothesis/).
 :::
 
-Até 10 há quatro números primos. Até 100, há 25. Até 1.000, já são 168. À medida que avançamos, os primos ficam mais raros em média, e a distância entre eles varia. Podemos ver isso começando pela contagem exata.
+Até 10, há quatro números primos. Até 100, há 25. Até 1.000, já são 168. À medida que avançamos, os primos ficam mais raros em média, e a distância entre eles varia. Podemos ver isso começando pela contagem exata.
 
 O **Crivo de Eratóstenes** mostra como fazer essa contagem. Até 10, deixamos o 1 de fora, conservamos o 2 e riscamos seus múltiplos maiores que ele (4, 6, 8 e 10). O próximo número ainda de pé é o 3. Conservamos o 3 e riscamos o 9, pois o 6 já foi riscado. Sobram **2, 3, 5 e 7**. Basta usar os primos até a raiz quadrada do limite, pois todo número composto tem pelo menos um fator primo nessa faixa.
 
@@ -41,11 +42,11 @@ O **Crivo de Eratóstenes** mostra como fazer essa contagem. Até 10, deixamos o
 
 Em cada linha, o crivo é feito desde o 2 até o fim da faixa. A coluna **Primos na faixa** conta só os números daquele trecho. A última faixa contém mais primos em números absolutos, mas a proporção cai de 4 em 10 para cerca de 16 em 100.
 
-**Com que precisão podemos estimar quantos primos existem até um número dado?** O crivo dá a contagem exata. Uma estimativa clássica para o total até 1.000 dá cerca de **177**, enquanto a tabela mostra **168**. A diferença é de aproximadamente **9 primos**. Quando o limite cresce, quão grande pode ficar esse erro?
+**Com que precisão podemos estimar quantos primos existem até um número dado?** O crivo dá a contagem exata. Uma estimativa clássica, baseada na integral logarítmica a partir de 2, dá cerca de **177** para o total até 1.000, enquanto a tabela mostra **168**. A diferença é de aproximadamente **9 primos**. Quando o limite cresce, quão grande pode ficar esse erro?
 
-Riemann descobriu que, para estudar esse erro, podemos olhar os **zeros da função zeta (ζ)**, os pontos em que ela vale zero. A posição desses pontos ajuda a determinar quanto a estimativa pode se afastar da contagem real. A **hipótese de Riemann** afirma que um grupo específico desses zeros, os **não triviais**, está todo numa mesma reta. Se isso for verdade, teremos um limite mais preciso para o erro das estimativas. Essa ligação explica por que um anúncio sobre os zeros de uma função chamou a atenção de quem estuda os primos. [Instituto Clay, hipótese de Riemann](https://www.claymath.org/millennium/riemann-hypothesis/)
+Riemann descobriu que, para estudar esse erro, podemos olhar os **zeros da função zeta de Riemann**, os pontos em que ela vale zero. A posição desses pontos está ligada à magnitude do erro na estimativa da contagem de primos. A **hipótese de Riemann** afirma que um grupo específico desses zeros, os **não triviais**, está todo numa mesma reta. Se isso for verdade, teremos um limite mais preciso para o erro das estimativas. Essa ligação explica por que um anúncio sobre os zeros de uma função chamou a atenção de quem estuda os primos. [Instituto Clay, hipótese de Riemann](https://www.claymath.org/millennium/riemann-hypothesis/)
 
-Em 20 de novembro de 2026, o matemático **Levent Alpöge** anunciou que acredita ter demonstrado a **hipótese de Riemann** e sua **versão generalizada**, em um trabalho desenvolvido com a ajuda do assistente de IA **Claude**. [Nota de Alpöge](https://alpo.ge/remark.pdf) · [Cobertura da Quanta Magazine](https://www.quantamagazine.org/updates/transformation/)
+Em 20 de novembro de 2026, o matemático **Levent Alpöge** anunciou que acredita ter demonstrado a **hipótese de Riemann** e sua **versão generalizada para funções $L$ de Dirichlet**, em um trabalho desenvolvido com a ajuda do assistente de IA **Claude**. [Nota de Alpöge](https://alpo.ge/remark.pdf) · [Cobertura da Quanta Magazine](https://www.quantamagazine.org/updates/transformation/)
 
 ::: {.callout-note title="Estado da verificação segundo a Quanta — 20 de novembro de 2026"}
 A *Quanta* informou que equipes independentes conseguiram compilar o código com que Alpöge apresentou o argumento em [Lean, um assistente de provas](#o-que-é-lean). A checagem prosseguia para confirmar se o código demonstrava exatamente o enunciado original e quais premissas usava. O Instituto Clay ainda listava a hipótese como problema em aberto. [Cobertura da Quanta](https://www.quantamagazine.org/updates/transformation/) · [Verificação da comunidade Lean](https://github.com/leanprover-community/riemann-hypothesis) · [Instituto Clay](https://www.claymath.org/millennium/riemann-hypothesis/)
@@ -61,15 +62,15 @@ Claude é o assistente de IA da Anthropic. Na pesquisa matemática, ele pode aju
 
 # 🕰️ Uma pergunta que atravessou gerações {#um-breve-histórico}
 
-Em 1859, Bernhard Riemann encontrou uma maneira de ligar a contagem de primos a uma função chamada **zeta (ζ)**. Em 1896, Hadamard e de la Vallée Poussin provaram o **teorema dos números primos**, que descreve o crescimento da contagem. Em 1914, G. H. Hardy provou que infinitos zeros da zeta (ζ) estão na reta que Riemann indicou. Ainda restava saber se algum dos zeros não triviais poderia estar fora dela. [Manuscrito de Riemann](https://www.claymath.org/collections/riemanns-1859-manuscript/) · [Histórico do Clay](https://www.claymath.org/library/annual_report/ar2004/04report_riemann.pdf) · [Hardy no Blog](beleza-matematica.qmd)
+Em 1859, Bernhard Riemann encontrou uma maneira de ligar a contagem de primos a uma função chamada **zeta de Riemann**. Em 1896, Hadamard e de la Vallée Poussin provaram o **teorema dos números primos**, que descreve o crescimento da contagem. Em 1914, G. H. Hardy provou que infinitos zeros da zeta de Riemann estão na reta que Riemann indicou. A questão que permaneceu em aberto por mais de um século era saber se algum dos zeros não triviais poderia estar fora dela. [Manuscrito de Riemann](https://www.claymath.org/collections/riemanns-1859-manuscript/) · [Histórico do Clay](https://www.claymath.org/library/annual_report/ar2004/04report_riemann.pdf) · [Hardy no Blog](beleza-matematica.qmd)
 
 ![Do artigo de Riemann em 1859 ao anúncio de Alpöge em 2026.](../../images/riemann-linha-do-tempo.png){fig-alt="Linha do tempo com marcos em 1859, 1896, 1914, 2000 e 2026."}
 
 # 📐 O que a hipótese de Riemann diz? {#a-hipótese-de-riemann-e-as-funções-l-de-dirichlet}
 
-## Por que aparece a função zeta (ζ)? {#a-função-zeta}
+## Por que aparece a função zeta de Riemann? {#a-função-zeta}
 
-Uma maneira de calcular a zeta (ζ) começa com uma soma de parcelas cada vez menores. Para calcular $\zeta(2)$, tomamos o inverso do quadrado de cada inteiro positivo.
+A função zeta de Riemann, denotada por $\zeta$, pode ser definida inicialmente por uma série convergente. Para entradas reais maiores que 1, suas parcelas são positivas e decrescentes. Para calcular $\zeta(2)$, tomamos o inverso do quadrado de cada inteiro positivo.
 
 $$
 \begin{aligned}
@@ -84,30 +85,36 @@ $$
 \frac{1}{2^2}\cdot\frac{1}{3^2}=\frac{1}{(2\cdot3)^2}=\frac{1}{6^2}=\frac{1}{36}.
 $$
 
-Cada parcela da soma pode ser obtida pelo mesmo princípio. Essa ponte permite estudar os primos por meio da zeta (ζ). [NIST, função zeta (ζ)](https://dlmf.nist.gov/25.2)
+Cada parcela da soma pode ser obtida pelo mesmo princípio. Essa ponte permite estudar os primos por meio da zeta de Riemann. [NIST, função zeta de Riemann](https://dlmf.nist.gov/25.2)
 
 ## Como ler a faixa crítica {#como-ler-a-faixa-crítica}
 
-Até aqui calculamos a zeta (ζ) para a entrada $s=2$. Riemann estudou a função para **números complexos**, que podemos representar como pontos num mapa. A coordenada horizontal é a **parte real** e a vertical é a **parte imaginária**. Um **zero** é um ponto em que a função vale zero. Os zeros que interessam à hipótese, chamados *não triviais*, ficam na faixa azul. A hipótese afirma que **todos eles estão sobre a linha tracejada**, cuja coordenada horizontal é $1/2$.
+Até aqui consideramos a zeta de Riemann na entrada real $s=2$. Riemann estudou a função para **números complexos**, que podemos representar como pontos num mapa. A coordenada horizontal é a **parte real** e a vertical é a **parte imaginária**. Um **zero** é um ponto em que a função vale zero. Os zeros que interessam à hipótese, chamados *não triviais*, ficam na faixa azul. A hipótese afirma que **todos eles estão sobre a linha tracejada**, chamada reta crítica, cuja coordenada horizontal é $1/2$.
 
 ![A faixa crítica e quatro pares de zeros da zeta (ζ).](../../images/riemann-faixa-critica.png){fig-alt="Faixa azul entre 0 e 1 no eixo horizontal. Oito zeros estão sobre a reta tracejada que passa por 1/2. Dois zeros triviais aparecem à esquerda e o polo é marcado com uma cruz."}
 
-Os oito pontos azuis são exemplos já conhecidos. Para demonstrar a hipótese, é preciso explicar por que nenhum dos zeros não triviais pode ficar fora daquela linha. [NIST, zeros da zeta (ζ)](https://dlmf.nist.gov/25.10)
+Os oito pontos azuis são exemplos já conhecidos. Para demonstrar a hipótese, é preciso explicar por que nenhum dos zeros não triviais pode ficar fora daquela linha. [NIST, zeros da zeta de Riemann](https://dlmf.nist.gov/25.10)
 
-::: {.callout-note collapse="true" title="Para aprofundar — as fórmulas da zeta (ζ)"}
-Se a parte real de $s$ for maior que $1$, a zeta (ζ) admite uma soma sobre os inteiros e um produto sobre os primos:
+::: {.callout-note collapse="true" title="Para aprofundar — as fórmulas da zeta de Riemann"}
+Se a parte real de $s$ for maior que $1$, a zeta de Riemann admite uma soma sobre os inteiros e um produto sobre os primos:
 
 $$
 \zeta(s)=\sum_{n\ge1}\frac{1}{n^s}
 =\prod_{p\ \mathrm{primo}}\frac{1}{1-p^{-s}}.
 $$
 
-O **prolongamento analítico** estende a função ao plano complexo, com um polo simples em $s=1$. Seus zeros não triviais estão na faixa $0<\operatorname{Re}(s)<1$. A hipótese afirma que todos têm parte real $1/2$. [NIST, definição e propriedades](https://dlmf.nist.gov/25.2)
+O **prolongamento meromorfo** estende a função ao plano complexo, onde ela é holomorfa exceto por um polo simples em $s=1$. Os zeros triviais são os inteiros pares negativos $-2,-4,-6,\ldots$. Os demais zeros estão na faixa crítica $0<\operatorname{Re}(s)<1$. A hipótese afirma precisamente que
+
+$$
+\zeta(s)=0,\quad 0<\operatorname{Re}(s)<1
+\quad\Longrightarrow\quad \operatorname{Re}(s)=\frac12.
+$$
+ [NIST, definição e propriedades](https://dlmf.nist.gov/25.2)
 :::
 
 ## A versão generalizada {#da-zeta-às-funções-l}
 
-Na seção anterior, a zeta (ζ) nos ajudou a formular uma pergunta sobre **todos** os primos. Podemos refinar a pergunta. Até um limite dado, quantos primos deixam resto 1 na divisão por 3? Quantos deixam resto 2? E com que precisão podemos estimar cada contagem?
+Na seção anterior, a zeta de Riemann nos ajudou a formular uma pergunta sobre **todos** os primos. Podemos refinar a pergunta. Até um limite dado, quantos primos deixam resto 1 na divisão por 3? Quantos deixam resto 2? E com que precisão podemos estimar cada contagem?
 
 Até 30, podemos listar os primos e dar um sinal a cada grupo.
 
@@ -137,19 +144,25 @@ $$
 Nos dois exemplos, a série também pode ser escrita como um produto sobre os primos. O peso de cada primo determina o sinal com que ele aparece no fator correspondente. [NIST, produto sobre os primos](https://dlmf.nist.gov/25.15.E2)
 :::
 
-As **funções $L$ de Dirichlet** permitem estudar quanto as estimativas de primos em cada grupo podem se afastar das contagens reais. A posição de seus zeros ajuda a controlar esse erro, assim como acontece com a zeta (ζ) na contagem de todos os primos. A **hipótese de Riemann generalizada** afirma que os zeros não triviais dessas funções estão todos sobre a reta $\operatorname{Re}(s)=\tfrac12$. [NIST, zeros das funções $L$](https://dlmf.nist.gov/25.15.ii)
+As **funções $L$ de Dirichlet** permitem estudar quanto as estimativas de primos em cada grupo podem se afastar das contagens reais. A posição de seus zeros ajuda a controlar esse erro, assim como acontece com a zeta de Riemann na contagem de todos os primos. A **hipótese de Riemann generalizada** afirma que os zeros não triviais dessas funções estão todos sobre a reta $\operatorname{Re}(s)=\tfrac12$. [NIST, zeros das funções $L$](https://dlmf.nist.gov/25.15.ii)
 
 # 🔢 O que os zeros têm a ver com os primos? {#como-os-zeros-aparecem-na-contagem-dos-primos}
 
 ## Contar e estimar são coisas diferentes {#a-contagem-em-degraus}
 
-O gráfico azul sobe um degrau cada vez que encontramos um primo. Entre 10 e 11, por exemplo, a contagem sobe de quatro para cinco. De 11 a 12, ela fica parada. As curvas laranja e verde estimam o mesmo total. A laranja, $x/\log x$, usa a densidade aproximada de primos perto do limite $x$ e dá cerca de 145 quando $x=1.000$. A verde, chamada **integral logarítmica**, leva em conta como essa densidade varia de 2 até $x$. É a estimativa de cerca de 177 que usamos na abertura. [NIST, distribuição dos primos](https://dlmf.nist.gov/25.16#i)
+O gráfico azul sobe um degrau cada vez que encontramos um primo. Entre 10 e 11, por exemplo, a contagem sobe de quatro para cinco. De 11 a 12, ela fica parada. As curvas laranja e verde estimam o mesmo total. Denotamos a contagem exata por $\pi(x)=\#\{p\le x:p\text{ é primo}\}$. O teorema dos números primos afirma que $\pi(x)\sim x/\log x$, isto é, a razão entre essas duas quantidades tende a 1 quando $x$ tende ao infinito. A curva laranja, $x/\log x$, dá cerca de 145 quando $x=1.000$. A verde utiliza a **integral logarítmica** a partir de 2, que leva em conta como a densidade aproximada $1/\log t$ varia com $t$:
+
+$$
+\operatorname{Li}(x)=\int_2^x\frac{dt}{\log t}.
+$$
+
+É a estimativa de aproximadamente $176{,}56$, arredondada para 177, que usamos na abertura. Neste artigo, $\log$ denota o logaritmo natural. A convenção para $\operatorname{Li}$ pode variar entre autores por uma constante aditiva. [NIST, distribuição dos primos](https://dlmf.nist.gov/25.16#i)
 
 ![A contagem de primos até 1.000 e duas curvas que a aproximam.](../../images/riemann-contagem-primos.png){fig-alt="A contagem exata dos primos sobe em degraus azuis. Em 1.000, a curva laranja termina abaixo da contagem e a verde, um pouco acima."}
 
 ## De onde vêm as oscilações? {#as-oscilações-na-fórmula-explícita}
 
-O desvio entre o total exato e as estimativas é mais fácil de estudar com uma contagem que também inclui potências de primos como 4 e 8. Nela, 2, 4 e 8 contribuem com o mesmo peso, por serem potências de 2. Essa contagem revela oscilações em torno de uma tendência. Cada par de zeros da zeta (ζ) que aparecem à mesma distância acima e abaixo do eixo horizontal contribui com uma onda. A posição dos zeros controla quanto essas ondas podem crescer e ajuda a limitar o desvio na contagem dos primos. [NIST, relação entre zeros e contagem](https://dlmf.nist.gov/25.16.E2)
+O desvio entre o total exato e as estimativas é mais fácil de estudar com uma contagem que também inclui potências de primos como 4 e 8. Nela, 2, 4 e 8 contribuem, cada um, com o peso $\log 2$, por serem potências do mesmo primo. Essa contagem revela oscilações em torno de uma tendência. Cada par de zeros complexos conjugados da zeta de Riemann contribui com um termo oscilatório. A posição dos zeros controla quanto essas ondas podem crescer e ajuda a limitar o desvio na contagem dos primos. [NIST, relação entre zeros e contagem](https://dlmf.nist.gov/25.16.E2)
 
 ::: {.callout-note collapse="true" title="Para aprofundar — veja as ondas no gráfico"}
 Chamamos de $\psi(x)$ a contagem que soma $\log p$ para cada potência $p^k\le x$, com $k\ge1$. A linha azul mostra o desvio $\psi(x)-x$. A laranja aproxima esse desvio usando os primeiros 20 pares de zeros e os termos de correção da fórmula abaixo. Ela já acompanha parte das oscilações.
@@ -163,36 +176,65 @@ $$
 -\log(2\pi)-\tfrac12\log(1-x^{-2}).
 $$
 
-A soma inclui os zeros não triviais em ordem simétrica de altura. Se $\rho=\beta+i\gamma$, então $x^\rho=x^\beta e^{i\gamma\log x}$. A altura $\gamma$ determina a frequência em $\log x$. Se a hipótese vale, o fator de crescimento $x^\beta$ é $\sqrt{x}$ para todos esses zeros. [A fórmula explícita e suas estimativas](https://arxiv.org/abs/1611.07251)
+A soma inclui os zeros não triviais, contados com multiplicidade, e é entendida como o limite das somas truncadas em $|\operatorname{Im}(\rho)|\le T$, quando $T\to\infty$. Nos pontos de salto, a fórmula fornece a média dos limites laterais de $\psi$. Se $\rho=\beta+i\gamma$, então $x^\rho=x^\beta e^{i\gamma\log x}$. O par conjugado contribui com $-2\operatorname{Re}(x^\rho/\rho)$. A altura $\gamma$ determina a frequência em $\log x$. Sob a hipótese de Riemann, $x^\beta=\sqrt{x}$ para todos esses zeros. [A fórmula explícita e suas estimativas](https://arxiv.org/abs/1611.07251)
 :::
 
 # 🛠️ Como o Lean ajuda a conferir uma prova? {#o-que-é-lean}
 
-**Lean** é uma ferramenta para escrever provas em uma linguagem que o computador consegue verificar. Primeiro escrevemos a afirmação com todas as suas condições. Depois mostramos, passo a passo, como ela se segue de resultados anteriores. No caso de Riemann, os revisores comparam o enunciado escrito no código com o enunciado da hipótese para conferir se dizem a mesma coisa. Eles também verificam de quais premissas o argumento depende. [Projeto Lean](https://lean-lang.org/) · [Verificação da comunidade Lean](https://github.com/leanprover-community/riemann-hypothesis)
+**Lean** é uma ferramenta para escrever provas em uma linguagem que o computador consegue verificar. Primeiro escrevemos a afirmação com todas as suas condições. Depois mostramos, passo a passo, como ela se segue de resultados anteriores. Uma prova formal é conferida pelo núcleo lógico (*kernel*) de Lean. Isso é diferente de testar exemplos numéricos ou de pedir a uma IA que avalie informalmente um argumento. A checagem exige também examinar o enunciado e os axiomas utilizados. [Projeto Lean](https://lean-lang.org/) · [Verificação da comunidade Lean](https://github.com/leanprover-community/riemann-hypothesis)
 
-# 🎯 O que mudaria com uma prova? {#o-que-mudaria-se-a-prova-fosse-confirmada}
+## O que foi verificado entre 20 e 27 de novembro?
 
-Teríamos margens de erro mais precisas para a contagem de primos e garantias de encontrar primos em intervalos mais curtos. A versão generalizada daria garantias semelhantes para grupos como os que deixam restos 1 e 3 na divisão por 4. Resultados que hoje dependem dessas hipóteses poderiam ser usados sem essa condição. [Estimativas da contagem de primos](https://arxiv.org/abs/1410.7015) · [Primos em intervalos curtos](https://arxiv.org/abs/1611.07251)
+A versão original continha aproximadamente 17 milhões de linhas de código Lean. Em 21 de novembro, a declaração conjunta da Lean FRO e da Mathlib Initiative documentou quatro verificações da hipótese clássica:
+
+1. O enunciado da hipótese já existente na Mathlib, a biblioteca matemática de Lean, foi validado por especialistas.
+2. Equipes independentes reproduziram a compilação da biblioteca.
+3. Ferramentas de comparação confirmaram a correspondência entre o teorema demonstrado e o enunciado de referência.
+4. O núcleo oficial de Lean e verificadores independentes aceitaram a prova exportada.
+
+Andrew Sutherland, do MIT, registrou verificações dos cinco teoremas centrais, incluindo os relativos à versão generalizada, e constatou que dependem apenas dos três axiomas usuais de Lean: `propext`, `Classical.choice` e `Quot.sound`. [Declaração conjunta](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Relatórios de Sutherland](https://math.mit.edu/~drew/grh/).
+
+Em 25 de novembro, Luke Sernau e colaboradores, com Claude, publicaram uma formalização mais curta, com cerca de 76 mil linhas na edição compacta e 300 mil na edição voltada à leitura. Michael Rubinstein, da Universidade de Waterloo, registrou em 26 de novembro o sucesso de verificações da edição compacta, incluindo a comparação dos cinco enunciados e a checagem por diferentes núcleos. [Código da versão mais curta](https://github.com/lsernau/grh-lean) · [Relatórios e guias de Rubinstein](https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/).
+
+O desafio agora não se limita a conferir a validade formal. Há também o trabalho matemático de explicar as ideias da demonstração, identificar seus mecanismos essenciais e incorporá-los à literatura. A existência de uma prova formal verificada não implica que esses trabalhos estejam concluídos, nem equivale à concessão do prêmio do Instituto Clay.
+
+# 🎯 O que decorre da hipótese de Riemann? {#o-que-mudaria-se-a-prova-fosse-confirmada}
+
+Uma consequência clássica da hipótese de Riemann é a estimativa
+
+$$
+\pi(x)=\operatorname{Li}(x)+O(\sqrt{x}\log x),\qquad x\to\infty.
+$$
+
+Isso significa que, para $x$ suficientemente grande, o valor absoluto do erro é limitado por uma constante vezes $\sqrt{x}\log x$. A hipótese também permite demonstrar resultados sobre a existência de primos em intervalos mais curtos. A versão generalizada fornece controle análogo na distribuição dos primos em classes de restos coprimos com o módulo, como 1 e 3 na divisão por 4. À luz da verificação formal, resultados anteriormente condicionais a essas hipóteses ganham uma base demonstrativa; a exposição e a integração dessas demonstrações à literatura ainda são tarefas matemáticas importantes. [Estimativas da contagem de primos](https://arxiv.org/abs/1410.7015) · [Primos em intervalos curtos](https://arxiv.org/abs/1611.07251)
 
 ## Testes de primalidade e criptografia RSA {#riemann-e-rsa}
 
 Uma aplicação da hipótese de Riemann **generalizada** aparece quando queremos saber se um inteiro muito grande é primo. Em 1976, Gary Miller propôs um teste que decide se o número é primo ou composto por meio de verificações aritméticas. Miller mostrou que, se a hipótese generalizada vale, seu teste sempre dá a resposta certa com um número de passos que cresce, no máximo, como uma potência do número de algarismos. [Artigo de Gary Miller](https://www.cs.cmu.edu/~glmiller/Publications/Papers/Mi76.pdf)
 
+Em 2002, Agrawal, Kayal e Saxena anunciaram o algoritmo AKS, que testa primalidade deterministicamente em tempo polinomial sem depender dessa hipótese. Portanto, a importância do resultado de Miller não está em tornar possível, pela primeira vez, um teste desse tipo. [Exposição do teste AKS](https://terrytao.wordpress.com/2009/08/11/the-aks-primality-test/).
+
 Saber testar primalidade é útil na geração de chaves do **RSA**, que começa pela escolha de dois primos grandes. Imagine que Beatriz quer receber uma mensagem confidencial de André. Ela divulga a chave pública, que inclui o produto desses dois primos, e guarda a chave privada. André usa a chave pública para cifrar a mensagem, e Beatriz usa a privada para lê-la. [Artigo original do RSA](https://people.csail.mit.edu/rivest/Rsapaper.pdf)
 
-A diferença aparece num exemplo pequeno. Um teste de primalidade informa que **91 é composto**. Fatorar 91 revela **quais são os fatores**, 7 e 13. Para gerar uma chave RSA, precisamos da primeira operação para escolher candidatos primos. Para recuperar uma chave privada por fatoração, precisaríamos da segunda, aplicada a um produto muito maior. Até onde se sabe, provar a hipótese generalizada confirmaria a garantia do teste de Miller sem fornecer um método rápido para fatorar esse produto.
+A diferença aparece num exemplo pequeno. Um teste de primalidade informa que **91 é composto**. Fatorar 91 revela **quais são os fatores**, 7 e 13. Para gerar uma chave RSA, precisamos da primeira operação para escolher candidatos primos. Para recuperar uma chave privada por fatoração, precisaríamos da segunda, aplicada a um produto muito maior. A demonstração da hipótese generalizada fornece a base para retirar a condição de hipótese do resultado de Miller, mas não implica, por si só, a existência de um algoritmo eficiente para fatorar esse produto. A confirmação formal da hipótese, portanto, não significa que o RSA tenha sido quebrado.
 
 # 🏆 O Instituto Clay e o prêmio de US$ 1 milhão {#premio-do-instituto-clay}
 
 Uma demonstração aceita também teria importância para o prêmio do **Instituto Clay**. Fundado em 1998 por Landon e Lavinia Clay para apoiar a pesquisa em matemática, o Instituto anunciou em Paris, em 2000, **sete Problemas do Milênio**, com **US$ 1 milhão por problema**. O encontro homenageou a palestra de David Hilbert em 1900. A hipótese de Riemann já fazia parte do oitavo problema da lista de Hilbert. [História do Instituto Clay](https://www.claymath.org/about/the-clay-mathematics-institute-overview-and-history/) · [Palestra de Hilbert](https://mathcs.clarku.edu/~djoyce/hilbert/problems.html) · [Problemas do Milênio](https://www.claymath.org/millennium-problems/)
 
-O prêmio exige uma solução completa, publicada em um veículo que cumpra as regras do Instituto. Precisam passar pelo menos dois anos desde essa publicação, e a solução precisa ter aceitação geral entre os matemáticos. [Regulamento oficial](https://www.claymath.org/millennium-problems/rules/)
+O prêmio exige uma solução completa, publicada em um veículo que cumpra as regras do Instituto. Devem transcorrer pelo menos dois anos desde a publicação qualificada, e a solução precisa obter aceitação geral na comunidade matemática mundial. A certificação formal por outras instituições não substitui essas condições. [Regulamento oficial](https://www.claymath.org/millennium-problems/rules/)
 
 ## Quantos problemas foram resolvidos? {#problemas-resolvidos-e-perelman}
 
-Na lista consultada em 21 de novembro de 2026, **apenas um dos sete** constava como resolvido, a **Conjectura de Poincaré**. O Clay classificava cinco como não resolvidos, incluindo Riemann. Navier–Stokes aparecia como ativo após o anúncio de uma aparente solução. [Lista oficial](https://www.claymath.org/millennium-problems/) · [Comunicado sobre Navier–Stokes](https://www.claymath.org/news/navier-stokes-announcement/)
+Na lista do Instituto Clay consultada em 2 de dezembro de 2026, a **Conjectura de Poincaré** continuava sendo o único Problema do Milênio classificado como resolvido. A hipótese de Riemann aparecia como ativa, apesar da certificação formal de novembro. Esse é o estado institucional da lista, e não um parecer contrário à correção da demonstração formal. [Lista oficial](https://www.claymath.org/millennium-problems/)
 
 O matemático russo **Grigori Perelman**, nascido em 1966, divulgou a prova da Conjectura de Poincaré em 2002 e 2003. Ele desenvolveu o trabalho de Richard Hamilton sobre o *fluxo de Ricci*, método que permite estudar a forma de um espaço ao deformar sua geometria. Perelman recusou a **Medalha Fields em 2006** e o **prêmio de US$ 1 milhão do Clay em 2010**. [Perfil de Perelman](https://www.mathunion.org/fileadmin/IMU/Prizes/Fields/2006/PerelmanENG.pdf) · [Registro da Medalha Fields](https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2006) · [Registro do prêmio Clay](https://www.claymath.org/news/poincare-chair-2/)
+
+# Considerações finais
+
+Da contagem dos primos ao estudo dos zeros da função zeta, a hipótese de Riemann ilustra como uma questão aparentemente elementar pode conduzir a estruturas matemáticas profundas. O episódio de novembro de 2026 acrescenta uma dimensão a essa história: a colaboração entre matemáticos, inteligência artificial e assistentes de demonstração formal.
+
+Claude auxiliou na descoberta e na formalização do argumento; Lean e os verificadores independentes forneceram mecanismos para conferir sua validade lógica. A compreensão conceitual das ideias e o reconhecimento institucional permanecem questões distintas. Essa distinção é essencial para avaliar o papel da inteligência artificial na produção de conhecimento matemático.
 
 ::: {.rodape}
 
@@ -202,6 +244,10 @@ O matemático russo **Grigori Perelman**, nascido em 1966, divulgou a prova da C
 - [NIST — Zeta and Related Functions](https://dlmf.nist.gov/25).
 - [Levent Alpöge — nota do anúncio](https://alpo.ge/remark.pdf).
 - [Konstantin Kakaes — Transformation](https://www.quantamagazine.org/updates/transformation/).
+- [Lean FRO e Mathlib Initiative — declaração conjunta de 21 de novembro de 2026](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/).
+- [Andrew Sutherland — registros da verificação formal](https://math.mit.edu/~drew/grh/).
+- [Michael Rubinstein — verificações independentes e guias de leitura](https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/).
+- [Instituto Clay — regras dos Problemas do Milênio](https://www.claymath.org/millennium-problems/rules/).
 
 :::
 
