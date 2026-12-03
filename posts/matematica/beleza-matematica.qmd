@@ -1,8 +1,9 @@
 ---
 title: "📘 🧮 A Beleza é o Primeiro Teste — G. H. Hardy e a Matemática como Arte"
-description: "Reflexões sobre a famosa frase de G. H. Hardy à luz da matemática pura, com exemplos clássicos de elegância matemática e visualizações gráficas."
+description: "Uma reflexão sobre a estética matemática de G. H. Hardy, com exemplos de Euclides, Euler e Wiles e uma conexão com a geometria do espaço-tempo."
 author: "Blog do Marcellini"
 date: 2025-06-23
+date-modified: 2026-12-03
 lang: pt-BR
 categories: [matemática, filosofia da matemática, artigo]
 tags: [matemática, filosofia da matemática, artigo]
@@ -21,7 +22,7 @@ execute:
   echo: false
   warning: false
   message: false
-  eval: false  # ← desativa execução de blocos mesmo se existirem
+  eval: false  # execução desativada por padrão; os dois gráficos R são exceções explícitas
 
 ---
 
@@ -31,60 +32,79 @@ execute:
 
 # 📘 🧮 A Beleza é o Primeiro Teste — G. H. Hardy e a Matemática como Arte
 
-> **“A beleza é o primeiro teste: não há lugar permanente no mundo para matemática feia.”**  
-> — *G. H. Hardy*, em *A Apologia de um Matemático*
+> **“A beleza é o primeiro teste: não há lugar permanente no mundo para matemática feia.”**
+>
+> — *G. H. Hardy*, em [*A Mathematician’s Apology*](https://www.cambridge.org/core/books/abs/mathematicians-apology/10/1ECD7C400B32DDEC3ADFBBE39C89D4D1) (1940, § 10; tradução livre).
 
 ::: {.bio}
 
 ![G. H. Hardy](../../images/hardy.jpg){width=120px style="float: left; margin-right: 1em;"}
 
-**Godfrey Harold Hardy** (1877–1947) foi um dos maiores matemáticos britânicos do início do século XX. Graduou-se em Trinity College, Cambridge, tornando-se fellow em 1900 e contribuindo significativamente para a teoria dos números e a análise matemática.
+**Godfrey Harold Hardy** (1877–1947) foi um dos maiores matemáticos britânicos do início do século XX. Estudou no Trinity College, da Universidade de Cambridge, onde se tornou *fellow* em 1900. Contribuiu significativamente para a análise matemática e a teoria analítica dos números.
 
-Hardy é conhecido por sua colaboração histórica com John E. Littlewood, e por ter sido mentor de Srinivasa Ramanujan, tornando-se um dos protagonistas da matemática pela sua sensibilidade à beleza matemática. Sua obra mais famosa, *A Mathematician’s Apology* (1940), justifica a matemática pura como um ato criativo — uma defesa apaixonada da “beleza antes da utilidade”.
+Hardy é conhecido por suas colaborações com John E. Littlewood e Srinivasa Ramanujan, que ajudou a trazer para Cambridge em 1914. Em seu ensaio *A Mathematician’s Apology* (1940), defende o valor intrínseco da matemática pura como atividade criativa, sem subordiná-la à utilidade imediata.
 
-Ele recebeu importantes distinções, como a Royal Medal (1920), De Morgan Medal (1929) e a Copley Medal (1947), confirmando sua influência atemporal no panorama matemático.
+Recebeu importantes distinções, entre elas a Royal Medal (1920), a De Morgan Medal (1929) e a Copley Medal (1947). [Fonte biográfica: MacTutor](https://mathshistory.st-andrews.ac.uk/Biographies/Hardy/).
 
-::: 
+:::
 
 
 ## Introdução
 
-Poucas frases capturam com tanta força o espírito da matemática pura quanto essa citação de G. H. Hardy. Para Hardy, a matemática deveria ser apreciada como se aprecia uma sinfonia, um poema ou uma obra de arte. Ele acreditava que, entre os muitos critérios possíveis para julgar uma teoria, **a beleza era o mais fundamental** — e o primeiro a ser invocado.
+Poucas frases capturam com tanta força o espírito da matemática pura quanto essa citação de G. H. Hardy. Para Hardy, a matemática deveria ser apreciada como se aprecia uma sinfonia, um poema ou uma obra de arte. Para ele, a beleza era um critério inicial de apreciação das ideias matemáticas, ao lado de sua profundidade e relevância. Isso não significa que a beleza possa substituir a correção lógica de uma demonstração.
+
+O texto principal pode ser lido sem conhecimentos especializados. Os blocos **Para aprofundar**, inicialmente recolhidos, apresentam as demonstrações e os detalhes matemáticos para quem desejar explorar os resultados com maior rigor.
 
 ## A Estética na Matemática Pura
 
-Na matemática pura, **a busca não é utilitária**, mas sim **conceitual, estrutural, abstrata**. O matemático pergunta: *isso é coerente? profundo? inevitável? belo?* Uma teoria que resolve um problema, mas o faz de maneira feia ou disforme, tende a ser esquecida.
+Na matemática pura, a investigação pode ser motivada pelo interesse intrínseco das ideias, sem depender de uma aplicação imediata. O matemático pergunta: *isso é coerente? profundo? inevitável? belo?* A elegância pode ajudar a revelar a estrutura de um problema, embora uma demonstração longa ou tecnicamente difícil também possa ser decisiva. Além disso, descobertas motivadas pela abstração podem adquirir aplicações inesperadas.
 
 Hardy via a matemática como arte formal baseada em ideias abstratas. A beleza, nesse contexto, se manifesta de várias formas:
 
 - **Simplicidade inesperada**.
 - **Generalidade elegante**.
 - **Conexões surpreendentes entre áreas distintas**.
-- **Demonstrações inevitáveis, que “não poderiam ser de outro jeito”.**
+- **Demonstrações que fazem a conclusão parecer natural**, ao revelar por que ela decorre das hipóteses.
 
 ## Exemplos Clássicos de Beleza Matemática
 
 ### A Prova de Euclides da Infinitude dos Primos
 
-A clássica demonstração de Euclides é um ícone de elegância:
+A clássica demonstração da infinitude dos primos, apresentada nos *Elementos* de Euclides (livro IX, proposição 20), é um ícone de elegância. Números primos são inteiros maiores que 1 divisíveis apenas por 1 e por si mesmos. Será que existe um último número primo?
 
-$$
-\text{Suponha que haja apenas } p_1, p_2, \dots, p_n.
-$$
-$$
-\text{Considere } N = p_1 p_2 \dots p_n + 1.
-$$
+A ideia é surpreendentemente simples: escolha qualquer lista finita de primos, multiplique-os e adicione 1. O número obtido não é divisível por nenhum primo da lista. Ele próprio pode ser primo ou composto, mas necessariamente possui um divisor primo que ainda não estava na lista.
 
-Esse número $N$ não é divisível por nenhum dos $p_i$, levando a um novo primo. A conclusão é inevitável, e o raciocínio, direto. **Não há gordura. Não há excessos. Apenas beleza.**
+Assim, qualquer lista finita de primos pode ser ampliada. Não há um último primo. A conclusão nasce de uma única construção. É essa economia de ideias que torna a demonstração tão elegante.
 
 #### 🔷 Diagrama ilustrativo da ideia de Euclides
 
-::: {.callout-tip icon="🔢" title="Visualização da Prova de Euclides"}
+Parta de uma lista finita de primos → multiplique → adicione 1 → escolha um divisor primo do resultado → encontre um primo ausente da lista.
 
-A demonstração de Euclides pode ser representada visualmente:  
-suponha um conjunto finito de primos → multiplique → adicione 1 → aparece um novo primo.
+![Diagrama da prova de Euclides](../../images/euclides-primos-diagrama.png)
 
-![Diagrama da Prova de Euclides](../../images/euclides-primos-diagrama.png)
+::: {.callout-note collapse="true" title="Para aprofundar — a demonstração da infinitude dos primos"}
+
+Em uma versão moderna por contradição, suponhamos que todos os números primos estejam na lista finita $p_1,p_2,\ldots,p_n$. Consideremos
+
+$$
+N=p_1p_2\cdots p_n+1.
+$$
+
+Como $N>1$, ele possui pelo menos um divisor primo $q$. Para cada $i$, temos
+
+$$
+N\equiv 1\pmod{p_i}.
+$$
+
+Portanto, nenhum dos $p_i$ divide $N$. Em particular, $q$ não pertence à lista, contrariando a hipótese de que ela continha todos os primos. Logo, existem infinitos números primos.
+
+O argumento não exige que $N$ seja primo. Por exemplo, para a lista $2,3,5,7,11,13$, obtemos
+
+$$
+N=30031=59\cdot509,
+$$
+
+que é composto, mas possui divisores primos ausentes da lista.
 
 :::
 
@@ -94,149 +114,366 @@ $$
 \boxed{e^{i\pi} + 1 = 0}
 $$
 
-Cinco das constantes mais fundamentais da matemática — $e$, $i$, $\pi$, $1$, $0$ — reunidas numa única equação. Um encontro improvável e ainda assim perfeitamente natural.
+Cinco objetos matemáticos fundamentais — a base $e$ dos logaritmos naturais, a unidade imaginária $i$, a constante $\pi$, a unidade multiplicativa $1$ e a unidade aditiva $0$ — reunidos numa única equação. A identidade conecta análise, álgebra e geometria de maneira surpreendente.
 
 #### 🔷 Gráfico da Identidade de Euler
 
-A ponte entre exponenciais complexas e funções trigonométricas é dada pela **fórmula de Euler**:
-
-$$
-e^{ix} = \cos(x) + i \sin(x)
-$$
-
-Essa equação mostra que $e^{ix}$ descreve um ponto no **círculo unitário** do plano complexo, com $\cos(x)$ como parte real e $\sin(x)$ como parte imaginária.  
-A seguir, representamos graficamente essas duas componentes separadas.
+A fórmula de Euler estabelece uma ponte entre a função exponencial e as funções seno e cosseno. O gráfico a seguir mostra essas duas funções: elas descrevem as coordenadas de um ponto em movimento sobre uma circunferência.
 
 ```{r gráfico da identidade de Euler}
+#| eval: true
+#| fig-alt: "Curvas do cosseno e do seno entre zero e dois pi, representando as partes real e imaginária da exponencial complexa."
 curve(cos(x), 0, 2*pi, col = "blue", ylim = c(-1.5, 1.5), ylab = "Re/Im", xlab = "x", lwd = 2)
 curve(sin(x), 0, 2*pi, col = "red", add = TRUE, lwd = 2)
 legend("topright", legend = c("Re = cos(x)", "Im = sin(x)"), col = c("blue", "red"), lwd = 2)
 ```
 
-#### 🔷 Representação geométrica de $e^{ix}$ no plano complexo
+Para quem deseja reproduzir o gráfico, apresento a seguir duas implementações equivalentes, em R e em Python.
 
-Isso significa que $e^{ix}$ descreve um ponto girando no **círculo unitário** do plano complexo —  
-com $\cos(x)$ como a parte real e $\sin(x)$ como a parte imaginária.
+::: {.callout-note collapse="true" title="Código em R — gráfico da identidade de Euler"}
 
-![Trajetória de $e^{ix}$ no plano complexo](../../images/euler-circulo-eix.png)
+O código abaixo utiliza os recursos gráficos nativos do R, sem necessidade de instalar pacotes adicionais. É o mesmo código utilizado para gerar o gráfico acima.
 
-### A Prova de Wiles do Último Teorema de Fermat
-
-::: {.callout-important icon="📜" title="O Último Teorema de Fermat"}
-
-> **Enunciado:**  
-> Não existem inteiros positivos $x, y, z$ que satisfaçam a equação  
-> $$
-> x^n + y^n = z^n
-> $$
-> para qualquer inteiro $n > 2$.
-
-O teorema foi enunciado por Pierre de Fermat em 1637 em uma margem de livro, com a famosa nota:  
-> “Descobri uma demonstração verdadeiramente maravilhosa, mas esta margem é estreita demais para contê-la.”  
-A afirmação permaneceu sem prova por mais de **350 anos**.
+```r
+curve(cos(x), 0, 2*pi, col = "blue", ylim = c(-1.5, 1.5), ylab = "Re/Im", xlab = "x", lwd = 2)
+curve(sin(x), 0, 2*pi, col = "red", add = TRUE, lwd = 2)
+legend("topright", legend = c("Re = cos(x)", "Im = sin(x)"), col = c("blue", "red"), lwd = 2)
+```
 
 :::
 
-Apesar da complexidade técnica, a demonstração de Andrew Wiles é bela por outra razão:  
-ela **unifica conceitos profundamente distintos**, como curvas elípticas e formas modulares.  
-A visão abrangente que ela proporciona é, em si, **estética**.
+::: {.callout-note collapse="true" title="Código em Python — gráfico da identidade de Euler"}
+
+A versão em Python utiliza NumPy para calcular os valores das funções trigonométricas e Matplotlib para representá-las graficamente. O código pode ser executado em um notebook Jupyter ou em um script Python com essas bibliotecas instaladas.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Ângulos em radianos, de 0 a 2π.
+x = np.linspace(0, 2 * np.pi, 500)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.plot(x, np.cos(x), color="blue", linewidth=2, label="Re = cos(x)")
+ax.plot(x, np.sin(x), color="red", linewidth=2, label="Im = sin(x)")
+ax.set_xlim(0, 2 * np.pi)
+ax.set_ylim(-1.5, 1.5)
+ax.set_xlabel("x")
+ax.set_ylabel("Re/Im")
+ax.legend(loc="upper right")
+fig.tight_layout()
+plt.show()
+```
+
+:::
+
+#### 🔷 Representação geométrica de $e^{ix}$ no plano complexo
+
+Imagine um ponto que parte da posição $(1,0)$ e percorre uma circunferência de raio 1. Ao completar meia volta, chega à posição $(-1,0)$. É justamente esse movimento que a identidade de Euler expressa: $e^{i\pi}=-1$.
+
+![Trajetória de $e^{ix}$ no plano complexo](../../images/euler-circulo-eix.png)
+
+::: {.callout-note collapse="true" title="Para aprofundar — a fórmula de Euler por séries de potências"}
+
+Para $z\in\mathbb{C}$, a exponencial complexa é dada pela série absolutamente convergente
+
+$$
+e^z=\sum_{n=0}^{\infty}\frac{z^n}{n!}.
+$$
+
+Tomando $z=ix$, com $x\in\mathbb{R}$, e separando os termos de grau par e ímpar, obtemos
+
+$$
+\begin{aligned}
+e^{ix}
+&=\sum_{k=0}^{\infty}\frac{(-1)^k x^{2k}}{(2k)!}
++i\sum_{k=0}^{\infty}\frac{(-1)^k x^{2k+1}}{(2k+1)!}\\
+&=\cos x+i\sin x.
+\end{aligned}
+$$
+
+A convergência absoluta justifica a separação dos termos. Como $\cos^2 x+\sin^2 x=1$, o módulo de $e^{ix}$ é sempre 1. Quando $x$ varia de 0 a $2\pi$, o ponto $(\cos x,\sin x)$ percorre o círculo unitário uma vez, no sentido anti-horário.
+
+Em particular, tomando $x=\pi$,
+
+$$
+e^{i\pi}=\cos\pi+i\sin\pi=-1,
+$$
+
+o que fornece $e^{i\pi}+1=0$.
+
+:::
+
+### A Prova de Wiles do Último Teorema de Fermat
+
+O último teorema de Fermat afirma que, para cada inteiro $n>2$, não existem inteiros positivos $x,y,z$ que satisfaçam
+
+$$
+x^n+y^n=z^n.
+$$
+
+Por volta de 1637, Pierre de Fermat registrou o enunciado na margem de um exemplar da *Aritmética* de Diofanto, afirmando ter uma demonstração. Em tradução livre, sua nota diz:
+
+> “Descobri uma demonstração verdadeiramente maravilhosa, mas esta margem é estreita demais para contê-la.”
+
+A afirmação geral permaneceu sem uma demonstração conhecida por mais de **350 anos**.
+
+Apesar da complexidade técnica, a demonstração de Andrew Wiles é bela por outra razão: ela **estabelece conexões entre estruturas aparentemente distantes**, como curvas elípticas e formas modulares. Em vez de atacar diretamente a equação de Fermat, a demonstração mostra que uma eventual solução levaria a uma contradição em outra área da matemática.
+
+A beleza aqui está na própria arquitetura da prova, que revela uma unidade conceitual profunda. Uma demonstração não precisa ser curta para ser elegante.
 
 #### 🔷 Diagrama conceitual da prova de Wiles
 
 ![Diagrama da demonstração de Wiles](../../images/wiles-diagrama-novo.png)
 
-::: {.callout-note icon="🧩" title="Comentário sobre o diagrama"}
+::: {.callout-note collapse="true" title="Para aprofundar — a estrutura lógica da demonstração de Wiles"}
 
 O diagrama resume a genialidade da abordagem de Andrew Wiles ao Último Teorema de Fermat.
 
-- O ponto de partida é **Fermat**, com sua famosa afirmação sem demonstração.  
-- A **Conjectura de Taniyama–Shimura** entra como ponte inesperada: ela sugere que **toda curva elíptica racional é modular**.  
-- A demonstração de Wiles mostrou que, se a conjectura fosse válida para um caso específico, o Teorema de Fermat seria automaticamente verdadeiro.  
-- Para isso, Wiles estabeleceu conexões profundas entre **curvas elípticas** e **formas modulares**.  
-- A linha de chegada é a **demonstração de Wiles**, resultado da fusão dessas ideias.
+- Suponha que exista uma solução em inteiros positivos para algum expoente $n>2$. Pelas reduções clássicas, basta considerar o caso $n=4$ (já conhecido) e os expoentes primos ímpares; o caso $n=3$ também era conhecido.
+- Para um hipotético contraexemplo com expoente primo $p\geq5$, a construção de **Gerhard Frey** associa uma curva elíptica semiestável definida sobre $\mathbb{Q}$.
+- O teorema de **Kenneth Ribet** implica que essa curva de Frey não poderia ser modular.
+- **Andrew Wiles**, com a contribuição de **Richard Taylor** na correção final, demonstrou a modularidade de todas as curvas elípticas semiestáveis sobre $\mathbb{Q}$ — o caso necessário da então conjectura de Taniyama–Shimura–Weil.
+- A curva associada ao contraexemplo teria de ser modular e não modular ao mesmo tempo. Essa contradição exclui a existência do contraexemplo.
 
-A beleza aqui não está apenas no resultado final, mas na própria **arquitetura da prova** — interligando áreas antes consideradas distantes.  
-Como Hardy sugeriu, **essa matemática sobrevive porque é bela**.
+A prova completa da conjectura de modularidade para curvas elípticas sobre $\mathbb{Q}$ foi obtida posteriormente. [Artigos de 1995](https://annals.math.princeton.edu/1995/141-3) · [Prêmio Abel de 2016](https://abelprize.no/abel-prize-laureates/2016).
 
 :::
 
 #### 🕰️ Cronologia da demonstração de Wiles
 
-::: {.callout-note icon="🧭" title="Linha do tempo"}
-
-- **1637:** Fermat enuncia o teorema sem prova.
+- **c. 1637:** Fermat registra o enunciado e afirma ter uma prova, sem apresentá-la.
 - **Séculos XVIII–XIX:** Casos especiais provados para expoentes $n = 3, 4, 5, 7$, entre outros.
-- **1980s:** Surgem conexões entre o Teorema de Fermat e a **Conjectura de Taniyama–Shimura**.
-- **1993:** Andrew Wiles anuncia uma prova completa — baseada na modularidade de certas curvas elípticas.
-- **1994:** Uma falha é encontrada, mas Wiles e Taylor corrigem o argumento.
-- **1995:** A prova é oficialmente aceita e publicada.
+- **Década de 1980:** Frey, Serre e Ribet estabelecem a conexão entre o problema de Fermat e a modularidade de curvas elípticas.
+- **1993:** Andrew Wiles anuncia uma demonstração; durante sua revisão, identifica-se uma lacuna no argumento.
+- **1994:** Wiles e Richard Taylor encontram uma maneira de superar a dificuldade.
+- **1995:** Os artigos de Wiles e de Taylor–Wiles são publicados nos *Annals of Mathematics*.
+- **2016:** Wiles recebe o Prêmio Abel pela demonstração do último teorema de Fermat por meio da modularidade de curvas elípticas semiestáveis.
 
-O teorema foi finalmente demonstrado usando ferramentas da matemática moderna — **não previstas nem remotamente por Fermat**.
-
-:::
+O teorema foi demonstrado com ferramentas desenvolvidas séculos depois da época de Fermat.
 
 ## A Beleza como Filtro
 
-A frase de Hardy é também uma crítica à matemática feita sem apuro conceitual.  
-Provas feias, fórmulas artificiais ou estruturas remendadas podem até resolver um problema —  
-mas **raramente sobrevivem ao tempo**.
+A frase de Hardy propõe um ideal estético: procurar argumentos que não apenas estabeleçam uma conclusão, mas esclareçam as razões pelas quais ela é verdadeira. Uma demonstração inicialmente longa pode abrir caminhos para explicações mais simples, sem perder seu valor histórico ou científico.
 
-Com o tempo, apenas o que é **essencial** permanece.  
-E o essencial, quase sempre, é **belo**.
+O gosto matemático varia entre épocas e pesquisadores. A beleza pode orientar a investigação, sugerir conjecturas e favorecer novas conexões, mas **não é uma garantia de verdade**. O critério lógico de validade continua indispensável.
 
 ## Palavras de Hardy
 
-::: {.callout-quote icon="🎨" title="Hardy sobre a Matemática Pura"}
+No § 10 de *A Mathematician’s Apology*, Hardy aproxima o trabalho do matemático daquele do pintor e do poeta: em sua perspectiva, todos criam padrões, mas os padrões matemáticos são constituídos por ideias. A maneira como essas ideias se articulam é parte de sua beleza.
 
-> “A matemática pura é, por sua natureza, uma arte criativa, e não uma arte utilitária.”  
->
-> “A matemática, como a poesia, deve ser bela. As ideias, como as palavras, devem se encaixar perfeitamente.”  
->
-> “Não há escapatória: o matemático, como o pintor ou o poeta, deve ser um criador de padrões.”
-
-:::
+Essa comparação, assim como a defesa do valor intrínseco da matemática pura, ajuda a compreender a epígrafe deste artigo. [Leia o texto de Hardy](https://www.cambridge.org/core/books/abs/mathematicians-apology/10/1ECD7C400B32DDEC3ADFBBE39C89D4D1).
 
 ## ✍️ Comentário Pessoal
 
-::: {.callout-note icon="✍️" title="Reflexão do autor"}
+Sou formado em matemática pura e sempre fui apaixonado pela teoria da relatividade, tanto especial quanto geral. A matemática que estrutura essas teorias físicas é, para mim, de uma beleza indescritível.
 
-Sou formado em matemática pura, e sempre fui apaixonado pela teoria da relatividade, tanto especial quanto geral.  
-A matemática que estrutura essas teorias físicas é, para mim, de uma beleza indescritível.
+Uma das ideias mais marcantes que encontrei foi a noção de **quadrivetor velocidade** no espaço-tempo quadridimensional.
 
-Uma das ideias mais marcantes que encontrei foi a noção de **quadrivetor velocidade** no espaço-tempo quadridimensional.  
-Perceber que uma grandeza física como a velocidade pode ser expressa como um vetor no espaço de Minkowski — com a soma quadrática de suas componentes igual a $c^2$ — me revelou algo de extrema profundidade.
+Na relatividade especial, o movimento de um corpo com massa é descrito por um objeto matemático que reúne uma parte espacial e uma componente temporal. O que mais me impressionou foi descobrir que seu comprimento, medido segundo a geometria do espaço-tempo de Minkowski, permanece constante e é igual à velocidade da luz no vácuo.
 
-Quando compreendi que, para qualquer corpo com massa, a **norma do quadrivetor velocidade** é sempre $c$, entendi também o seguinte:  
-se estamos em repouso, nossa velocidade espacial é zero, e nossa velocidade temporal é $c$;  
-à medida que nos movemos, parte dessa “velocidade total” é transferida ao espaço, reduzindo nossa velocidade no tempo.  
-Mas a soma vetorial — no sentido da métrica pseudo-euclideana — permanece constante.  
-Isso implica, de forma direta, a **dilatação temporal**: envelhecemos menos quando estamos em movimento.
+Quando estamos em repouso em relação a um referencial, a parte espacial do quadrivetor velocidade é nula, e sua componente temporal é igual à velocidade da luz. Quando estamos em movimento em relação a esse referencial, ambas são não nulas. As componentes mudam, mas o comprimento do quadrivetor permanece o mesmo.
 
-Mais tarde, ao estudar relatividade geral, descobri que o espaço-tempo é uma **variedade diferencial pseudo-riemanniana**, com uma métrica que se curva em resposta à presença de massa e energia.  
-A frase de Wheeler me acompanhou desde então:
+Essa constância não resulta de uma soma comum das componentes, mas da própria geometria do espaço-tempo. É essa propriedade geométrica que tanto me encanta.
 
-> *“O espaço diz à matéria como ela deve se mover, e a matéria diz ao espaço como ele deve se curvar.”*
+::: {.callout-note collapse="true" title="Para aprofundar — o quadrivetor velocidade"}
 
-Essa síntese é, para mim, de uma beleza ímpar.
+Adotando a assinatura métrica $(+,-,-,-)$, escrevemos as coordenadas espaço-temporais como $X^\mu=(ct,\mathbf{x})$. Para uma partícula de massa não nula, o quadrivetor velocidade é a derivada em relação ao tempo próprio $\tau$:
 
-Também me encanta a ideia de que a física ainda busca uma **teoria unificada** — algo que integre a relatividade geral com a mecânica quântica.  
-Se um dia conseguirmos explicar o macro e o micro com uma só estrutura matemática coerente, isso será, sem dúvida, um triunfo supremo do pensamento humano.
+$$
+U^\mu=\frac{dX^\mu}{d\tau}=\gamma(c,\mathbf{v}),
+\qquad
+\gamma=\frac{1}{\sqrt{1-v^2/c^2}},
+$$
 
-Por fim, como matemático, reconheço a mesma beleza nos alicerces formais da própria matemática.  
-A forma axiomática como desenvolvemos teoremas, estruturas e teorias exige elegância, coerência e inevitabilidade.  
-Não é por acaso que Hardy disse que **a beleza é o primeiro teste**.  
-Essa afirmação não é apenas filosófica — é um critério silencioso que nos guia enquanto provamos.
+em que $\mathbf{v}=d\mathbf{x}/dt$ e $v=\|\mathbf{v}\|$. Com a métrica de Minkowski $\eta_{\mu\nu}=\operatorname{diag}(1,-1,-1,-1)$ e a convenção de soma sobre índices repetidos, obtemos
+
+$$
+\begin{aligned}
+U^\mu U_\mu
+&=\eta_{\mu\nu}U^\mu U^\nu\\
+&=\gamma^2(c^2-v^2)\\
+&=c^2.
+\end{aligned}
+$$
+
+Portanto,
+
+$$
+\boxed{U^\mu U_\mu=c^2}.
+$$
+
+O produto escalar é invariante sob transformações de Lorentz. Assim, para esse quadrivetor temporal e na assinatura adotada, seu comprimento lorentziano é
+
+$$
+\sqrt{U^\mu U_\mu}=c.
+$$
+
+Não se trata de uma soma euclidiana de quadrados, nem de uma soma aritmética das componentes. Com a assinatura oposta, $(-,+,+,+)$, o produto escalar é $-c^2$, e o comprimento é dado por $\sqrt{|U^\mu U_\mu|}=c$.
+
+No referencial de repouso instantâneo da partícula, $U^\mu=(c,0,0,0)$. Em um referencial inercial no qual a partícula possui velocidade espacial de módulo $v$, a componente temporal é $\gamma c$ e aumenta com $v$.
+
+[Material de apoio: cinemática relativística](https://galileoandeinstein.phys.virginia.edu/Elec_Mag/2022_Lectures/EM_62_SR_Formalism.html).
 
 :::
 
+Outra consequência fascinante dessa geometria é perceber que a passagem do tempo não é absoluta. Imagine dois relógios inicialmente sincronizados: um permanece na Terra e o outro realiza uma viagem a velocidades próximas à da luz. Ao se reencontrarem, o relógio viajante pode ter registrado muito menos tempo. O fenômeno relativístico por trás desse exemplo é conhecido como **dilatação temporal**.
+
+Encontramos uma extraordinária manifestação desse fenômeno na natureza. Os **múons**, partículas produzidas pela interação dos raios cósmicos com a atmosfera terrestre, possuem um tempo médio de vida extremamente curto: cerca de 2,2 milionésimos de segundo, quando medido em seu próprio referencial. Entretanto, como muitos deles viajam a velocidades próximas à da luz, uma quantidade muito maior chega à superfície terrestre do que esperaríamos sem os efeitos relativísticos.
+
+O que me fascina não é apenas o fenômeno físico em si, mas a elegância da estrutura matemática que permite compreendê-lo. Encontrar uma relação tão profunda entre geometria, espaço, movimento e tempo faz-me compreender ainda melhor o significado das palavras de Hardy sobre a beleza matemática.
+
+::: {.callout-note collapse="true" title="Para aprofundar — a geometria da dilatação temporal"}
+
+Para uma trajetória temporal, o elemento de tempo próprio satisfaz
+
+$$
+c^2d\tau^2=c^2dt^2-d\mathbf{x}\cdot d\mathbf{x}.
+$$
+
+Dividindo por $c^2dt^2$ e considerando uma trajetória orientada para o futuro, segue que
+
+$$
+\frac{d\tau}{dt}=\frac{1}{\gamma}=\sqrt{1-\frac{v^2}{c^2}}.
+$$
+
+Reorganizando os termos, encontramos outra identidade:
+
+$$
+\boxed{\left(\frac{v}{c}\right)^2+\left(\frac{d\tau}{dt}\right)^2=1}.
+$$
+
+Multiplicando por $c^2$, obtemos a forma dimensional
+
+$$
+\boxed{v^2+\left(c\frac{d\tau}{dt}\right)^2=c^2}.
+$$
+
+Essa relação expressa uma complementaridade entre a velocidade espacial e a taxa de passagem do tempo próprio, em um referencial escolhido.
+
+É importante distinguir a grandeza $c\,d\tau/dt=c/\gamma$ da componente temporal $U^0=\gamma c$ do quadrivetor velocidade. A primeira representa, em unidades de velocidade, a taxa de passagem do tempo próprio em relação ao tempo coordenado, enquanto a segunda representa a variação da coordenada temporal $ct$ em relação ao tempo próprio.
+
+Embora ambas sejam iguais a $c$ quando o corpo está em repouso no referencial considerado, apresentam comportamentos opostos: à medida que a velocidade espacial aumenta, a primeira diminui e a segunda aumenta.
+
+A igualdade normalizada permite uma representação por um quarto de circunferência unitária no plano das variáveis $v/c$ e $d\tau/dt$. Em repouso, temos $v=0$ e $d\tau/dt=1$; no limite $v\to c^-$, a razão $d\tau/dt$ tende a zero. O limite não significa que uma partícula massiva possa atingir a velocidade da luz.
+
+Em uma dimensão espacial, a invariância do quadrivetor velocidade, por sua vez, corresponde ao ramo futuro da hipérbole
+
+$$
+\left(\frac{U^0}{c}\right)^2-\left(\frac{U^1}{c}\right)^2=1,\qquad U^0>0.
+$$
+
+O gráfico compara as duas relações para $v=0{,}8c$, com movimento no sentido positivo do eixo espacial.
+
+```{r}
+#| label: fig-geometria-relativistica
+#| eval: true
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "Hipérbole do quadrivetor velocidade (à esquerda) e quarto de circunferência da relação entre velocidade e tempo próprio (à direita)."
+#| fig-alt: "Dois gráficos: à esquerda, ramo superior de uma hipérbole com ponto em U1/c igual a 4/3 e U0/c igual a 5/3; à direita, quarto de circunferência com ponto em v/c igual a 0,8 e d tau/dt igual a 0,6."
+local({
+  old <- par(mfrow = c(1, 2), mar = c(4.4, 4.6, 3.2, 0.8))
+  beta <- 0.8
+  gamma <- 1 / sqrt(1 - beta^2)
+  u <- seq(-2, 2, length.out = 500)
+  plot(u, sqrt(1 + u^2), type = "l", lwd = 2, col = "#2365A8",
+       asp = 1, xlim = c(-2, 2), ylim = c(0, 2.5),
+       xlab = expression(U^1/c), ylab = expression(U^0/c),
+       main = "Geometria de Minkowski")
+  lines(u, abs(u), lty = 2, col = "gray50")
+  segments(0, 0, gamma * beta, gamma, lwd = 2)
+  points(gamma * beta, gamma, pch = 19, col = "#B45516")
+  b <- seq(0, 1, length.out = 500)
+  rate <- sqrt(1 - beta^2)
+  plot(b, sqrt(1 - b^2), type = "l", lwd = 2, col = "#2365A8",
+       asp = 1, xlim = c(0, 1.05), ylim = c(0, 1.05),
+       xlab = expression(v/c), ylab = expression(d*tau/d*t),
+       main = "Tempo próprio")
+  segments(0, 0, beta, rate, lwd = 2)
+  segments(beta, 0, beta, rate, lty = 2)
+  segments(0, rate, beta, rate, lty = 2)
+  points(beta, rate, pch = 19, col = "#B45516")
+  par(old)
+})
+```
+
+A circunferência não representa a norma do quadrivetor velocidade: são relações distintas. A primeira relação, hiperbólica, envolve as componentes do quadrivetor; a segunda envolve a velocidade espacial e a taxa de tempo próprio, ambas relativas ao referencial escolhido.
+
+Para movimento uniforme, $\Delta\tau=\Delta t/\gamma$. Para $v=0{,}8c$, temos $\gamma=5/3$. A comparação do envelhecimento entre relógios que se reencontram exige considerar as respectivas trajetórias no espaço-tempo.
+
+[Material de apoio: dilatação temporal](https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation).
+
+:::
+
+::: {.callout-note collapse="true" title="Para aprofundar — os múons e a evidência experimental da dilatação temporal"}
+
+O tempo médio de vida próprio de um múon é aproximadamente $\tau_0=2{,}2\,\mu\mathrm{s}$. Consideremos, como exemplo ilustrativo, um múon com velocidade constante $v=0{,}999c$. Desprezando perdas de energia, seu fator de Lorentz é
+
+$$
+\gamma=\frac{1}{\sqrt{1-0{,}999^2}}\approx22{,}37.
+$$
+
+No referencial terrestre, seu tempo médio de vida torna-se
+
+$$
+\overline{t}=\gamma\tau_0\approx49{,}2\,\mu\mathrm{s}.
+$$
+
+Assim, a distância média percorrida antes do decaimento é $\overline{d}=v\overline{t}\approx14{,}7\,\mathrm{km}$. Se desconsiderássemos a dilatação temporal, obteríamos apenas $v\tau_0\approx659\,\mathrm{m}$. Essas distâncias são médias estatísticas, não limites máximos de percurso.
+
+Em 1963, David H. Frisch e James H. Smith publicaram os resultados de um experimento que comparou a detecção de múons no Monte Washington, nos Estados Unidos, e ao nível do mar, em Cambridge, Massachusetts. As contagens observadas sustentaram quantitativamente as previsões da relatividade especial. Os números do exemplo acima são ilustrativos e não correspondem aos dados daquele experimento.
+
+No referencial do múon, a descrição equivalente envolve a contração do comprimento do percurso na atmosfera. A concordância entre essas duas descrições é mais uma expressão da unidade matemática da teoria.
+
+[Referência: Frisch e Smith (1963)](https://doi.org/10.1119/1.1969508).
+
+:::
+
+Minha curiosidade pela teoria da relatividade geral levou-me a conhecer, ainda que de maneira introdutória, algumas das estruturas matemáticas que a fundamentam. Uma das ideias que mais me fascinam é a representação do espaço-tempo como uma variedade diferenciável de dimensão quatro, dotada de uma métrica lorentziana.
+
+A possibilidade de descrever a gravitação por meio da geometria do espaço-tempo é, para mim, uma das mais belas conexões entre a matemática e a física.
+
+::: {.callout-note collapse="true" title="Para aprofundar — as equações de campo de Einstein"}
+
+As equações de campo de Einstein, em unidades usuais e incluindo a constante cosmológica, podem ser expressas por
+
+$$
+\boxed{G_{\mu\nu}+\Lambda g_{\mu\nu}
+=\frac{8\pi G}{c^4}T_{\mu\nu}}.
+$$
+
+Nessa expressão:
+
+- $G_{\mu\nu}$ é o tensor de Einstein;
+- $g_{\mu\nu}$ é o tensor métrico;
+- $\Lambda$ é a constante cosmológica;
+- $T_{\mu\nu}$ é o tensor de energia-momento;
+- $G$ é a constante gravitacional de Newton.
+
+As equações relacionam a geometria do espaço-tempo ao seu conteúdo de energia, momento e tensões. A curvatura também pode estar presente em regiões de vácuo, como no caso das ondas gravitacionais.
+
+:::
+
+A conhecida síntese de John Archibald Wheeler me acompanhou desde então: a geometria do espaço-tempo orienta o movimento da matéria, e a matéria participa da determinação dessa geometria. [Relatividade geral — Gravity Probe B, Universidade Stanford](https://einstein.stanford.edu/SPACETIME/spacetime2.html).
+
+Essa síntese é, para mim, de uma beleza ímpar.
+
+Também me encanta a ideia de que a física ainda busca uma **teoria unificada** — algo que concilie a relatividade geral com a mecânica quântica. Uma teoria quântica da gravitação que seja matematicamente coerente e empiricamente adequada representaria um avanço fundamental do pensamento humano.
+
+Por fim, como matemático, reconheço a mesma beleza nos alicerces formais da própria matemática. A forma axiomática como desenvolvemos teoremas, estruturas e teorias exige rigor e coerência, mas frequentemente também nos conduz à elegância.
+
+Não é por acaso que Hardy disse que **a beleza é o primeiro teste**. Vejo nessa afirmação um ideal que nos orienta na busca de demonstrações capazes não apenas de estabelecer verdades, mas também de revelar as razões profundas pelas quais elas são verdadeiras.
+
+Se Hardy encontrou a beleza na matemática independentemente de suas aplicações, encontro também uma beleza extraordinária no fato de que suas estruturas abstratas sejam capazes de revelar aspectos tão profundos da natureza.
 
 ## Conclusão
 
-A matemática que sobrevive é aquela que inspira.  
-Para quem vive a matemática pura, onde o valor de uma teoria não se mede pela aplicação, mas pela profundidade,  
-**a frase de Hardy serve como um farol**.
+Os exemplos de Euclides, Euler e Wiles mostram três dimensões da beleza matemática: economia de ideias, unidade entre conceitos e profundidade estrutural. A relatividade acrescenta outra: a capacidade de uma estrutura abstrata descrever fenômenos da natureza.
 
-> Em última instância, **a beleza não é um adorno da matemática — é seu critério de permanência.**
+A frase de Hardy serve como um farol para quem aprecia a matemática pura, sem que seu valor precise ser reduzido à utilidade imediata. Beleza e rigor não são critérios concorrentes: uma demonstração válida pode também revelar a razão profunda de um resultado.
+
+> **A beleza não substitui a verdade matemática; pode, porém, iluminar o caminho que nos permite compreendê-la.**
 
 ::: {.rodape}
 
@@ -244,11 +481,31 @@ Para quem vive a matemática pura, onde o valor de uma teoria não se mede pela 
 # 📚 Bibliografia e Leitura Adicional
 
 
-- <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Hardy/" target="_blank" rel="noopener">Hardy no MacTutor History of Mathematics</a>  
+- HARDY, G. H. *A Mathematician’s Apology*. Cambridge University Press, 1940. [§ 10: padrões e beleza matemática](https://www.cambridge.org/core/books/abs/mathematicians-apology/10/1ECD7C400B32DDEC3ADFBBE39C89D4D1).
+
+- <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Hardy/" target="_blank" rel="noopener">Hardy no MacTutor History of Mathematics</a>
+
   Uma biografia detalhada sobre sua trajetória e contribuições.
 
-- <a href="https://pt.wikipedia.org/wiki/Godfrey_Harold_Hardy" target="_blank" rel="noopener">G. H. Hardy — Wikipédia</a>  
+- <a href="https://pt.wikipedia.org/wiki/Godfrey_Harold_Hardy" target="_blank" rel="noopener">G. H. Hardy — Wikipédia</a>
+
   Informações introdutórias em português sobre sua vida e obra.
+
+- EUCLIDES. *Elementos*, livro IX, proposição 20. [Enunciado e demonstração](https://www.euclids-elements.org/elements/books/bookIX/propositions/propIX20/).
+
+- WILES, Andrew. *Modular elliptic curves and Fermat’s Last Theorem*. Annals of Mathematics, v. 141, 1995, p. 443–551. [Artigo original](https://annals.math.princeton.edu/1995/141-3/p01).
+
+- TAYLOR, Richard; WILES, Andrew. *Ring-theoretic properties of certain Hecke algebras*. Annals of Mathematics, v. 141, 1995, p. 553–572. [Sumário do fascículo](https://annals.math.princeton.edu/1995/141-3).
+
+- [Prêmio Abel — Andrew Wiles, 2016](https://abelprize.no/abel-prize-laureates/2016).
+
+- [University of Virginia — Special Relativity: Kinematics](https://galileoandeinstein.phys.virginia.edu/Elec_Mag/2022_Lectures/EM_62_SR_Formalism.html).
+
+- [OpenStax — University Physics, Volume 3: Time Dilation](https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation).
+
+- FRISCH, D. H.; SMITH, J. H. *Measurement of the Relativistic Time Dilation Using μ-Mesons*. American Journal of Physics, v. 31, p. 342–355, 1963. [DOI: 10.1119/1.1969508](https://doi.org/10.1119/1.1969508).
+
+- [Stanford University — Gravity Probe B: Einstein’s Spacetime](https://einstein.stanford.edu/SPACETIME/spacetime2.html).
 
 :::
 
@@ -260,7 +517,7 @@ Para quem vive a matemática pura, onde o valor de uma teoria não se mede pela 
 
 *Blog do Marcellini — Explorando a Matemática com Rigor e Beleza.*
 
-:::{.callout-note}
+::: {.callout-note}
 *Criado por Blog do Marcellini com ❤️ e código.*
 :::
 

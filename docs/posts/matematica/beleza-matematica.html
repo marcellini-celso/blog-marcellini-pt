@@ -5,7 +5,7 @@
 <meta name="generator" content="quarto-1.10.19">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <meta name="author" content="Blog do Marcellini">
-<meta name="description" content="Reflexões sobre a famosa frase de G. H. Hardy à luz da matemática pura, com exemplos clássicos de elegância matemática e visualizações gráficas.">
+<meta name="description" content="Uma reflexão sobre a estética matemática de G. H. Hardy, com exemplos de Euclides, Euler e Wiles e uma conexão com a geometria do espaço-tempo.">
 <title>📘 🧮 A Beleza é o Primeiro Teste — G. H. Hardy e a Matemática como Arte – Blog do Marcellini</title>
 <style>
 /* Default styles provided by pandoc.
@@ -24,6 +24,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -113,14 +148,14 @@ window.Quarto = {
 <link rel="stylesheet" href="../../assets/css/cards.css">
 <link rel="stylesheet" href="../../assets/css/chips.css">
 <meta property="og:title" content="📘 🧮 A Beleza é o Primeiro Teste — G. H. Hardy e a Matemática como Arte – Blog do Marcellini">
-<meta property="og:description" content="Reflexões sobre a famosa frase de G. H. Hardy à luz da matemática pura, com exemplos clássicos de elegância matemática e visualizações gráficas.">
+<meta property="og:description" content="Uma reflexão sobre a estética matemática de G. H. Hardy, com exemplos de Euclides, Euler e Wiles e uma conexão com a geometria do espaço-tempo.">
 <meta property="og:image" content="https://blogdomarcellini.com.br/images/placeholder-dark.png">
 <meta property="og:site_name" content="Blog do Marcellini">
 <meta property="og:image:height" content="1380">
 <meta property="og:image:width" content="1830">
 <meta property="og:image:alt" content="Blog do Marcellini">
 <meta name="twitter:title" content="📘 🧮 A Beleza é o Primeiro Teste — G. H. Hardy e a Matemática como Arte – Blog do Marcellini">
-<meta name="twitter:description" content="Reflexões sobre a famosa frase de G. H. Hardy à luz da matemática pura, com exemplos clássicos de elegância matemática e visualizações gráficas.">
+<meta name="twitter:description" content="Uma reflexão sobre a estética matemática de G. H. Hardy, com exemplos de Euclides, Euler e Wiles e uma conexão com a geometria do espaço-tempo.">
 <meta name="twitter:image" content="https://blogdomarcellini.com.br/images/placeholder-dark.png">
 <meta name="twitter:image-height" content="1380">
 <meta name="twitter:image-width" content="1830">
@@ -269,7 +304,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Reflexões sobre a famosa frase de G. H. Hardy à luz da matemática pura, com exemplos clássicos de elegância matemática e visualizações gráficas.
+    Uma reflexão sobre a estética matemática de G. H. Hardy, com exemplos de Euclides, Euler e Wiles e uma conexão com a geometria do espaço-tempo.
   </div>
 </div>
 
@@ -290,6 +325,12 @@ window.Quarto = {
     </div>
   </div>
   
+    <div>
+    <div class="quarto-title-meta-heading">Data de Modificação</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">3 de dezembro de 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -300,24 +341,25 @@ window.Quarto = {
 <section id="a-beleza-é-o-primeiro-teste-g.-h.-hardy-e-a-matemática-como-arte" class="level1" data-number="1"><h1 data-number="1">
 <span class="header-section-number">1</span> 📘 🧮 A Beleza é o Primeiro Teste — G. H. Hardy e a Matemática como Arte</h1>
 <blockquote class="blockquote">
-<p><strong>“A beleza é o primeiro teste: não há lugar permanente no mundo para matemática feia.”</strong><br>
-— <em>G. H. Hardy</em>, em <em>A Apologia de um Matemático</em></p>
+<p><strong>“A beleza é o primeiro teste: não há lugar permanente no mundo para matemática feia.”</strong></p>
+<p>— <em>G. H. Hardy</em>, em <a href="https://www.cambridge.org/core/books/abs/mathematicians-apology/10/1ECD7C400B32DDEC3ADFBBE39C89D4D1"><em>A Mathematician’s Apology</em></a> (1940, § 10; tradução livre).</p>
 </blockquote>
 <div class="bio">
 <div class="quarto-figure quarto-figure-center" style="float: left; margin-right: 1em;">
 <figure class="figure"><p><img src="../../images/hardy.jpg" class="img-fluid figure-img" width="120"></p>
 <figcaption>G. H. Hardy</figcaption></figure>
 </div>
-<p><strong>Godfrey Harold Hardy</strong> (1877–1947) foi um dos maiores matemáticos britânicos do início do século XX. Graduou-se em Trinity College, Cambridge, tornando-se fellow em 1900 e contribuindo significativamente para a teoria dos números e a análise matemática.</p>
-<p>Hardy é conhecido por sua colaboração histórica com John E. Littlewood, e por ter sido mentor de Srinivasa Ramanujan, tornando-se um dos protagonistas da matemática pela sua sensibilidade à beleza matemática. Sua obra mais famosa, <em>A Mathematician’s Apology</em> (1940), justifica a matemática pura como um ato criativo — uma defesa apaixonada da “beleza antes da utilidade”.</p>
-<p>Ele recebeu importantes distinções, como a Royal Medal (1920), De Morgan Medal (1929) e a Copley Medal (1947), confirmando sua influência atemporal no panorama matemático.</p>
+<p><strong>Godfrey Harold Hardy</strong> (1877–1947) foi um dos maiores matemáticos britânicos do início do século XX. Estudou no Trinity College, da Universidade de Cambridge, onde se tornou <em>fellow</em> em 1900. Contribuiu significativamente para a análise matemática e a teoria analítica dos números.</p>
+<p>Hardy é conhecido por suas colaborações com John E. Littlewood e Srinivasa Ramanujan, que ajudou a trazer para Cambridge em 1914. Em seu ensaio <em>A Mathematician’s Apology</em> (1940), defende o valor intrínseco da matemática pura como atividade criativa, sem subordiná-la à utilidade imediata.</p>
+<p>Recebeu importantes distinções, entre elas a Royal Medal (1920), a De Morgan Medal (1929) e a Copley Medal (1947). <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Hardy/">Fonte biográfica: MacTutor</a>.</p>
 </div>
 <section id="introdução" class="level2" data-number="1.1"><h2 data-number="1.1" class="anchored" data-anchor-id="introdução">
 <span class="header-section-number">1.1</span> Introdução</h2>
-<p>Poucas frases capturam com tanta força o espírito da matemática pura quanto essa citação de G. H. Hardy. Para Hardy, a matemática deveria ser apreciada como se aprecia uma sinfonia, um poema ou uma obra de arte. Ele acreditava que, entre os muitos critérios possíveis para julgar uma teoria, <strong>a beleza era o mais fundamental</strong> — e o primeiro a ser invocado.</p>
+<p>Poucas frases capturam com tanta força o espírito da matemática pura quanto essa citação de G. H. Hardy. Para Hardy, a matemática deveria ser apreciada como se aprecia uma sinfonia, um poema ou uma obra de arte. Para ele, a beleza era um critério inicial de apreciação das ideias matemáticas, ao lado de sua profundidade e relevância. Isso não significa que a beleza possa substituir a correção lógica de uma demonstração.</p>
+<p>O texto principal pode ser lido sem conhecimentos especializados. Os blocos <strong>Para aprofundar</strong>, inicialmente recolhidos, apresentam as demonstrações e os detalhes matemáticos para quem desejar explorar os resultados com maior rigor.</p>
 </section><section id="a-estética-na-matemática-pura" class="level2" data-number="1.2"><h2 data-number="1.2" class="anchored" data-anchor-id="a-estética-na-matemática-pura">
 <span class="header-section-number">1.2</span> A Estética na Matemática Pura</h2>
-<p>Na matemática pura, <strong>a busca não é utilitária</strong>, mas sim <strong>conceitual, estrutural, abstrata</strong>. O matemático pergunta: <em>isso é coerente? profundo? inevitável? belo?</em> Uma teoria que resolve um problema, mas o faz de maneira feia ou disforme, tende a ser esquecida.</p>
+<p>Na matemática pura, a investigação pode ser motivada pelo interesse intrínseco das ideias, sem depender de uma aplicação imediata. O matemático pergunta: <em>isso é coerente? profundo? inevitável? belo?</em> A elegância pode ajudar a revelar a estrutura de um problema, embora uma demonstração longa ou tecnicamente difícil também possa ser decisiva. Além disso, descobertas motivadas pela abstração podem adquirir aplicações inesperadas.</p>
 <p>Hardy via a matemática como arte formal baseada em ideias abstratas. A beleza, nesse contexto, se manifesta de várias formas:</p>
 <ul>
 <li>
@@ -326,35 +368,48 @@ window.Quarto = {
 <strong>Generalidade elegante</strong>.</li>
 <li>
 <strong>Conexões surpreendentes entre áreas distintas</strong>.</li>
-<li><strong>Demonstrações inevitáveis, que “não poderiam ser de outro jeito”.</strong></li>
+<li>
+<strong>Demonstrações que fazem a conclusão parecer natural</strong>, ao revelar por que ela decorre das hipóteses.</li>
 </ul></section><section id="exemplos-clássicos-de-beleza-matemática" class="level2" data-number="1.3"><h2 data-number="1.3" class="anchored" data-anchor-id="exemplos-clássicos-de-beleza-matemática">
 <span class="header-section-number">1.3</span> Exemplos Clássicos de Beleza Matemática</h2>
 <section id="a-prova-de-euclides-da-infinitude-dos-primos" class="level3" data-number="1.3.1"><h3 data-number="1.3.1" class="anchored" data-anchor-id="a-prova-de-euclides-da-infinitude-dos-primos">
 <span class="header-section-number">1.3.1</span> A Prova de Euclides da Infinitude dos Primos</h3>
-<p>A clássica demonstração de Euclides é um ícone de elegância:</p>
-<p><span class="math display">\[
-\text{Suponha que haja apenas } p_1, p_2, \dots, p_n.
-\]</span> <span class="math display">\[
-\text{Considere } N = p_1 p_2 \dots p_n + 1.
-\]</span></p>
-<p>Esse número <span class="math inline">\(N\)</span> não é divisível por nenhum dos <span class="math inline">\(p_i\)</span>, levando a um novo primo. A conclusão é inevitável, e o raciocínio, direto. <strong>Não há gordura. Não há excessos. Apenas beleza.</strong></p>
+<p>A clássica demonstração da infinitude dos primos, apresentada nos <em>Elementos</em> de Euclides (livro IX, proposição 20), é um ícone de elegância. Números primos são inteiros maiores que 1 divisíveis apenas por 1 e por si mesmos. Será que existe um último número primo?</p>
+<p>A ideia é surpreendentemente simples: escolha qualquer lista finita de primos, multiplique-os e adicione 1. O número obtido não é divisível por nenhum primo da lista. Ele próprio pode ser primo ou composto, mas necessariamente possui um divisor primo que ainda não estava na lista.</p>
+<p>Assim, qualquer lista finita de primos pode ser ampliada. Não há um último primo. A conclusão nasce de uma única construção. É essa economia de ideias que torna a demonstração tão elegante.</p>
 <section id="diagrama-ilustrativo-da-ideia-de-euclides" class="level4" data-number="1.3.1.1"><h4 data-number="1.3.1.1" class="anchored" data-anchor-id="diagrama-ilustrativo-da-ideia-de-euclides">
 <span class="header-section-number">1.3.1.1</span> 🔷 Diagrama ilustrativo da ideia de Euclides</h4>
-<div class="callout callout-style-default callout-tip callout-titled" title="Visualização da Prova de Euclides">
-<div class="callout-header d-flex align-content-center">
+<p>Parta de uma lista finita de primos → multiplique → adicione 1 → escolha um divisor primo do resultado → encontre um primo ausente da lista.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="../../images/euclides-primos-diagrama.png" class="img-fluid figure-img"></p>
+<figcaption>Diagrama da prova de Euclides</figcaption></figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Para aprofundar — a demonstração da infinitude dos primos">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Dica</span>Visualização da Prova de Euclides
+<span class="screen-reader-only">Nota</span>Para aprofundar — a demonstração da infinitude dos primos
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A demonstração de Euclides pode ser representada visualmente:<br>
-suponha um conjunto finito de primos → multiplique → adicione 1 → aparece um novo primo.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="../../images/euclides-primos-diagrama.png" class="img-fluid figure-img"></p>
-<figcaption>Diagrama da Prova de Euclides</figcaption></figure>
+<p>Em uma versão moderna por contradição, suponhamos que todos os números primos estejam na lista finita <span class="math inline">\(p_1,p_2,\ldots,p_n\)</span>. Consideremos</p>
+<p><span class="math display">\[
+N=p_1p_2\cdots p_n+1.
+\]</span></p>
+<p>Como <span class="math inline">\(N&gt;1\)</span>, ele possui pelo menos um divisor primo <span class="math inline">\(q\)</span>. Para cada <span class="math inline">\(i\)</span>, temos</p>
+<p><span class="math display">\[
+N\equiv 1\pmod{p_i}.
+\]</span></p>
+<p>Portanto, nenhum dos <span class="math inline">\(p_i\)</span> divide <span class="math inline">\(N\)</span>. Em particular, <span class="math inline">\(q\)</span> não pertence à lista, contrariando a hipótese de que ela continha todos os primos. Logo, existem infinitos números primos.</p>
+<p>O argumento não exige que <span class="math inline">\(N\)</span> seja primo. Por exemplo, para a lista <span class="math inline">\(2,3,5,7,11,13\)</span>, obtemos</p>
+<p><span class="math display">\[
+N=30031=59\cdot509,
+\]</span></p>
+<p>que é composto, mas possui divisores primos ausentes da lista.</p>
 </div>
 </div>
 </div>
@@ -363,175 +418,384 @@ suponha um conjunto finito de primos → multiplique → adicione 1 → aparece 
 <p><span class="math display">\[
 \boxed{e^{i\pi} + 1 = 0}
 \]</span></p>
-<p>Cinco das constantes mais fundamentais da matemática — <span class="math inline">\(e\)</span>, <span class="math inline">\(i\)</span>, <span class="math inline">\(\pi\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(0\)</span> — reunidas numa única equação. Um encontro improvável e ainda assim perfeitamente natural.</p>
+<p>Cinco objetos matemáticos fundamentais — a base <span class="math inline">\(e\)</span> dos logaritmos naturais, a unidade imaginária <span class="math inline">\(i\)</span>, a constante <span class="math inline">\(\pi\)</span>, a unidade multiplicativa <span class="math inline">\(1\)</span> e a unidade aditiva <span class="math inline">\(0\)</span> — reunidos numa única equação. A identidade conecta análise, álgebra e geometria de maneira surpreendente.</p>
 <section id="gráfico-da-identidade-de-euler" class="level4" data-number="1.3.2.1"><h4 data-number="1.3.2.1" class="anchored" data-anchor-id="gráfico-da-identidade-de-euler">
 <span class="header-section-number">1.3.2.1</span> 🔷 Gráfico da Identidade de Euler</h4>
-<p>A ponte entre exponenciais complexas e funções trigonométricas é dada pela <strong>fórmula de Euler</strong>:</p>
-<p><span class="math display">\[
-e^{ix} = \cos(x) + i \sin(x)
-\]</span></p>
-<p>Essa equação mostra que <span class="math inline">\(e^{ix}\)</span> descreve um ponto no <strong>círculo unitário</strong> do plano complexo, com <span class="math inline">\(\cos(x)\)</span> como parte real e <span class="math inline">\(\sin(x)\)</span> como parte imaginária.<br>
-A seguir, representamos graficamente essas duas componentes separadas.</p>
-</section><section id="representação-geométrica-de-eix-no-plano-complexo" class="level4" data-number="1.3.2.2"><h4 data-number="1.3.2.2" class="anchored" data-anchor-id="representação-geométrica-de-eix-no-plano-complexo">
-<span class="header-section-number">1.3.2.2</span> 🔷 Representação geométrica de <span class="math inline">\(e^{ix}\)</span> no plano complexo</h4>
-<p>Isso significa que <span class="math inline">\(e^{ix}\)</span> descreve um ponto girando no <strong>círculo unitário</strong> do plano complexo —<br>
-com <span class="math inline">\(\cos(x)\)</span> como a parte real e <span class="math inline">\(\sin(x)\)</span> como a parte imaginária.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="../../images/euler-circulo-eix.png" class="img-fluid figure-img"></p>
-<figcaption>Trajetória de <span class="math inline">\(e^{ix}\)</span> no plano complexo</figcaption></figure>
+<p>A fórmula de Euler estabelece uma ponte entre a função exponencial e as funções seno e cosseno. O gráfico a seguir mostra essas duas funções: elas descrevem as coordenadas de um ponto em movimento sobre uma circunferência.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="beleza-matematica_files/figure-html/gráfico da identidade de Euler-1.png" class="img-fluid figure-img" alt="Curvas do cosseno e do seno entre zero e dois pi, representando as partes real e imaginária da exponencial complexa." width="672"></p>
+</figure>
 </div>
-</section></section><section id="a-prova-de-wiles-do-último-teorema-de-fermat" class="level3" data-number="1.3.3"><h3 data-number="1.3.3" class="anchored" data-anchor-id="a-prova-de-wiles-do-último-teorema-de-fermat">
-<span class="header-section-number">1.3.3</span> A Prova de Wiles do Último Teorema de Fermat</h3>
-<div class="callout callout-style-default callout-important callout-titled" title="O Último Teorema de Fermat">
-<div class="callout-header d-flex align-content-center">
+</div>
+</div>
+<p>Para quem deseja reproduzir o gráfico, apresento a seguir duas implementações equivalentes, em R e em Python.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Código em R — gráfico da identidade de Euler">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Importante</span>O Último Teorema de Fermat
+<span class="screen-reader-only">Nota</span>Código em R — gráfico da identidade de Euler
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
+<p>O código abaixo utiliza os recursos gráficos nativos do R, sem necessidade de instalar pacotes adicionais. É o mesmo código utilizado para gerar o gráfico acima.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/curve.html">curve</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Trig.html">cos</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">2</span><span class="op">*</span><span class="va">pi</span>, col <span class="op">=</span> <span class="st">"blue"</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1.5</span>, <span class="fl">1.5</span><span class="op">)</span>, ylab <span class="op">=</span> <span class="st">"Re/Im"</span>, xlab <span class="op">=</span> <span class="st">"x"</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/curve.html">curve</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Trig.html">sin</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">2</span><span class="op">*</span><span class="va">pi</span>, col <span class="op">=</span> <span class="st">"red"</span>, add <span class="op">=</span> <span class="cn">TRUE</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/legend.html">legend</a></span><span class="op">(</span><span class="st">"topright"</span>, legend <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Re = cos(x)"</span>, <span class="st">"Im = sin(x)"</span><span class="op">)</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"blue"</span>, <span class="st">"red"</span><span class="op">)</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Código em Python — gráfico da identidade de Euler">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Código em Python — gráfico da identidade de Euler
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A versão em Python utiliza NumPy para calcular os valores das funções trigonométricas e Matplotlib para representá-las graficamente. O código pode ser executado em um notebook Jupyter ou em um script Python com essas bibliotecas instaladas.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Ângulos em radianos, de 0 a 2π.</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, <span class="dv">500</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>ax.plot(x, np.cos(x), color<span class="op">=</span><span class="st">"blue"</span>, linewidth<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">"Re = cos(x)"</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>ax.plot(x, np.sin(x), color<span class="op">=</span><span class="st">"red"</span>, linewidth<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">"Im = sin(x)"</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="op">-</span><span class="fl">1.5</span>, <span class="fl">1.5</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"x"</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Re/Im"</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">"upper right"</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section><section id="representação-geométrica-de-eix-no-plano-complexo" class="level4" data-number="1.3.2.2"><h4 data-number="1.3.2.2" class="anchored" data-anchor-id="representação-geométrica-de-eix-no-plano-complexo">
+<span class="header-section-number">1.3.2.2</span> 🔷 Representação geométrica de <span class="math inline">\(e^{ix}\)</span> no plano complexo</h4>
+<p>Imagine um ponto que parte da posição <span class="math inline">\((1,0)\)</span> e percorre uma circunferência de raio 1. Ao completar meia volta, chega à posição <span class="math inline">\((-1,0)\)</span>. É justamente esse movimento que a identidade de Euler expressa: <span class="math inline">\(e^{i\pi}=-1\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="../../images/euler-circulo-eix.png" class="img-fluid figure-img"></p>
+<figcaption>Trajetória de <span class="math inline">\(e^{ix}\)</span> no plano complexo</figcaption></figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Para aprofundar — a fórmula de Euler por séries de potências">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para aprofundar — a fórmula de Euler por séries de potências
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Para <span class="math inline">\(z\in\mathbb{C}\)</span>, a exponencial complexa é dada pela série absolutamente convergente</p>
+<p><span class="math display">\[
+e^z=\sum_{n=0}^{\infty}\frac{z^n}{n!}.
+\]</span></p>
+<p>Tomando <span class="math inline">\(z=ix\)</span>, com <span class="math inline">\(x\in\mathbb{R}\)</span>, e separando os termos de grau par e ímpar, obtemos</p>
+<p><span class="math display">\[
+\begin{aligned}
+e^{ix}
+&amp;=\sum_{k=0}^{\infty}\frac{(-1)^k x^{2k}}{(2k)!}
++i\sum_{k=0}^{\infty}\frac{(-1)^k x^{2k+1}}{(2k+1)!}\\
+&amp;=\cos x+i\sin x.
+\end{aligned}
+\]</span></p>
+<p>A convergência absoluta justifica a separação dos termos. Como <span class="math inline">\(\cos^2 x+\sin^2 x=1\)</span>, o módulo de <span class="math inline">\(e^{ix}\)</span> é sempre 1. Quando <span class="math inline">\(x\)</span> varia de 0 a <span class="math inline">\(2\pi\)</span>, o ponto <span class="math inline">\((\cos x,\sin x)\)</span> percorre o círculo unitário uma vez, no sentido anti-horário.</p>
+<p>Em particular, tomando <span class="math inline">\(x=\pi\)</span>,</p>
+<p><span class="math display">\[
+e^{i\pi}=\cos\pi+i\sin\pi=-1,
+\]</span></p>
+<p>o que fornece <span class="math inline">\(e^{i\pi}+1=0\)</span>.</p>
+</div>
+</div>
+</div>
+</section></section><section id="a-prova-de-wiles-do-último-teorema-de-fermat" class="level3" data-number="1.3.3"><h3 data-number="1.3.3" class="anchored" data-anchor-id="a-prova-de-wiles-do-último-teorema-de-fermat">
+<span class="header-section-number">1.3.3</span> A Prova de Wiles do Último Teorema de Fermat</h3>
+<p>O último teorema de Fermat afirma que, para cada inteiro <span class="math inline">\(n&gt;2\)</span>, não existem inteiros positivos <span class="math inline">\(x,y,z\)</span> que satisfaçam</p>
+<p><span class="math display">\[
+x^n+y^n=z^n.
+\]</span></p>
+<p>Por volta de 1637, Pierre de Fermat registrou o enunciado na margem de um exemplar da <em>Aritmética</em> de Diofanto, afirmando ter uma demonstração. Em tradução livre, sua nota diz:</p>
 <blockquote class="blockquote">
-<p><strong>Enunciado:</strong><br>
-Não existem inteiros positivos <span class="math inline">\(x, y, z\)</span> que satisfaçam a equação<br><span class="math display">\[
-x^n + y^n = z^n
-\]</span> para qualquer inteiro <span class="math inline">\(n &gt; 2\)</span>.</p>
+<p>“Descobri uma demonstração verdadeiramente maravilhosa, mas esta margem é estreita demais para contê-la.”</p>
 </blockquote>
-<p>O teorema foi enunciado por Pierre de Fermat em 1637 em uma margem de livro, com a famosa nota:<br>
-&gt; “Descobri uma demonstração verdadeiramente maravilhosa, mas esta margem é estreita demais para contê-la.”<br>
-A afirmação permaneceu sem prova por mais de <strong>350 anos</strong>.</p>
-</div>
-</div>
-<p>Apesar da complexidade técnica, a demonstração de Andrew Wiles é bela por outra razão:<br>
-ela <strong>unifica conceitos profundamente distintos</strong>, como curvas elípticas e formas modulares.<br>
-A visão abrangente que ela proporciona é, em si, <strong>estética</strong>.</p>
+<p>A afirmação geral permaneceu sem uma demonstração conhecida por mais de <strong>350 anos</strong>.</p>
+<p>Apesar da complexidade técnica, a demonstração de Andrew Wiles é bela por outra razão: ela <strong>estabelece conexões entre estruturas aparentemente distantes</strong>, como curvas elípticas e formas modulares. Em vez de atacar diretamente a equação de Fermat, a demonstração mostra que uma eventual solução levaria a uma contradição em outra área da matemática.</p>
+<p>A beleza aqui está na própria arquitetura da prova, que revela uma unidade conceitual profunda. Uma demonstração não precisa ser curta para ser elegante.</p>
 <section id="diagrama-conceitual-da-prova-de-wiles" class="level4" data-number="1.3.3.1"><h4 data-number="1.3.3.1" class="anchored" data-anchor-id="diagrama-conceitual-da-prova-de-wiles">
 <span class="header-section-number">1.3.3.1</span> 🔷 Diagrama conceitual da prova de Wiles</h4>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure"><p><img src="../../images/wiles-diagrama-novo.png" class="img-fluid figure-img"></p>
 <figcaption>Diagrama da demonstração de Wiles</figcaption></figure>
 </div>
-<div class="callout callout-style-default callout-note callout-titled" title="Comentário sobre o diagrama">
-<div class="callout-header d-flex align-content-center">
+<div class="callout callout-style-default callout-note callout-titled" title="Para aprofundar — a estrutura lógica da demonstração de Wiles">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Comentário sobre o diagrama
+<span class="screen-reader-only">Nota</span>Para aprofundar — a estrutura lógica da demonstração de Wiles
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>O diagrama resume a genialidade da abordagem de Andrew Wiles ao Último Teorema de Fermat.</p>
 <ul>
-<li>O ponto de partida é <strong>Fermat</strong>, com sua famosa afirmação sem demonstração.<br>
-</li>
-<li>A <strong>Conjectura de Taniyama–Shimura</strong> entra como ponte inesperada: ela sugere que <strong>toda curva elíptica racional é modular</strong>.<br>
-</li>
-<li>A demonstração de Wiles mostrou que, se a conjectura fosse válida para um caso específico, o Teorema de Fermat seria automaticamente verdadeiro.<br>
-</li>
-<li>Para isso, Wiles estabeleceu conexões profundas entre <strong>curvas elípticas</strong> e <strong>formas modulares</strong>.<br>
-</li>
-<li>A linha de chegada é a <strong>demonstração de Wiles</strong>, resultado da fusão dessas ideias.</li>
+<li>Suponha que exista uma solução em inteiros positivos para algum expoente <span class="math inline">\(n&gt;2\)</span>. Pelas reduções clássicas, basta considerar o caso <span class="math inline">\(n=4\)</span> (já conhecido) e os expoentes primos ímpares; o caso <span class="math inline">\(n=3\)</span> também era conhecido.</li>
+<li>Para um hipotético contraexemplo com expoente primo <span class="math inline">\(p\geq5\)</span>, a construção de <strong>Gerhard Frey</strong> associa uma curva elíptica semiestável definida sobre <span class="math inline">\(\mathbb{Q}\)</span>.</li>
+<li>O teorema de <strong>Kenneth Ribet</strong> implica que essa curva de Frey não poderia ser modular.</li>
+<li>
+<strong>Andrew Wiles</strong>, com a contribuição de <strong>Richard Taylor</strong> na correção final, demonstrou a modularidade de todas as curvas elípticas semiestáveis sobre <span class="math inline">\(\mathbb{Q}\)</span> — o caso necessário da então conjectura de Taniyama–Shimura–Weil.</li>
+<li>A curva associada ao contraexemplo teria de ser modular e não modular ao mesmo tempo. Essa contradição exclui a existência do contraexemplo.</li>
 </ul>
-<p>A beleza aqui não está apenas no resultado final, mas na própria <strong>arquitetura da prova</strong> — interligando áreas antes consideradas distantes.<br>
-Como Hardy sugeriu, <strong>essa matemática sobrevive porque é bela</strong>.</p>
+<p>A prova completa da conjectura de modularidade para curvas elípticas sobre <span class="math inline">\(\mathbb{Q}\)</span> foi obtida posteriormente. <a href="https://annals.math.princeton.edu/1995/141-3">Artigos de 1995</a> · <a href="https://abelprize.no/abel-prize-laureates/2016">Prêmio Abel de 2016</a>.</p>
+</div>
 </div>
 </div>
 </section><section id="cronologia-da-demonstração-de-wiles" class="level4" data-number="1.3.3.2"><h4 data-number="1.3.3.2" class="anchored" data-anchor-id="cronologia-da-demonstração-de-wiles">
 <span class="header-section-number">1.3.3.2</span> 🕰️ Cronologia da demonstração de Wiles</h4>
-<div class="callout callout-style-default callout-note callout-titled" title="Linha do tempo">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Linha do tempo
-</div>
-</div>
-<div class="callout-body-container callout-body">
 <ul>
 <li>
-<strong>1637:</strong> Fermat enuncia o teorema sem prova.</li>
+<strong>c.&nbsp;1637:</strong> Fermat registra o enunciado e afirma ter uma prova, sem apresentá-la.</li>
 <li>
 <strong>Séculos XVIII–XIX:</strong> Casos especiais provados para expoentes <span class="math inline">\(n = 3, 4, 5, 7\)</span>, entre outros.</li>
 <li>
-<strong>1980s:</strong> Surgem conexões entre o Teorema de Fermat e a <strong>Conjectura de Taniyama–Shimura</strong>.</li>
+<strong>Década de 1980:</strong> Frey, Serre e Ribet estabelecem a conexão entre o problema de Fermat e a modularidade de curvas elípticas.</li>
 <li>
-<strong>1993:</strong> Andrew Wiles anuncia uma prova completa — baseada na modularidade de certas curvas elípticas.</li>
+<strong>1993:</strong> Andrew Wiles anuncia uma demonstração; durante sua revisão, identifica-se uma lacuna no argumento.</li>
 <li>
-<strong>1994:</strong> Uma falha é encontrada, mas Wiles e Taylor corrigem o argumento.</li>
+<strong>1994:</strong> Wiles e Richard Taylor encontram uma maneira de superar a dificuldade.</li>
 <li>
-<strong>1995:</strong> A prova é oficialmente aceita e publicada.</li>
+<strong>1995:</strong> Os artigos de Wiles e de Taylor–Wiles são publicados nos <em>Annals of Mathematics</em>.</li>
+<li>
+<strong>2016:</strong> Wiles recebe o Prêmio Abel pela demonstração do último teorema de Fermat por meio da modularidade de curvas elípticas semiestáveis.</li>
 </ul>
-<p>O teorema foi finalmente demonstrado usando ferramentas da matemática moderna — <strong>não previstas nem remotamente por Fermat</strong>.</p>
-</div>
-</div>
+<p>O teorema foi demonstrado com ferramentas desenvolvidas séculos depois da época de Fermat.</p>
 </section></section></section><section id="a-beleza-como-filtro" class="level2" data-number="1.4"><h2 data-number="1.4" class="anchored" data-anchor-id="a-beleza-como-filtro">
 <span class="header-section-number">1.4</span> A Beleza como Filtro</h2>
-<p>A frase de Hardy é também uma crítica à matemática feita sem apuro conceitual.<br>
-Provas feias, fórmulas artificiais ou estruturas remendadas podem até resolver um problema —<br>
-mas <strong>raramente sobrevivem ao tempo</strong>.</p>
-<p>Com o tempo, apenas o que é <strong>essencial</strong> permanece.<br>
-E o essencial, quase sempre, é <strong>belo</strong>.</p>
+<p>A frase de Hardy propõe um ideal estético: procurar argumentos que não apenas estabeleçam uma conclusão, mas esclareçam as razões pelas quais ela é verdadeira. Uma demonstração inicialmente longa pode abrir caminhos para explicações mais simples, sem perder seu valor histórico ou científico.</p>
+<p>O gosto matemático varia entre épocas e pesquisadores. A beleza pode orientar a investigação, sugerir conjecturas e favorecer novas conexões, mas <strong>não é uma garantia de verdade</strong>. O critério lógico de validade continua indispensável.</p>
 </section><section id="palavras-de-hardy" class="level2" data-number="1.5"><h2 data-number="1.5" class="anchored" data-anchor-id="palavras-de-hardy">
 <span class="header-section-number">1.5</span> Palavras de Hardy</h2>
-<div class="callout-quote" data-icon="🎨" title="Hardy sobre a Matemática Pura">
-<blockquote class="blockquote">
-<p>“A matemática pura é, por sua natureza, uma arte criativa, e não uma arte utilitária.”</p>
-<p>“A matemática, como a poesia, deve ser bela. As ideias, como as palavras, devem se encaixar perfeitamente.”</p>
-<p>“Não há escapatória: o matemático, como o pintor ou o poeta, deve ser um criador de padrões.”</p>
-</blockquote>
-</div>
+<p>No § 10 de <em>A Mathematician’s Apology</em>, Hardy aproxima o trabalho do matemático daquele do pintor e do poeta: em sua perspectiva, todos criam padrões, mas os padrões matemáticos são constituídos por ideias. A maneira como essas ideias se articulam é parte de sua beleza.</p>
+<p>Essa comparação, assim como a defesa do valor intrínseco da matemática pura, ajuda a compreender a epígrafe deste artigo. <a href="https://www.cambridge.org/core/books/abs/mathematicians-apology/10/1ECD7C400B32DDEC3ADFBBE39C89D4D1">Leia o texto de Hardy</a>.</p>
 </section><section id="comentário-pessoal" class="level2" data-number="1.6"><h2 data-number="1.6" class="anchored" data-anchor-id="comentário-pessoal">
 <span class="header-section-number">1.6</span> ✍️ Comentário Pessoal</h2>
-<div class="callout callout-style-default callout-note callout-titled" title="Reflexão do autor">
-<div class="callout-header d-flex align-content-center">
+<p>Sou formado em matemática pura e sempre fui apaixonado pela teoria da relatividade, tanto especial quanto geral. A matemática que estrutura essas teorias físicas é, para mim, de uma beleza indescritível.</p>
+<p>Uma das ideias mais marcantes que encontrei foi a noção de <strong>quadrivetor velocidade</strong> no espaço-tempo quadridimensional.</p>
+<p>Na relatividade especial, o movimento de um corpo com massa é descrito por um objeto matemático que reúne uma parte espacial e uma componente temporal. O que mais me impressionou foi descobrir que seu comprimento, medido segundo a geometria do espaço-tempo de Minkowski, permanece constante e é igual à velocidade da luz no vácuo.</p>
+<p>Quando estamos em repouso em relação a um referencial, a parte espacial do quadrivetor velocidade é nula, e sua componente temporal é igual à velocidade da luz. Quando estamos em movimento em relação a esse referencial, ambas são não nulas. As componentes mudam, mas o comprimento do quadrivetor permanece o mesmo.</p>
+<p>Essa constância não resulta de uma soma comum das componentes, mas da própria geometria do espaço-tempo. É essa propriedade geométrica que tanto me encanta.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Para aprofundar — o quadrivetor velocidade">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Reflexão do autor
+<span class="screen-reader-only">Nota</span>Para aprofundar — o quadrivetor velocidade
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Sou formado em matemática pura, e sempre fui apaixonado pela teoria da relatividade, tanto especial quanto geral.<br>
-A matemática que estrutura essas teorias físicas é, para mim, de uma beleza indescritível.</p>
-<p>Uma das ideias mais marcantes que encontrei foi a noção de <strong>quadrivetor velocidade</strong> no espaço-tempo quadridimensional.<br>
-Perceber que uma grandeza física como a velocidade pode ser expressa como um vetor no espaço de Minkowski — com a soma quadrática de suas componentes igual a <span class="math inline">\(c^2\)</span> — me revelou algo de extrema profundidade.</p>
-<p>Quando compreendi que, para qualquer corpo com massa, a <strong>norma do quadrivetor velocidade</strong> é sempre <span class="math inline">\(c\)</span>, entendi também o seguinte:<br>
-se estamos em repouso, nossa velocidade espacial é zero, e nossa velocidade temporal é <span class="math inline">\(c\)</span>;<br>
-à medida que nos movemos, parte dessa “velocidade total” é transferida ao espaço, reduzindo nossa velocidade no tempo.<br>
-Mas a soma vetorial — no sentido da métrica pseudo-euclideana — permanece constante.<br>
-Isso implica, de forma direta, a <strong>dilatação temporal</strong>: envelhecemos menos quando estamos em movimento.</p>
-<p>Mais tarde, ao estudar relatividade geral, descobri que o espaço-tempo é uma <strong>variedade diferencial pseudo-riemanniana</strong>, com uma métrica que se curva em resposta à presença de massa e energia.<br>
-A frase de Wheeler me acompanhou desde então:</p>
-<blockquote class="blockquote">
-<p><em>“O espaço diz à matéria como ela deve se mover, e a matéria diz ao espaço como ele deve se curvar.”</em></p>
-</blockquote>
+<p>Adotando a assinatura métrica <span class="math inline">\((+,-,-,-)\)</span>, escrevemos as coordenadas espaço-temporais como <span class="math inline">\(X^\mu=(ct,\mathbf{x})\)</span>. Para uma partícula de massa não nula, o quadrivetor velocidade é a derivada em relação ao tempo próprio <span class="math inline">\(\tau\)</span>:</p>
+<p><span class="math display">\[
+U^\mu=\frac{dX^\mu}{d\tau}=\gamma(c,\mathbf{v}),
+\qquad
+\gamma=\frac{1}{\sqrt{1-v^2/c^2}},
+\]</span></p>
+<p>em que <span class="math inline">\(\mathbf{v}=d\mathbf{x}/dt\)</span> e <span class="math inline">\(v=\|\mathbf{v}\|\)</span>. Com a métrica de Minkowski <span class="math inline">\(\eta_{\mu\nu}=\operatorname{diag}(1,-1,-1,-1)\)</span> e a convenção de soma sobre índices repetidos, obtemos</p>
+<p><span class="math display">\[
+\begin{aligned}
+U^\mu U_\mu
+&amp;=\eta_{\mu\nu}U^\mu U^\nu\\
+&amp;=\gamma^2(c^2-v^2)\\
+&amp;=c^2.
+\end{aligned}
+\]</span></p>
+<p>Portanto,</p>
+<p><span class="math display">\[
+\boxed{U^\mu U_\mu=c^2}.
+\]</span></p>
+<p>O produto escalar é invariante sob transformações de Lorentz. Assim, para esse quadrivetor temporal e na assinatura adotada, seu comprimento lorentziano é</p>
+<p><span class="math display">\[
+\sqrt{U^\mu U_\mu}=c.
+\]</span></p>
+<p>Não se trata de uma soma euclidiana de quadrados, nem de uma soma aritmética das componentes. Com a assinatura oposta, <span class="math inline">\((-,+,+,+)\)</span>, o produto escalar é <span class="math inline">\(-c^2\)</span>, e o comprimento é dado por <span class="math inline">\(\sqrt{|U^\mu U_\mu|}=c\)</span>.</p>
+<p>No referencial de repouso instantâneo da partícula, <span class="math inline">\(U^\mu=(c,0,0,0)\)</span>. Em um referencial inercial no qual a partícula possui velocidade espacial de módulo <span class="math inline">\(v\)</span>, a componente temporal é <span class="math inline">\(\gamma c\)</span> e aumenta com <span class="math inline">\(v\)</span>.</p>
+<p><a href="https://galileoandeinstein.phys.virginia.edu/Elec_Mag/2022_Lectures/EM_62_SR_Formalism.html">Material de apoio: cinemática relativística</a>.</p>
+</div>
+</div>
+</div>
+<p>Outra consequência fascinante dessa geometria é perceber que a passagem do tempo não é absoluta. Imagine dois relógios inicialmente sincronizados: um permanece na Terra e o outro realiza uma viagem a velocidades próximas à da luz. Ao se reencontrarem, o relógio viajante pode ter registrado muito menos tempo. O fenômeno relativístico por trás desse exemplo é conhecido como <strong>dilatação temporal</strong>.</p>
+<p>Encontramos uma extraordinária manifestação desse fenômeno na natureza. Os <strong>múons</strong>, partículas produzidas pela interação dos raios cósmicos com a atmosfera terrestre, possuem um tempo médio de vida extremamente curto: cerca de 2,2 milionésimos de segundo, quando medido em seu próprio referencial. Entretanto, como muitos deles viajam a velocidades próximas à da luz, uma quantidade muito maior chega à superfície terrestre do que esperaríamos sem os efeitos relativísticos.</p>
+<p>O que me fascina não é apenas o fenômeno físico em si, mas a elegância da estrutura matemática que permite compreendê-lo. Encontrar uma relação tão profunda entre geometria, espaço, movimento e tempo faz-me compreender ainda melhor o significado das palavras de Hardy sobre a beleza matemática.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Para aprofundar — a geometria da dilatação temporal">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para aprofundar — a geometria da dilatação temporal
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Para uma trajetória temporal, o elemento de tempo próprio satisfaz</p>
+<p><span class="math display">\[
+c^2d\tau^2=c^2dt^2-d\mathbf{x}\cdot d\mathbf{x}.
+\]</span></p>
+<p>Dividindo por <span class="math inline">\(c^2dt^2\)</span> e considerando uma trajetória orientada para o futuro, segue que</p>
+<p><span class="math display">\[
+\frac{d\tau}{dt}=\frac{1}{\gamma}=\sqrt{1-\frac{v^2}{c^2}}.
+\]</span></p>
+<p>Reorganizando os termos, encontramos outra identidade:</p>
+<p><span class="math display">\[
+\boxed{\left(\frac{v}{c}\right)^2+\left(\frac{d\tau}{dt}\right)^2=1}.
+\]</span></p>
+<p>Multiplicando por <span class="math inline">\(c^2\)</span>, obtemos a forma dimensional</p>
+<p><span class="math display">\[
+\boxed{v^2+\left(c\frac{d\tau}{dt}\right)^2=c^2}.
+\]</span></p>
+<p>Essa relação expressa uma complementaridade entre a velocidade espacial e a taxa de passagem do tempo próprio, em um referencial escolhido.</p>
+<p>É importante distinguir a grandeza <span class="math inline">\(c\,d\tau/dt=c/\gamma\)</span> da componente temporal <span class="math inline">\(U^0=\gamma c\)</span> do quadrivetor velocidade. A primeira representa, em unidades de velocidade, a taxa de passagem do tempo próprio em relação ao tempo coordenado, enquanto a segunda representa a variação da coordenada temporal <span class="math inline">\(ct\)</span> em relação ao tempo próprio.</p>
+<p>Embora ambas sejam iguais a <span class="math inline">\(c\)</span> quando o corpo está em repouso no referencial considerado, apresentam comportamentos opostos: à medida que a velocidade espacial aumenta, a primeira diminui e a segunda aumenta.</p>
+<p>A igualdade normalizada permite uma representação por um quarto de circunferência unitária no plano das variáveis <span class="math inline">\(v/c\)</span> e <span class="math inline">\(d\tau/dt\)</span>. Em repouso, temos <span class="math inline">\(v=0\)</span> e <span class="math inline">\(d\tau/dt=1\)</span>; no limite <span class="math inline">\(v\to c^-\)</span>, a razão <span class="math inline">\(d\tau/dt\)</span> tende a zero. O limite não significa que uma partícula massiva possa atingir a velocidade da luz.</p>
+<p>Em uma dimensão espacial, a invariância do quadrivetor velocidade, por sua vez, corresponde ao ramo futuro da hipérbole</p>
+<p><span class="math display">\[
+\left(\frac{U^0}{c}\right)^2-\left(\frac{U^1}{c}\right)^2=1,\qquad U^0&gt;0.
+\]</span></p>
+<p>O gráfico compara as duas relações para <span class="math inline">\(v=0{,}8c\)</span>, com movimento no sentido positivo do eixo espacial.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-geometria-relativistica" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dois gráficos: à esquerda, ramo superior de uma hipérbole com ponto em U1/c igual a 4/3 e U0/c igual a 5/3; à direita, quarto de circunferência com ponto em v/c igual a 0,8 e d tau/dt igual a 0,6.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-geometria-relativistica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="beleza-matematica_files/figure-html/fig-geometria-relativistica-1.png" class="img-fluid figure-img" alt="Dois gráficos: à esquerda, ramo superior de uma hipérbole com ponto em U1/c igual a 4/3 e U0/c igual a 5/3; à direita, quarto de circunferência com ponto em v/c igual a 0,8 e d tau/dt igual a 0,6." width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-geometria-relativistica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Hipérbole do quadrivetor velocidade (à esquerda) e quarto de circunferência da relação entre velocidade e tempo próprio (à direita).
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>A circunferência não representa a norma do quadrivetor velocidade: são relações distintas. A primeira relação, hiperbólica, envolve as componentes do quadrivetor; a segunda envolve a velocidade espacial e a taxa de tempo próprio, ambas relativas ao referencial escolhido.</p>
+<p>Para movimento uniforme, <span class="math inline">\(\Delta\tau=\Delta t/\gamma\)</span>. Para <span class="math inline">\(v=0{,}8c\)</span>, temos <span class="math inline">\(\gamma=5/3\)</span>. A comparação do envelhecimento entre relógios que se reencontram exige considerar as respectivas trajetórias no espaço-tempo.</p>
+<p><a href="https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation">Material de apoio: dilatação temporal</a>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Para aprofundar — os múons e a evidência experimental da dilatação temporal">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para aprofundar — os múons e a evidência experimental da dilatação temporal
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>O tempo médio de vida próprio de um múon é aproximadamente <span class="math inline">\(\tau_0=2{,}2\,\mu\mathrm{s}\)</span>. Consideremos, como exemplo ilustrativo, um múon com velocidade constante <span class="math inline">\(v=0{,}999c\)</span>. Desprezando perdas de energia, seu fator de Lorentz é</p>
+<p><span class="math display">\[
+\gamma=\frac{1}{\sqrt{1-0{,}999^2}}\approx22{,}37.
+\]</span></p>
+<p>No referencial terrestre, seu tempo médio de vida torna-se</p>
+<p><span class="math display">\[
+\overline{t}=\gamma\tau_0\approx49{,}2\,\mu\mathrm{s}.
+\]</span></p>
+<p>Assim, a distância média percorrida antes do decaimento é <span class="math inline">\(\overline{d}=v\overline{t}\approx14{,}7\,\mathrm{km}\)</span>. Se desconsiderássemos a dilatação temporal, obteríamos apenas <span class="math inline">\(v\tau_0\approx659\,\mathrm{m}\)</span>. Essas distâncias são médias estatísticas, não limites máximos de percurso.</p>
+<p>Em 1963, David H. Frisch e James H. Smith publicaram os resultados de um experimento que comparou a detecção de múons no Monte Washington, nos Estados Unidos, e ao nível do mar, em Cambridge, Massachusetts. As contagens observadas sustentaram quantitativamente as previsões da relatividade especial. Os números do exemplo acima são ilustrativos e não correspondem aos dados daquele experimento.</p>
+<p>No referencial do múon, a descrição equivalente envolve a contração do comprimento do percurso na atmosfera. A concordância entre essas duas descrições é mais uma expressão da unidade matemática da teoria.</p>
+<p><a href="https://doi.org/10.1119/1.1969508">Referência: Frisch e Smith (1963)</a>.</p>
+</div>
+</div>
+</div>
+<p>Minha curiosidade pela teoria da relatividade geral levou-me a conhecer, ainda que de maneira introdutória, algumas das estruturas matemáticas que a fundamentam. Uma das ideias que mais me fascinam é a representação do espaço-tempo como uma variedade diferenciável de dimensão quatro, dotada de uma métrica lorentziana.</p>
+<p>A possibilidade de descrever a gravitação por meio da geometria do espaço-tempo é, para mim, uma das mais belas conexões entre a matemática e a física.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Para aprofundar — as equações de campo de Einstein">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para aprofundar — as equações de campo de Einstein
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>As equações de campo de Einstein, em unidades usuais e incluindo a constante cosmológica, podem ser expressas por</p>
+<p><span class="math display">\[
+\boxed{G_{\mu\nu}+\Lambda g_{\mu\nu}
+=\frac{8\pi G}{c^4}T_{\mu\nu}}.
+\]</span></p>
+<p>Nessa expressão:</p>
+<ul>
+<li>
+<span class="math inline">\(G_{\mu\nu}\)</span> é o tensor de Einstein;</li>
+<li>
+<span class="math inline">\(g_{\mu\nu}\)</span> é o tensor métrico;</li>
+<li>
+<span class="math inline">\(\Lambda\)</span> é a constante cosmológica;</li>
+<li>
+<span class="math inline">\(T_{\mu\nu}\)</span> é o tensor de energia-momento;</li>
+<li>
+<span class="math inline">\(G\)</span> é a constante gravitacional de Newton.</li>
+</ul>
+<p>As equações relacionam a geometria do espaço-tempo ao seu conteúdo de energia, momento e tensões. A curvatura também pode estar presente em regiões de vácuo, como no caso das ondas gravitacionais.</p>
+</div>
+</div>
+</div>
+<p>A conhecida síntese de John Archibald Wheeler me acompanhou desde então: a geometria do espaço-tempo orienta o movimento da matéria, e a matéria participa da determinação dessa geometria. <a href="https://einstein.stanford.edu/SPACETIME/spacetime2.html">Relatividade geral — Gravity Probe B, Universidade Stanford</a>.</p>
 <p>Essa síntese é, para mim, de uma beleza ímpar.</p>
-<p>Também me encanta a ideia de que a física ainda busca uma <strong>teoria unificada</strong> — algo que integre a relatividade geral com a mecânica quântica.<br>
-Se um dia conseguirmos explicar o macro e o micro com uma só estrutura matemática coerente, isso será, sem dúvida, um triunfo supremo do pensamento humano.</p>
-<p>Por fim, como matemático, reconheço a mesma beleza nos alicerces formais da própria matemática.<br>
-A forma axiomática como desenvolvemos teoremas, estruturas e teorias exige elegância, coerência e inevitabilidade.<br>
-Não é por acaso que Hardy disse que <strong>a beleza é o primeiro teste</strong>.<br>
-Essa afirmação não é apenas filosófica — é um critério silencioso que nos guia enquanto provamos.</p>
-</div>
-</div>
+<p>Também me encanta a ideia de que a física ainda busca uma <strong>teoria unificada</strong> — algo que concilie a relatividade geral com a mecânica quântica. Uma teoria quântica da gravitação que seja matematicamente coerente e empiricamente adequada representaria um avanço fundamental do pensamento humano.</p>
+<p>Por fim, como matemático, reconheço a mesma beleza nos alicerces formais da própria matemática. A forma axiomática como desenvolvemos teoremas, estruturas e teorias exige rigor e coerência, mas frequentemente também nos conduz à elegância.</p>
+<p>Não é por acaso que Hardy disse que <strong>a beleza é o primeiro teste</strong>. Vejo nessa afirmação um ideal que nos orienta na busca de demonstrações capazes não apenas de estabelecer verdades, mas também de revelar as razões profundas pelas quais elas são verdadeiras.</p>
+<p>Se Hardy encontrou a beleza na matemática independentemente de suas aplicações, encontro também uma beleza extraordinária no fato de que suas estruturas abstratas sejam capazes de revelar aspectos tão profundos da natureza.</p>
 </section><section id="conclusão" class="level2" data-number="1.7"><h2 data-number="1.7" class="anchored" data-anchor-id="conclusão">
 <span class="header-section-number">1.7</span> Conclusão</h2>
-<p>A matemática que sobrevive é aquela que inspira.<br>
-Para quem vive a matemática pura, onde o valor de uma teoria não se mede pela aplicação, mas pela profundidade,<br><strong>a frase de Hardy serve como um farol</strong>.</p>
+<p>Os exemplos de Euclides, Euler e Wiles mostram três dimensões da beleza matemática: economia de ideias, unidade entre conceitos e profundidade estrutural. A relatividade acrescenta outra: a capacidade de uma estrutura abstrata descrever fenômenos da natureza.</p>
+<p>A frase de Hardy serve como um farol para quem aprecia a matemática pura, sem que seu valor precise ser reduzido à utilidade imediata. Beleza e rigor não são critérios concorrentes: uma demonstração válida pode também revelar a razão profunda de um resultado.</p>
 <blockquote class="blockquote">
-<p>Em última instância, <strong>a beleza não é um adorno da matemática — é seu critério de permanência.</strong></p>
+<p><strong>A beleza não substitui a verdade matemática; pode, porém, iluminar o caminho que nos permite compreendê-la.</strong></p>
 </blockquote>
 </section></section><section id="bibliografia-e-leitura-adicional" class="level1 rodape" data-number="2"><h1 data-number="2">
 <span class="header-section-number">2</span> 📚 Bibliografia e Leitura Adicional</h1>
 <ul>
-<li><p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Hardy/" target="_blank" rel="noopener">Hardy no MacTutor History of Mathematics</a><br>
-Uma biografia detalhada sobre sua trajetória e contribuições.</p></li>
-<li><p><a href="https://pt.wikipedia.org/wiki/Godfrey_Harold_Hardy" target="_blank" rel="noopener">G. H. Hardy — Wikipédia</a><br>
-Informações introdutórias em português sobre sua vida e obra.</p></li>
+<li><p>HARDY, G. H. <em>A Mathematician’s Apology</em>. Cambridge University Press, 1940. <a href="https://www.cambridge.org/core/books/abs/mathematicians-apology/10/1ECD7C400B32DDEC3ADFBBE39C89D4D1">§ 10: padrões e beleza matemática</a>.</p></li>
+<li>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Hardy/" target="_blank" rel="noopener">Hardy no MacTutor History of Mathematics</a></p>
+<p>Uma biografia detalhada sobre sua trajetória e contribuições.</p>
+</li>
+<li>
+<p><a href="https://pt.wikipedia.org/wiki/Godfrey_Harold_Hardy" target="_blank" rel="noopener">G. H. Hardy — Wikipédia</a></p>
+<p>Informações introdutórias em português sobre sua vida e obra.</p>
+</li>
+<li><p>EUCLIDES. <em>Elementos</em>, livro IX, proposição 20. <a href="https://www.euclids-elements.org/elements/books/bookIX/propositions/propIX20/">Enunciado e demonstração</a>.</p></li>
+<li><p>WILES, Andrew. <em>Modular elliptic curves and Fermat’s Last Theorem</em>. Annals of Mathematics, v. 141, 1995, p.&nbsp;443–551. <a href="https://annals.math.princeton.edu/1995/141-3/p01">Artigo original</a>.</p></li>
+<li><p>TAYLOR, Richard; WILES, Andrew. <em>Ring-theoretic properties of certain Hecke algebras</em>. Annals of Mathematics, v. 141, 1995, p.&nbsp;553–572. <a href="https://annals.math.princeton.edu/1995/141-3">Sumário do fascículo</a>.</p></li>
+<li><p><a href="https://abelprize.no/abel-prize-laureates/2016">Prêmio Abel — Andrew Wiles, 2016</a>.</p></li>
+<li><p><a href="https://galileoandeinstein.phys.virginia.edu/Elec_Mag/2022_Lectures/EM_62_SR_Formalism.html">University of Virginia — Special Relativity: Kinematics</a>.</p></li>
+<li><p><a href="https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation">OpenStax — University Physics, Volume 3: Time Dilation</a>.</p></li>
+<li><p>FRISCH, D. H.; SMITH, J. H. <em>Measurement of the Relativistic Time Dilation Using μ-Mesons</em>. American Journal of Physics, v. 31, p.&nbsp;342–355, 1963. <a href="https://doi.org/10.1119/1.1969508">DOI: 10.1119/1.1969508</a>.</p></li>
+<li><p><a href="https://einstein.stanford.edu/SPACETIME/spacetime2.html">Stanford University — Gravity Probe B: Einstein’s Spacetime</a>.</p></li>
 </ul></section><hr>
 <p>· <a href="../../posts/matematica/guia-matematica.html">← Guia de Leitura de Matemática</a> · <a href="../../posts/matematica/">← Seção de Matemática</a> · 🔝 <a href="#top">Topo</a></p>
 <hr>
