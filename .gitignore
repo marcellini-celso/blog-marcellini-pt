@@ -14,3 +14,6 @@ __pycache__/
 *.pyc
 
 *:Zone.Identifier
+
+# Intermediários dos redirecionamentos legados gerados antes do render.
+/posts/cursos/**/*.html

@@ -44,7 +44,14 @@ quarto preview
 
 `posts.json` na raiz é o índice canônico gerado por `gerar_posts_json.py`; Quarto o copia para `docs/posts.json` como recurso. Os geradores de tags leem a versão da raiz. Não edite o JSON manualmente. Empates de data são resolvidos pelo caminho em ordem natural decrescente (por exemplo, 1.10 aparece antes de 1.9 na lista de novidades). As listas exibem datas de publicação; uma renderização não altera essas datas.
 
-Os aprofundamentos 1.18-AP e 1.19-AP preservam suas URLs anteriores por meio de `aliases` nos metadados Quarto.
+### Endereços antigos de Cálculo
+
+O manifesto `redirecionamentos-legados.json` reúne as origens, os destinos e as evidências da conferência da migração. Atualize o manifesto para alterar um redirecionamento. Antes de cada renderização, o Quarto chama `python3 gerar_redirecionamentos.py` para gerar os HTMLs intermediários nos caminhos antigos em `posts/cursos/`. A seção `resources` copia esses arquivos para os mesmos caminhos relativos em `docs/`, que é a pasta publicada. Os intermediários são ignorados pelo Git, e os HTMLs distribuídos em `docs/` são versionados. Os redirecionamentos estáticos ficam fora das listagens, da busca e do sitemap.
+
+`python3 verificar_site.py` compara os HTMLs publicados localmente com o manifesto. O teste verifica meta refresh imediato, URL canônica, link alternativo e correspondência com o HTML esperado. O manifesto exige origens únicas no Blog e destinos HTTPS diretos no domínio do Portal, o que impede ciclos entre as rotas gerenciadas.
+
+As observações HTTP do manifesto registram a conferência da migração. Para verificá-las novamente, faça consultas HTTPS separadas, por exemplo com `curl -fLsS -o /dev/null -w '%{http_code}\n' URL_DO_DESTINO`. A geração e os testes locais usam somente os arquivos do projeto.
+
 
 ## Publicar
 

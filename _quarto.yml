@@ -1,7 +1,9 @@
 project:
   type: website
   output-dir: docs
-  pre-render: "python3 gerar_posts_json.py"
+  pre-render:
+    - python3 gerar_posts_json.py
+    - python3 gerar_redirecionamentos.py
 
 lang: pt-BR
 
@@ -97,6 +99,8 @@ resources:
   - robots.txt
   - posts.json
   - images/**
+  # Páginas estáticas nos endereços anteriores à migração dos cursos.
+  - posts/cursos/**/*.html
 
 from: markdown+tex_math_dollars+tex_math_single_backslash
 

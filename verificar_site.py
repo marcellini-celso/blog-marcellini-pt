@@ -3,6 +3,80 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import json
+import re
+
+from gerar_redirecionamentos import carregar_manifesto, html_redirecionamento
+
+
+class Redirecionamento(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.refresh = []
+        self.canonicos = []
+        self.links = set()
+        self.link_atual = None
+        self.no_corpo = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "body":
+            self.no_corpo = True
+        elif tag == "meta" and (attrs.get("http-equiv") or "").lower() == "refresh":
+            self.refresh.append(attrs.get("content") or "")
+        elif tag == "link" and "canonical" in (attrs.get("rel") or "").lower().split():
+            self.canonicos.append(attrs.get("href"))
+        elif tag == "a" and self.no_corpo:
+            if "hidden" not in attrs and attrs.get("aria-hidden") != "true":
+                self.link_atual = attrs.get("href")
+
+    def handle_data(self, data):
+        if self.link_atual and data.strip():
+            self.links.add(self.link_atual)
+
+    def handle_endtag(self, tag):
+        if tag in ("a", "body"):
+            self.link_atual = None
+        if tag == "body":
+            self.no_corpo = False
+
+
+def verificar_redirecionamentos(root):
+    erros = []
+    try:
+        entradas = carregar_manifesto()
+    except (OSError, ValueError) as erro:
+        return [f"Manifesto de redirecionamentos inválido: {erro}"]
+    previstos = {Path(entrada["caminho_antigo"]) for entrada in entradas}
+    encontrados = {
+        p.relative_to(root) for p in (root / "posts/cursos").rglob("*.html")
+    }
+    for caminho in sorted(encontrados - previstos):
+        erros.append(f"{caminho}: HTML legado sem origem no manifesto")
+    for entrada in entradas:
+        caminho = Path(entrada["caminho_antigo"])
+        destino = entrada["destino"]
+        arquivo = root / caminho
+        if not arquivo.is_file():
+            erros.append(f"{caminho}: arquivo de redirecionamento ausente")
+            continue
+        pagina = Redirecionamento()
+        try:
+            html = arquivo.read_text(encoding="utf-8")
+            pagina.feed(html)
+        except UnicodeDecodeError:
+            erros.append(f"{caminho}: o HTML deve estar em UTF-8")
+            continue
+        pagina.close()
+        quantidade_anterior = len(erros)
+        imediato = rf"\s*0\s*;\s*(?i:url)\s*=\s*{re.escape(destino)}\s*"
+        if len(pagina.refresh) != 1 or not re.fullmatch(imediato, pagina.refresh[0]):
+            erros.append(f"{caminho}: meta refresh imediato deve apontar para {destino}")
+        if pagina.canonicos != [destino]:
+            erros.append(f"{caminho}: URL canônica deve apontar para {destino}")
+        if destino not in pagina.links:
+            erros.append(f"{caminho}: link alternativo com texto deve apontar para {destino}")
+    return erros
+
 
 class Referencias(HTMLParser):
     def __init__(self):
@@ -34,15 +108,7 @@ def verificar():
             target = root / path.lstrip("/") if path.startswith("/") else page.parent / path
             if not target.exists():
                 errors.append(f"{page.relative_to(root)}: destino ausente {link}")
-    base = root / "posts/cursos/matematica/calculo/modulo-1"
-    aliases = {
-        "1.2-conjuntos-ap.html": "1.18-AP-conjuntos.html",
-        "1.3-valor-absoluto-AP.html": "1.19-AP-valor-absoluto.html",
-    }
-    for old, new in aliases.items():
-        path = base / old
-        if not path.is_file() or new not in path.read_text():
-            errors.append(f"Redirecionamento ausente ou incorreto: {old}")
+    errors.extend(verificar_redirecionamentos(root))
     if errors:
         print("\n".join(sorted(set(errors))))
         return 1
