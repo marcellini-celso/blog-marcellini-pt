@@ -191,6 +191,26 @@ body.blog-home main.content {
   font-size: 1.2rem;
   color: #17466f;
 }
+.blog-home .home-collaboration-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+}
+.blog-home .home-collaboration-heading h3 { margin: 0; }
+.blog-home .home-collaboration-heading img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.blog-home .home-collaboration > p:last-child { margin-bottom: 0; }
+@media (max-width: 600px) {
+  .blog-home .home-collaboration-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 .blog-home .home-book {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);

@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Celso Marcellini">
+<meta name="description" content="Como uma versão do Blog do Marcellini, fixada por um commit, se tornou fonte de referência para agentes de IA no XERJ Corpus Hub.">
+
+<title>Do código aberto à inteligência artificial: o Blog do Marcellini no XERJ Corpus Hub – Blog do Marcellini</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../images/banner.jpeg" rel="icon" type="image/jpeg">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-5c1318cf63eba56dbef7ba16bc7d56f5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-f033c7dbc0f6ce96e5658e4903595158.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/quarto-contrib/alpine-3.12/buttons.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-P2KY6K26MG"></script>
+<script>
+  if (!['localhost','127.0.0.1'].includes(location.hostname)) {
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-P2KY6K26MG', {
+      linker: { domains: ['blogdomarcellini.com.br','en.blogdomarcellini.com.br'] }
+    });
+  }
+</script>
+
+<link rel="alternate" hreflang="en" href="https://en.blogdomarcellini.com.br/">
+<link rel="alternate" hreflang="x-default" href="https://blogdomarcellini.com.br/">
+
+
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../../assets/css/custom.css">
+<link rel="stylesheet" href="../../../assets/css/cards.css">
+<link rel="stylesheet" href="../../../assets/css/chips.css">
+<meta property="og:title" content="Do código aberto à inteligência artificial: o Blog do Marcellini no XERJ Corpus Hub – Blog do Marcellini">
+<meta property="og:description" content="Como uma versão do Blog do Marcellini, fixada por um commit, se tornou fonte de referência para agentes de IA no XERJ Corpus Hub.">
+<meta property="og:image" content="https://blogdomarcellini.com.br/images/placeholder-dark.png">
+<meta property="og:site_name" content="Blog do Marcellini">
+<meta property="og:image:height" content="1380">
+<meta property="og:image:width" content="1830">
+<meta property="og:image:alt" content="Blog do Marcellini">
+<meta name="twitter:title" content="Do código aberto à inteligência artificial: o Blog do Marcellini no XERJ Corpus Hub – Blog do Marcellini">
+<meta name="twitter:description" content="Como uma versão do Blog do Marcellini, fixada por um commit, se tornou fonte de referência para agentes de IA no XERJ Corpus Hub.">
+<meta name="twitter:image" content="https://blogdomarcellini.com.br/images/placeholder-dark.png">
+<meta name="twitter:image-height" content="1380">
+<meta name="twitter:image-width" content="1830">
+<meta name="twitter:image:alt" content="Blog do Marcellini">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Blog do Marcellini</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html">
+<span class="menu-text">Início</span></a>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-explorar" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">🧭 Explorar</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-explorar">
+        <li>
+    <a class="dropdown-item" href="../../../tags.html">
+ <span class="dropdown-text">🏷️ Tags</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="../../../categories.html">
+ <span class="dropdown-text">📂 Categorias</span></a>
+  </li>
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ciências-exatas" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">🧠 Ciências Exatas</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ciências-exatas">
+        <li>
+    <a class="dropdown-item" href="../../../posts/matematica/index.html">
+ <span class="dropdown-text">🧮 Matemática</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="../../../posts/estatistica/index.html">
+ <span class="dropdown-text">📊 Estatística</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="../../../posts/fisica/index.html">
+ <span class="dropdown-text">🔭 Física</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="../../../posts/programacao/index.html">
+ <span class="dropdown-text">💻 Programação</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="../../../posts/programacao/ia/index.html">
+ <span class="dropdown-text">🤖 Inteligência Artificial</span></a>
+  </li>
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-blog-pessoal" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">📝 Blog Pessoal</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-blog-pessoal">
+        <li>
+    <a class="dropdown-item" href="../../../posts/pessoal/index.html">
+ <span class="dropdown-text">📝 Blog Pessoal</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="../../../posts/pessoal/sobre-o-blog.html">
+ <span class="dropdown-text">👤 Sobre Mim e Sobre o Blog</span></a>
+  </li>
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../../livros/index.html">
+<span class="menu-text">📚 Livros</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="https://cursos.blogdomarcellini.com.br/">
+<span class="menu-text">📘 Portal de Cursos</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../../guia.html">
+<span class="menu-text">🗺️ Mapa do Site</span></a>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://marcellini-celso.github.io/blog-marcellini-en/" rel="noopener" target="_blank">
+<span class="menu-text">EN 🇬🇧</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="mailto:prof.marcellini@gmail.com"> <i class="bi bi-envelope" role="img">
+</i>
+<span class="menu-text">Contato</span></a>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+
+  <ul>
+  <li><a href="#do-convite-à-pergunta-técnica" id="toc-do-convite-à-pergunta-técnica" class="nav-link active" data-scroll-target="#do-convite-à-pergunta-técnica">Do convite à pergunta técnica</a></li>
+  <li><a href="#o-que-é-o-xerj" id="toc-o-que-é-o-xerj" class="nav-link" data-scroll-target="#o-que-é-o-xerj">O que é o XERJ</a></li>
+  <li><a href="#como-funciona-o-corpus-hub" id="toc-como-funciona-o-corpus-hub" class="nav-link" data-scroll-target="#como-funciona-o-corpus-hub">🔎 Como funciona o Corpus Hub</a></li>
+  <li><a href="#a-contribuição-selecionada-do-blog" id="toc-a-contribuição-selecionada-do-blog" class="nav-link" data-scroll-target="#a-contribuição-selecionada-do-blog">💻 A contribuição selecionada do Blog</a></li>
+  <li><a href="#código-aberto-e-recuperação-de-conhecimento" id="toc-código-aberto-e-recuperação-de-conhecimento" class="nav-link" data-scroll-target="#código-aberto-e-recuperação-de-conhecimento">Código aberto e recuperação de conhecimento</a></li>
+  <li><a href="#perspectivas-de-investigação" id="toc-perspectivas-de-investigação" class="nav-link" data-scroll-target="#perspectivas-de-investigação">🧪 Perspectivas de investigação</a></li>
+  <li><a href="#considerações-finais" id="toc-considerações-finais" class="nav-link" data-scroll-target="#considerações-finais">Considerações finais</a></li>
+  <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências">📚 Referências</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Do código aberto à inteligência artificial: o Blog do Marcellini no XERJ Corpus Hub</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">inteligência artificial</div>
+    <div class="quarto-category">programação</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Como uma versão do Blog do Marcellini, fixada por um commit, se tornou fonte de referência para agentes de IA no XERJ Corpus Hub.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta column-page-left">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor</div>
+    <div class="quarto-title-meta-contents">
+             <p>Celso Marcellini </p>
+          </div>
+  </div>
+
+    <div>
+    <div class="quarto-title-meta-heading">Data de Publicação</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">4 de dezembro de 2026</p>
+    </div>
+  </div>
+
+
+  </div>
+
+
+
+</header>
+
+
+<p>· <a href="../../../posts/programacao/ia/index.html">← Seção de Inteligência Artificial</a></p>
+<section id="do-convite-à-pergunta-técnica" class="level2">
+<h2 class="anchored" data-anchor-id="do-convite-à-pergunta-técnica">Do convite à pergunta técnica</h2>
+<p>A convite de Ivan Novikov, fundador do XERJ, autorizei a inclusão de uma versão do repositório do Blog do Marcellini no XERJ Corpus Hub. A colaboração está registrada publicamente desde <strong>19 de novembro de 2026</strong>, com atribuição. <a href="https://hub.xerj.org/contributors/marcellini-celso">Perfil no Corpus Hub</a> · <a href="https://xerj.org/about">Sobre o XERJ</a></p>
+<p>O convite traz uma pergunta que vai além da divulgação do Blog. Se um agente de inteligência artificial precisa explicar como um site em Quarto organiza seus artigos mais recentes, de onde vem a informação usada na resposta? Ele pode reconhecer padrões gerais de programação, mas só a consulta ao projeto permite indicar onde a lista é produzida, quais regras valiam naquela versão e como conferi-las.</p>
+</section>
+<section id="o-que-é-o-xerj" class="level2">
+<h2 class="anchored" data-anchor-id="o-que-é-o-xerj">O que é o XERJ</h2>
+<p>O XERJ é um motor de busca voltado a agentes de IA. A documentação oficial descreve um motor em Rust que indexa materiais como código e documentação e pode ser executado localmente. O código do motor está disponível sob a licença <strong>Apache-2.0</strong>. <a href="https://xerj.org/">Site oficial</a> · <a href="https://github.com/xerj-org/xerj">Repositório do XERJ</a></p>
+<p>A busca cumpre uma função específica. Dada uma pergunta ou uma tarefa, ela encontra trechos potencialmente úteis em um conjunto de documentos. Um agente pode então examinar esses trechos e usá-los na elaboração de uma resposta.</p>
+</section>
+<section id="como-funciona-o-corpus-hub" class="level2">
+<h2 class="anchored" data-anchor-id="como-funciona-o-corpus-hub">🔎 Como funciona o Corpus Hub</h2>
+<p>O Corpus Hub cataloga coleções de referência, chamadas <strong>corpora</strong>. Cada ficha identifica a origem, a versão e a licença do material. O Hub prepara um <strong>pacote previamente indexado</strong> para cada corpus. Depois de baixar o pacote, o agente pode consultar o índice na própria máquina. Os trechos recuperados vêm identificados pelo caminho do arquivo e pela linha, o que permite abrir a fonte e conferir a citação. <a href="https://hub.xerj.org/whats-this/">Como funciona o Corpus Hub</a></p>
+<p>O catálogo e os pacotes recebem assinaturas digitais Ed25519. Segundo o Hub, o cliente verifica essas assinaturas com a chave pública do Hub incorporada ao programa. A verificação ajuda a estabelecer a <strong>integridade</strong> do material, isto é, se continua como foi assinado, e sua <strong>autenticidade</strong>, isto é, se a assinatura corresponde à chave do Hub. A <strong>correção</strong> é uma questão distinta. Para saber se o código está correto ou se um trecho sustenta uma afirmação, ainda é preciso examinar a fonte e seu contexto.</p>
+<p>Fixar o commit preserva a referência mesmo quando o repositório continua a mudar. Uma resposta sobre o Blog em outubro de 2026, por exemplo, pode ser conferida contra os arquivos daquela versão. Para consultar o comportamento atual, é preciso escolher e identificar a versão atual.</p>
+</section>
+<section id="a-contribuição-selecionada-do-blog" class="level2">
+<h2 class="anchored" data-anchor-id="a-contribuição-selecionada-do-blog">💻 A contribuição selecionada do Blog</h2>
+<p>O Hub selecionou o commit <a href="https://github.com/marcellini-celso/blog-marcellini-pt/commit/ef47c04631b9dd64448ca2dbab70da4e96dc6f8b"><code>ef47c04631b9dd64448ca2dbab70da4e96dc6f8b</code></a>, de <strong>29 de outubro de 2026</strong>, intitulado <em>Reorganiza a página inicial e separa artigos e aulas recentes</em>. Ele registra uma situação comum em projetos de software. A apresentação de uma página precisa acompanhar a lógica que produz suas listas, e essa lógica precisa ser verificável no código.</p>
+<p>O Hub contabiliza <strong>cinco arquivos selecionados</strong> e <strong>531 linhas</strong> na contribuição. O GitHub registra <strong>onze arquivos alterados</strong> no commit completo. O corpus abrange o <strong>repositório inteiro na versão fixada por esse commit</strong>. Sua ficha indica a licença <strong>MIT</strong>, com atribuição, e a autorização para inclusão em <strong>19 de novembro de 2026</strong>. <a href="https://hub.xerj.org/corpus/marcellini-celso--blog-marcellini-pt">Ficha do corpus</a></p>
+</section>
+<section id="código-aberto-e-recuperação-de-conhecimento" class="level2">
+<h2 class="anchored" data-anchor-id="código-aberto-e-recuperação-de-conhecimento">Código aberto e recuperação de conhecimento</h2>
+<p>Durante o treinamento, um modelo de linguagem ajusta seus parâmetros a partir de exemplos. O conhecimento incorporado a esses parâmetros é a <strong>memória paramétrica</strong>. A <strong>memória não paramétrica</strong>, no sentido usado por Lewis e colaboradores, é uma fonte externa consultável, como um índice de documentos. Se os documentos mudam, podemos atualizar ou substituir o índice sem necessariamente retreinar o modelo gerador. Os autores demonstraram essa possibilidade trocando o índice de uma versão da Wikipédia pelo de outra. <a href="https://papers.nips.cc/paper_files/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html">Lewis et al., 2020</a></p>
+<p>A <strong>recuperação de informação</strong> localiza e ordena trechos relevantes para uma consulta. Os trechos selecionados formam o <strong>contexto recuperado</strong>. Na etapa de geração, o modelo usa a pergunta e esse contexto para compor a resposta. Em um projeto de software, por exemplo, a busca pode trazer uma função, seu teste e o parágrafo da documentação que explica a regra.</p>
+<p>Na formulação original de <strong>RAG</strong> (<em>Retrieval-Augmented Generation</em>), Lewis e colaboradores combinaram um recuperador neural sobre um índice vetorial da Wikipédia com um modelo gerador. A geração ponderava as passagens recuperadas para a sequência inteira ou a cada passo de geração. Hoje, o termo também é usado em sentido mais amplo para sistemas que buscam informação externa e a fornecem ao gerador, inclusive quando a busca é uma etapa separada. Esses sistemas podem compartilhar a ideia central e adotar mecanismos diferentes dos do artigo de 2020.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Exemplo hipotético — os artigos recentes do Blog">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Exemplo hipotético — os artigos recentes do Blog
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Como o Blog do Marcellini selecionava e organizava os artigos recentes na página inicial em 29 de outubro de 2026?</strong></p>
+<p>Com conhecimento geral, o modelo poderia explicar que blogs costumam usar datas para ordenar publicações. Para identificar a regra efetivamente usada naquela versão, uma resposta apoiada no corpus buscaria o código que selecionava os artigos, conferiria como a página exibia o resultado e indicaria o commit, o arquivo e as linhas que sustentam a explicação. Esse percurso ilustra como a resposta poderia ser verificada.</p>
+</div>
+</div>
+<div id="fig-recuperacao-conceitual" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A consulta e o corpus alimentam a recuperação de informação. Os trechos recuperados e a consulta orientam o modelo de linguagem. O modelo gera uma resposta cujas referências podem ser conferidas na fonte.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-recuperacao-conceitual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../../images/xerj-recuperacao-conceitual.svg" class="img-fluid figure-img" alt="A consulta e o corpus alimentam a recuperação de informação. Os trechos recuperados e a consulta orientam o modelo de linguagem. O modelo gera uma resposta cujas referências podem ser conferidas na fonte." width="420">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-recuperacao-conceitual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Da consulta à resposta e à conferência das fontes. Representação conceitual, sem descrever a arquitetura interna do XERJ.
+</figcaption>
+</figure>
+</div>
+<p>No caso do Blog, uma resposta apoiada em fontes deve distinguir <strong>o que o código faz</strong>, <strong>o que os testes cobrem</strong> e <strong>o que ainda precisa ser verificado</strong>. Uma referência com commit, caminho e linha permite voltar ao trecho exato. Para reproduzir o resultado, também é preciso conhecer o ambiente, as dependências e o procedimento de execução. O código aberto facilita essa conferência ao tornar o material inspecionável e reutilizável conforme a licença.</p>
+<p>A recuperação ajuda, mas a resposta ainda pode falhar. A busca pode omitir o trecho decisivo, a documentação pode estar desatualizada e o modelo pode interpretar mal uma função ou citar uma linha que sustenta apenas parte da afirmação. Por isso, vale abrir a referência, ler seu contexto e, quando cabível, conferir a conclusão com um teste.</p>
+</section>
+<section id="perspectivas-de-investigação" class="level2">
+<h2 class="anchored" data-anchor-id="perspectivas-de-investigação">🧪 Perspectivas de investigação</h2>
+<p>Uma investigação futura poderia comparar três cenários para as mesmas perguntas sobre uma versão fixada do Blog.</p>
+<ul>
+<li><strong>A.</strong> Modelo sem acesso ao repositório.</li>
+<li><strong>B.</strong> Mesmo modelo com acesso convencional ao repositório, por leitura de arquivos e busca textual.</li>
+<li><strong>C.</strong> Mesmo modelo com acesso ao corpus por meio do XERJ.</li>
+</ul>
+<p>Os três cenários usariam a mesma versão do modelo, as mesmas perguntas, instruções de resposta e limites de tempo e de tokens. Em B e C, o material viria do mesmo commit. A avaliação usaria uma referência preparada a partir desse commit para medir <strong>correção técnica, precisão das referências, completude e reprodutibilidade</strong>. Também registraria o <strong>tempo de execução</strong> e os <strong>tokens de entrada e de saída</strong>. Esses cenários são uma proposta de estudo.</p>
+</section>
+<section id="considerações-finais" class="level2">
+<h2 class="anchored" data-anchor-id="considerações-finais">Considerações finais</h2>
+<p>Uma versão fixada, uma licença clara e referências verificáveis ajudam a transformar um projeto aberto em material de estudo. Para quem usa agentes de IA, a vantagem é poder conferir como uma conclusão foi sustentada. Para quem publica código e exemplos, a colaboração é um incentivo a documentar as decisões de modo que outras pessoas possam examiná-las e reproduzi-las.</p>
+</section>
+<section id="referências" class="level2">
+<h2 class="anchored" data-anchor-id="referências">📚 Referências</h2>
+<ul>
+<li><a href="https://hub.xerj.org/contributors/marcellini-celso">XERJ Corpus Hub — perfil de Celso Marcellini</a> e <a href="https://hub.xerj.org/corpus/marcellini-celso--blog-marcellini-pt">ficha do corpus do Blog do Marcellini</a>.</li>
+<li><a href="https://hub.xerj.org/whats-this/">XERJ Corpus Hub — como funciona</a>.</li>
+<li><a href="https://xerj.org/">XERJ — site oficial</a>, <a href="https://xerj.org/about">sobre o projeto</a> e <a href="https://github.com/xerj-org/xerj">repositório do motor</a>.</li>
+<li><a href="https://github.com/marcellini-celso/blog-marcellini-pt/commit/ef47c04631b9dd64448ca2dbab70da4e96dc6f8b">Blog do Marcellini — commit selecionado, 29 de outubro de 2026</a>.</li>
+<li>Lewis, P. et al.&nbsp;(2020). <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em>. <em>Advances in Neural Information Processing Systems</em>, 33, 9459–9474. <a href="https://papers.nips.cc/paper_files/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html">Anais da NeurIPS</a>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "";
+  const rmDiacritics = (s) => s
+    .replace(/[ÁÀÂÃÄ]/g,'A').replace(/[áàâãä]/g,'a')
+    .replace(/[ÉÈÊË]/g,'E').replace(/[éèêë]/g,'e')
+    .replace(/[ÍÌÎÏ]/g,'I').replace(/[íìîï]/g,'i')
+    .replace(/[ÓÒÔÕÖ]/g,'O').replace(/[óòôõö]/g,'o')
+    .replace(/[ÚÙÛÜ]/g,'U').replace(/[úùûü]/g,'u')
+    .replace(/[Ç]/g,'C').replace(/[ç]/g,'c')
+    .replace(/[Ñ]/g,'N').replace(/[ñ]/g,'n');
+  const toSlug = (s) => rmDiacritics(String(s||"")).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+
+  const classMap = [
+    ["matematica","cat--matematica"],
+    ["estatistica","cat--estatistica"],
+    ["fisica","cat--fisica"],
+    ["programacao","cat--programacao"],
+    ["curso","cat--curso"],
+    ["artigo","cat--artigo"],
+    ["serie","cat--serie"],
+    ["sumario","cat--sumario"],
+  ];
+
+  const enhanceWrap = (wrap, sortDedup=false) => {
+    if(!wrap) return;
+
+    if (sortDedup) {
+      const items = Array.from(wrap.querySelectorAll(':scope > .quarto-category'));
+      const seen = new Map();
+      for (const el of items) {
+        const key = el.textContent.trim().toLowerCase();
+        if (seen.has(key)) el.remove(); else seen.set(key, el);
+      }
+      const sorted = Array.from(wrap.querySelectorAll(':scope > .quarto-category'))
+        .sort((a,b)=>a.textContent.trim().localeCompare(b.textContent.trim(),'pt-BR'));
+      sorted.forEach(el => wrap.appendChild(el));
+    }
+
+    wrap.querySelectorAll(':scope > .quarto-category').forEach((el) => {
+      if (el.dataset.enhancedChip === "1") return;
+      const label = el.textContent.trim();
+      const slug  = toSlug(label);
+      const plain = rmDiacritics(label.toLowerCase());
+
+      for (const [needle, cls] of classMap) {
+        if (slug===needle || slug.includes(needle) || plain.includes(needle)) { el.classList.add(cls); break; }
+      }
+
+      let chip = el;
+      if (el.tagName !== "A") {
+        const a = document.createElement('a');
+        a.className = el.className;
+        a.textContent = label;
+        a.href = `${offset}categories.html#${slug}`;
+        chip = a;
+        el.replaceWith(a);
+      } else if (!el.getAttribute('href')) {
+        el.setAttribute('href', `${offset}categories.html#${slug}`);
+      }
+
+      chip.setAttribute('aria-label', `Ver posts em ${label}`);
+      chip.setAttribute('title', `Ver posts em ${label}`);
+      chip.dataset.enhancedChip = "1";
+    });
+  };
+
+  enhanceWrap(document.querySelector('#title-block-header .quarto-categories'), true);
+  document.querySelectorAll('main .quarto-categories').forEach(wrap => enhanceWrap(wrap, false));
+});
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/blogdomarcellini\.com\.br");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined;
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              }
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            }
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2025-2026 Blog do Marcellini</p>
+</div>
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>📬 <a href="mailto:prof.marcellini@gmail.com">Contato por E-mail</a><br> 💻 <a href="https://github.com/marcellini-celso/blog-marcellini-pt.git" target="_blank">GitHub do Projeto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../../site_libs/quarto-contrib/alpine-3.12/alpine@3.12.min.js"></script>
+</body></html>

@@ -4,6 +4,8 @@
 
 Blog pessoal de Celso Marcellini sobre Matemática, Estatística, Física e Programação, com explicações didáticas, exemplos em R/Python e tipografia matemática.
 
+O Blog do Marcellini contribui com o XERJ Corpus Hub desde 19 de novembro de 2026. A versão de referência do repositório está disponível sob licença MIT, com atribuição. [Consulte o corpus do Blog](https://hub.xerj.org/corpus/marcellini-celso--blog-marcellini-pt).
+
 🌐 **[Acesse o Blog do Marcellini](https://blogdomarcellini.com.br/)**
 
 ## Conteúdo

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="525" viewBox="0 0 420 525" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Da consulta à conferência das referências</title>
+  <desc id="descricao">Uma busca usa a consulta para recuperar trechos do corpus. O modelo de linguagem recebe a pergunta e os trechos, gera uma resposta e indica referências que podem ser conferidas na fonte.</desc>
+
+  <rect x="1" y="1" width="418" height="523" rx="16" fill="#f5f8fb" stroke="#d8e3ed"/>
+
+  <g stroke="#b9ccdd" stroke-width="1.1">
+    <rect x="18" y="19" width="183" height="61" rx="10" fill="#e5f0fa"/>
+    <rect x="212" y="19" width="190" height="61" rx="10" fill="#fff"/>
+    <rect x="45" y="107" width="330" height="55" rx="10" fill="#fff"/>
+    <rect x="45" y="185" width="330" height="55" rx="10" fill="#fff"/>
+    <rect x="45" y="263" width="330" height="56" rx="10" fill="#e5f0fa"/>
+    <rect x="45" y="342" width="330" height="55" rx="10" fill="#e5f0fa"/>
+    <rect x="45" y="420" width="330" height="56" rx="10" fill="#fff"/>
+  </g>
+
+  <g fill="none" stroke="#3a586a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M112 80 V89 Q112 95 118 95 H171 Q175 95 175 99 V101"/>
+    <path d="M308 80 V89 Q308 95 302 95 H248 Q244 95 244 99 V101"/>
+    <path d="M210 163 V183 M204.5 172 L210 183 L215.5 172"/>
+    <path d="M210 241 V261 M204.5 250 L210 261 L215.5 250"/>
+    <path d="M210 320 V340 M204.5 329 L210 340 L215.5 329"/>
+    <path d="M210 398 V418 M204.5 407 L210 418 L215.5 407"/>
+  </g>
+  <path d="M169 99 H181 L175 107 Z M238 99 H250 L244 107 Z" fill="#3a586a"/>
+
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#0b2d45">
+    <g font-size="19" font-weight="700">
+      <text x="109.5" y="44">Consulta</text>
+      <text x="307" y="44">Corpus</text>
+      <text x="210" y="131">Recuperação de informação</text>
+      <text x="210" y="209">Contexto recuperado</text>
+      <text x="210" y="287">Modelo de linguagem</text>
+      <text x="210" y="366">Resposta gerada</text>
+      <text x="210" y="444">Verificação das referências</text>
+    </g>
+    <g font-size="15.5">
+      <text x="109.5" y="66">Pergunta sobre o Blog</text>
+      <text x="307" y="66">Código e documentos</text>
+      <text x="210" y="151">Busca trechos na versão fixada</text>
+      <text x="210" y="229">Trechos, arquivos e linhas</text>
+      <text x="210" y="307">Usa a pergunta e os trechos</text>
+      <text x="210" y="386">Explicação com citações</text>
+      <text x="210" y="464">Conferência na fonte original</text>
+      <text x="210" y="505">Esquema conceitual</text>
+    </g>
+  </g>
+</svg>
