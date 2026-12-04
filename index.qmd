@@ -112,36 +112,56 @@ Entenda a curva normal, suas probabilidades e aplicações, com gráficos e exer
 
 ## 🆕 Atualizações {#últimos-posts}
 
-Encontre os artigos mais recentes e acompanhe as novidades dos cursos.
+Encontre os artigos mais recentes, conheça nossos livros e acompanhe as novidades dos cursos.
 
 <!-- inicio-ultimos-posts -->
-::: {.home-updates}
+:::::: {.home-updates}
 
 ::: {.home-update-panel}
 
-### 📝 Artigos recentes {#artigos-recentes}
+### 📝 Artigos recentes e atualizados {#artigos-recentes}
 
-- [Curso de Cálculo — Volume 1](posts/matematica/curso-de-calculo-volume-1.html)\
-  [Matemática]{.home-topic} · [04/12/2026]{.home-date}
+- [📘 🧮 A Beleza é o Primeiro Teste — G. H. Hardy e a Matemática como Arte](posts/matematica/beleza-matematica.html)\
+  [Matemática]{.home-topic} · [Atualizado em 03/12/2026]{.home-date}
 
-- [📘 🧮 Hipótese de Riemann e IA — uma prova anunciada, uma verificação em curso](posts/matematica/hipotese-de-riemann-claude-lean.html)  
-  [Matemática]{.home-topic} · [20/11/2026]{.home-date}
+- [📘 🧮 Hipótese de Riemann e IA — de uma prova anunciada à verificação formal](posts/matematica/hipotese-de-riemann-claude-lean.html)\
+  [Matemática]{.home-topic} · [Atualizado em 02/12/2026]{.home-date}
 
-- [🧠 Galileu, Newton e a Matematização da Natureza](posts/fisica/galileu-newton-matematizacao-natureza.html)  
+- [📘 🧮 Por que 0! = 1?](posts/matematica/fatorial-zero.html)\
+  [Matemática]{.home-topic} · [Atualizado em 02/12/2026]{.home-date}
+
+- [🧠 Galileu, Newton e a Matematização da Natureza](posts/fisica/galileu-newton-matematizacao-natureza.html)\
   [Física]{.home-topic} · [31/05/2026]{.home-date}
 
-- [🧠 Feynman e Gell-Mann — Entre Babilônia e Grécia](posts/fisica/feynman-gellmann-babilonia-grecia.html)  
+- [🧠 Feynman e Gell-Mann — Entre Babilônia e Grécia](posts/fisica/feynman-gellmann-babilonia-grecia.html)\
   [Física]{.home-topic} · [10/05/2026]{.home-date}
 
-- [🧠 Einstein — Físico ou Filósofo Natural?](posts/fisica/einstein-fisico-ou-filosofo-natural.html)  
-  [Física]{.home-topic} · [10/05/2026]{.home-date}
-
-- [🧠 Dirac vs Feynman — Dois Estilos de Pensar a Física](posts/fisica/dirac-vs-feynman.html)  
+- [🧠 Einstein — Físico ou Filósofo Natural?](posts/fisica/einstein-fisico-ou-filosofo-natural.html)\
   [Física]{.home-topic} · [10/05/2026]{.home-date}
 
 :::
 
-::: {.home-update-panel}
+::::: {.home-update-panel .home-resources}
+
+### 📚 Livros {#livros}
+
+:::: {.home-book}
+
+::: {.home-book-cover}
+![](images/livros/curso-de-calculo-volume-1.png){fig-alt="Capa de Curso de Cálculo — Volume 1, de Celso Marcellini" width=112}
+:::
+
+::: {.home-book-copy}
+**Curso de Cálculo — Volume 1**
+
+*Fundamentos Matemáticos para o Estudo do Cálculo*
+
+São 17 capítulos, com exercícios comentados e códigos em Python para explorar os conceitos.
+
+[Leia o artigo de lançamento](posts/matematica/curso-de-calculo-volume-1.qmd) · [Veja o catálogo de livros](livros/index.qmd)
+:::
+
+::::
 
 ### 🎓 Portal de Cursos {#portal-de-cursos}
 
@@ -149,9 +169,9 @@ Explore nossos cursos de Matemática e Estatística, com aulas, exercícios, gr�
 
 [📘 Acessar o Portal de Cursos](https://cursos.blogdomarcellini.com.br/)
 
-:::
+:::::
 
-:::
+::::::
 
 <!-- fim-ultimos-posts -->
 

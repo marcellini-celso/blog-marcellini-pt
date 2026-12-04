@@ -1,24 +1,30 @@
 """Atualiza os artigos e as aulas recentes a partir das datas dos posts."""
-from datetime import date
 from pathlib import Path
 import re
-from gerar_posts_json import coletar_posts
+from gerar_posts_json import coletar_posts, data_iso
 
 def _ordem_natural(caminho):
     return tuple((p.isdigit(), int(p) if p.isdigit() else p.lower())
                  for p in re.split(r"(\d+)", caminho))
 
+def _data_editorial(post):
+    publicada = data_iso(post.get("date"))
+    revisada = data_iso(post.get("date-modified"))
+    if revisada and (publicada is None or revisada >= publicada):
+        return revisada, True
+    return publicada, False
+
 def ultimos_posts(posts, quantidade=15, tipo=None):
     if tipo not in (None, "artigos", "aulas"):
         raise ValueError("Tipo de publicação inválido")
-    candidates = [post for post in posts if post.get("date")
+    candidates = [post for post in posts if _data_editorial(post)[0]
                   and Path(post["href"]).name != "index.html"
                   and not Path(post["href"]).name.startswith("guia-")
                   and not post["href"].endswith("-estatico.html")]
     if tipo is not None:
         candidates = [p for p in candidates
                       if p["href"].startswith("posts/cursos/") == (tipo == "aulas")]
-    return sorted(candidates, key=lambda p: (p["date"], _ordem_natural(p["href"])),
+    return sorted(candidates, key=lambda p: (_data_editorial(p)[0], _ordem_natural(p["href"]), p["href"]),
                   reverse=True)[:quantidade]
 
 def _area(post):
@@ -38,9 +44,10 @@ def _lista(posts):
     entries = []
     for post in posts:
         title = post["title"].replace("[", "\\[").replace("]", "\\]")
-        published = date.fromisoformat(post["date"]).strftime("%d/%m/%Y")
-        entries.append(f'- [{title}]({post["href"]})  \n'
-                       f'  [{_area(post)}]{{.home-topic}} · [{published}]{{.home-date}}')
+        data, revisado = _data_editorial(post)
+        rotulo = ("Atualizado em " if revisado else "") + data.strftime("%d/%m/%Y")
+        entries.append(f'- [{title}]({post["href"]})' + chr(92) + '\n'
+                       f'  [{_area(post)}]{{.home-topic}} · [{rotulo}]{{.home-date}}')
     return "\n\n".join(entries)
 
 def atualizar():
@@ -52,26 +59,43 @@ def atualizar():
     posts = coletar_posts()
     if not ultimos_posts(posts):
         raise ValueError("Nenhum post datado encontrado; índice preservado")
-    articles = ultimos_posts(posts, quantidade=6, tipo="artigos")
+    articles = ultimos_posts(
+        [post for post in posts if post.get("home-recent") is not False],
+        quantidade=6, tipo="artigos",
+    )
     panels = (
-        '::: {.home-updates}\n\n'
+        ':::::: {.home-updates}\n\n'
         '::: {.home-update-panel}\n\n'
-        '### 📝 Artigos recentes {#artigos-recentes}\n\n'
+        '### 📝 Artigos recentes e atualizados {#artigos-recentes}\n\n'
         + _lista(articles)
         + '\n\n:::\n\n'
-        '::: {.home-update-panel}\n\n'
+        '::::: {.home-update-panel .home-resources}\n\n'
+        '### 📚 Livros {#livros}\n\n'
+        ':::: {.home-book}\n\n'
+        '::: {.home-book-cover}\n'
+        '![](images/livros/curso-de-calculo-volume-1.png)'
+        '{fig-alt="Capa de Curso de Cálculo — Volume 1, de Celso Marcellini" width=112}\n'
+        ':::\n\n'
+        '::: {.home-book-copy}\n'
+        '**Curso de Cálculo — Volume 1**\n\n'
+        '*Fundamentos Matemáticos para o Estudo do Cálculo*\n\n'
+        'São 17 capítulos, com exercícios comentados e códigos em Python para explorar os conceitos.\n\n'
+        '[Leia o artigo de lançamento](posts/matematica/curso-de-calculo-volume-1.qmd) · '
+        '[Veja o catálogo de livros](livros/index.qmd)\n'
+        ':::\n\n'
+        '::::\n\n'
         '### 🎓 Portal de Cursos {#portal-de-cursos}\n\n'
         'Explore nossos cursos de Matemática e Estatística, '
         'com aulas, exercícios, gráficos e quizzes interativos.\n\n'
         '[📘 Acessar o Portal de Cursos]'
         '(https://cursos.blogdomarcellini.com.br/)\n\n'
-        ':::\n\n'
-        ':::\n'
+        ':::::\n\n'
+        '::::::\n'
     )
     replacement = start + "\n" + panels + "\n" + end
     content = re.sub(re.escape(start) + r".*?" + re.escape(end), lambda _: replacement, content, flags=re.S)
     index.write_text(content, encoding="utf-8")
-    print(f"✅ Atualizados {len(articles)} artigos e o painel do Portal de Cursos")
+    print(f"✅ Atualizados {len(articles)} artigos e o painel de Livros e Cursos")
 
 if __name__ == "__main__":
     atualizar()

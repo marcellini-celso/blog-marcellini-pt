@@ -96,6 +96,27 @@ code {
   --bs-navbar-brand-hover-color: #fff;
   --bs-navbar-toggler-border-color: rgba(255,255,255,.5);
 }
+@media (min-width: 1200px) {
+  #quarto-header .navbar-expand-xl .navbar-brand-container {
+    flex-shrink: 0;
+  }
+  #quarto-header .navbar-expand-xl .navbar-brand {
+    margin-right: .75rem;
+  }
+  #quarto-header .navbar-expand-xl .navbar-nav > .nav-item > .nav-link {
+    padding-inline: .4rem;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 1200px) and (max-width: 1329.98px) {
+  #quarto-header .navbar-expand-xl {
+    padding-inline: .65rem;
+  }
+  #quarto-header .navbar-expand-xl .navbar-nav > .nav-item > .nav-link {
+    font-size: .9rem;
+    padding-inline: .28rem;
+  }
+}
 .navbar .navbar-brand,
 .navbar .nav-link,
 .navbar .navbar-toggler,

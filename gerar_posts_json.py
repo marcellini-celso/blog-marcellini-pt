@@ -7,6 +7,31 @@ import yaml
 POSTS_DIR = Path("posts")
 SAIDA_JSON = Path("posts.json")
 
+class EditorialLoader(yaml.SafeLoader):
+    # Lê datas como texto para validar inclusive datas YAML inválidas sem abortar.
+    yaml_implicit_resolvers = {
+        first: [(tag, pattern) for tag, pattern in resolvers
+                if tag != "tag:yaml.org,2002:timestamp"]
+        for first, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()
+    }
+
+
+def data_iso(valor):
+    if isinstance(valor, datetime):
+        return valor.date()
+    if isinstance(valor, date):
+        return valor
+    if isinstance(valor, str):
+        try:
+            return date.fromisoformat(valor)
+        except ValueError:
+            try:
+                return datetime.fromisoformat(valor).date()
+            except ValueError:
+                return None
+    return None
+
+
 def extract_post_metadata(qmd_file):
     content = qmd_file.read_text(encoding="utf-8")
     lines = content.splitlines()
@@ -16,7 +41,7 @@ def extract_post_metadata(qmd_file):
         end = next(i for i in range(1, len(lines)) if lines[i].strip() == "---")
     except StopIteration:
         raise ValueError(f"Front matter sem fechamento: {qmd_file}")
-    metadata = yaml.safe_load("\n".join(lines[1:end])) or {}
+    metadata = yaml.load("\n".join(lines[1:end]), Loader=EditorialLoader) or {}
     if not isinstance(metadata, dict):
         raise ValueError(f"Front matter inválido: {qmd_file}")
     if metadata.get("draft") is True:
@@ -28,13 +53,14 @@ def extract_post_metadata(qmd_file):
         raise ValueError(f"Título ou tags inválidos: {qmd_file}")
     post = {"title": title, "href": qmd_file.with_suffix(".html").as_posix(),
             "tags": list(dict.fromkeys(tag.strip() for tag in tags if tag.strip()))}
-    published = metadata.get("date")
-    if published is not None:
-        if isinstance(published, datetime):
-            published = published.date()
-        elif not isinstance(published, date):
-            published = date.fromisoformat(str(published))
+    published = data_iso(metadata.get("date"))
+    modified = data_iso(metadata.get("date-modified"))
+    if published:
         post["date"] = published.isoformat()
+    if modified and (published is None or modified >= published):
+        post["date-modified"] = modified.isoformat()
+    if metadata.get("home-recent") is False:
+        post["home-recent"] = False
     return post
 
 def coletar_posts():

@@ -191,6 +191,24 @@ body.blog-home main.content {
   font-size: 1.2rem;
   color: #17466f;
 }
+.blog-home .home-book {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.blog-home .home-book-cover p, .blog-home .home-book-copy p:last-child { margin: 0; }
+.blog-home .home-book-cover img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.blog-home .home-resources #portal-de-cursos {
+  border-top: 1px solid #dde5ee;
+  margin-top: 1.25rem;
+  padding-top: 1.15rem;
+}
+.blog-home .home-resources #portal-de-cursos > :last-child { margin-bottom: 0; }
 .blog-home .home-update-panel ul { padding-left: 1.2rem; margin-bottom: 0; }
 .blog-home .home-update-panel li { margin: 0 0 .95rem; padding-left: .15rem; }
 .blog-home .home-update-panel li:last-child { margin-bottom: 0; }
@@ -223,7 +241,7 @@ body.blog-home main.content {
 }
 @media (max-width: 600px) {
   .blog-home .home-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .blog-home .home-updates { grid-template-columns: 1fr; }
+  .blog-home .home-updates, .blog-home .home-book { grid-template-columns: 1fr; }
   .blog-home .home-area { font-size: .92rem; padding: .65rem; }
 }
 
