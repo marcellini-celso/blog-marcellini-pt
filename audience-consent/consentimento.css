@@ -1,0 +1,20 @@
+
+.audience-choice {
+  position: fixed;
+  z-index: 1050;
+  inset-inline-end: 1rem;
+  inset-block-end: 1rem;
+  width: min(32rem, calc(100% - 2rem));
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--bs-border-color, #a0a8ac);
+  border-radius: .5rem;
+  background: var(--bs-body-bg, #fff);
+  color: var(--bs-body-color, #222);
+  box-shadow: 0 .25rem 1.2rem #0003;
+}
+.audience-choice[hidden] { display: none; }
+.audience-choice h2 { font-size: 1.125rem; margin: 0 0 .5rem; padding: 0; border: 0; }
+.audience-choice p { margin: 0 0 .75rem; }
+.audience-choice-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .5rem; }
+.audience-choice-preferences { max-width: 100%; }
+.audience-choice-status { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }

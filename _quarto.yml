@@ -96,6 +96,7 @@ filters:
   - naquiz
 
 resources:
+  - "audience-consent/**"
   - robots.txt
   - posts.json
   - images/**
