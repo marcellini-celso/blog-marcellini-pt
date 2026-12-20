@@ -9,7 +9,7 @@
 <meta name="author" content="Celso Marcellini">
 <meta name="description" content="Como uma versão do Blog do Marcellini, fixada por um commit, se tornou fonte de referência para agentes de IA no XERJ Corpus Hub.">
 
-<title>Do código aberto à inteligência artificial: o Blog do Marcellini no XERJ Corpus Hub – Blog do Marcellini</title>
+<title>🔎 Do código aberto à inteligência artificial: o Blog do Marcellini no XERJ Corpus Hub – Blog do Marcellini</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -88,14 +88,14 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../../../assets/css/custom.css">
 <link rel="stylesheet" href="../../../assets/css/cards.css">
 <link rel="stylesheet" href="../../../assets/css/chips.css">
-<meta property="og:title" content="Do código aberto à inteligência artificial: o Blog do Marcellini no XERJ Corpus Hub – Blog do Marcellini">
+<meta property="og:title" content="🔎 Do código aberto à inteligência artificial: o Blog do Marcellini no XERJ Corpus Hub – Blog do Marcellini">
 <meta property="og:description" content="Como uma versão do Blog do Marcellini, fixada por um commit, se tornou fonte de referência para agentes de IA no XERJ Corpus Hub.">
 <meta property="og:image" content="https://blogdomarcellini.com.br/images/placeholder-dark.png">
 <meta property="og:site_name" content="Blog do Marcellini">
 <meta property="og:image:height" content="1380">
 <meta property="og:image:width" content="1830">
 <meta property="og:image:alt" content="Blog do Marcellini">
-<meta name="twitter:title" content="Do código aberto à inteligência artificial: o Blog do Marcellini no XERJ Corpus Hub – Blog do Marcellini">
+<meta name="twitter:title" content="🔎 Do código aberto à inteligência artificial: o Blog do Marcellini no XERJ Corpus Hub – Blog do Marcellini">
 <meta name="twitter:description" content="Como uma versão do Blog do Marcellini, fixada por um commit, se tornou fonte de referência para agentes de IA no XERJ Corpus Hub.">
 <meta name="twitter:image" content="https://blogdomarcellini.com.br/images/placeholder-dark.png">
 <meta name="twitter:image-height" content="1380">
@@ -237,7 +237,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Do código aberto à inteligência artificial: o Blog do Marcellini no XERJ Corpus Hub</h1>
+<h1 class="title">🔎 Do código aberto à inteligência artificial: o Blog do Marcellini no XERJ Corpus Hub</h1>
   <div class="quarto-categories">
     <div class="quarto-category">inteligência artificial</div>
     <div class="quarto-category">programação</div>
@@ -278,31 +278,56 @@ ul.task-list li input[type="checkbox"] {
 <p>· <a href="../../../posts/programacao/ia/index.html">← Seção de Inteligência Artificial</a></p>
 <section id="do-convite-à-pergunta-técnica" class="level2">
 <h2 class="anchored" data-anchor-id="do-convite-à-pergunta-técnica">Do convite à pergunta técnica</h2>
-<p>A convite de Ivan Novikov, fundador do XERJ, autorizei a inclusão de uma versão do repositório do Blog do Marcellini no XERJ Corpus Hub. A colaboração está registrada publicamente desde <strong>19 de novembro de 2026</strong>, com atribuição. <a href="https://hub.xerj.org/contributors/marcellini-celso">Perfil no Corpus Hub</a> · <a href="https://xerj.org/about">Sobre o XERJ</a></p>
-<p>O convite traz uma pergunta que vai além da divulgação do Blog. Se um agente de inteligência artificial precisa explicar como um site em Quarto organiza seus artigos mais recentes, de onde vem a informação usada na resposta? Ele pode reconhecer padrões gerais de programação, mas só a consulta ao projeto permite indicar onde a lista é produzida, quais regras valiam naquela versão e como conferi-las.</p>
+<p>Imagine que você pergunte a uma IA como a página inicial deste Blog organizava os artigos recentes em 29 de outubro de 2026. Uma resposta plausível seria «os artigos mais novos apareciam primeiro». Mas o que contava como mais novo? A data da publicação ou a da última atualização? Se dois artigos tivessem a mesma data, qual viria primeiro? E as aulas recentes entravam na mesma lista ou apareciam em uma lista separada?</p>
+<p>Para responder com precisão, o primeiro passo seria identificar a versão do repositório que se quer examinar. O Blog continuou a mudar, e o código de hoje pode seguir regras diferentes. Em seguida, seria preciso encontrar os trechos que selecionavam e ordenavam as publicações e conferir como a página inicial exibia o resultado. Se a resposta indicasse o <em>commit</em> — o registro daquela versão do código —, o caminho do arquivo e as linhas relevantes, você poderia abrir a mesma fonte e verificar a explicação por conta própria.</p>
+<p>Essa foi uma das razões pelas quais aceitei o convite de Ivan Novikov, fundador do XERJ, e autorizei a inclusão de uma versão do repositório do Blog do Marcellini no XERJ Corpus Hub. O repositório reúne o código e os documentos necessários para investigar uma pergunta concreta sobre o Blog. A colaboração está registrada publicamente desde <strong>19 de novembro de 2026</strong>, com atribuição. <a href="https://hub.xerj.org/contributors/marcellini-celso">Perfil no Corpus Hub</a> · <a href="https://xerj.org/about">Sobre o XERJ</a></p>
+<p>Ao longo do artigo, vou retomar essa pergunta para mostrar, em um <strong>exemplo hipotético</strong>, como um agente de IA poderia localizar os trechos relevantes, usá-los na resposta e indicar onde o leitor pode conferir cada afirmação.</p>
 </section>
 <section id="o-que-é-o-xerj" class="level2">
 <h2 class="anchored" data-anchor-id="o-que-é-o-xerj">O que é o XERJ</h2>
-<p>O XERJ é um motor de busca voltado a agentes de IA. A documentação oficial descreve um motor em Rust que indexa materiais como código e documentação e pode ser executado localmente. O código do motor está disponível sob a licença <strong>Apache-2.0</strong>. <a href="https://xerj.org/">Site oficial</a> · <a href="https://github.com/xerj-org/xerj">Repositório do XERJ</a></p>
-<p>A busca cumpre uma função específica. Dada uma pergunta ou uma tarefa, ela encontra trechos potencialmente úteis em um conjunto de documentos. Um agente pode então examinar esses trechos e usá-los na elaboração de uma resposta.</p>
+<p>O XERJ é um motor de busca de código aberto voltado a agentes de IA que trabalham com programação. Escrito em Rust, ele indexa código e documentação para que uma consulta recupere passagens relevantes. Pode ser executado localmente, e agentes com suporte ao <strong>MCP</strong> (<em>Model Context Protocol</em>) podem usar a busca como ferramenta. O motor é distribuído sob a licença <strong>Apache-2.0</strong>. <a href="https://xerj.org/">Site oficial</a> · <a href="https://github.com/xerj-org/xerj">Repositório do XERJ</a></p>
+<p>Pense no motor como o índice remissivo de um livro. Se você quer descobrir como a página inicial monta uma lista, o índice ajuda a encontrar o código, o teste ou a documentação que vale a pena ler. Daí em diante, cabe ao agente interpretar os trechos e explicar o que encontrou.</p>
+<p>O projeto chama de <em>reference coding</em> a prática de <strong>consultar uma implementação de referência antes de escrever código</strong>. Imagine que você mantenha outro site em Quarto e também precise mostrar artigos e aulas em listas distintas. O agente pode buscar uma implementação que já trate dessa separação, ler os testes que descrevem o comportamento esperado e avaliar o que se aplica ao seu site. A adaptação exige conferir as diferenças entre os projetos, respeitar a licença e testar o novo código. <a href="https://xerj.org/case-studies/reference-coding">Estudo de caso do XERJ sobre programação com referências</a></p>
 </section>
 <section id="como-funciona-o-corpus-hub" class="level2">
 <h2 class="anchored" data-anchor-id="como-funciona-o-corpus-hub">🔎 Como funciona o Corpus Hub</h2>
-<p>O Corpus Hub cataloga coleções de referência, chamadas <strong>corpora</strong>. Cada ficha identifica a origem, a versão e a licença do material. O Hub prepara um <strong>pacote previamente indexado</strong> para cada corpus. Depois de baixar o pacote, o agente pode consultar o índice na própria máquina. Os trechos recuperados vêm identificados pelo caminho do arquivo e pela linha, o que permite abrir a fonte e conferir a citação. <a href="https://hub.xerj.org/whats-this/">Como funciona o Corpus Hub</a></p>
-<p>O catálogo e os pacotes recebem assinaturas digitais Ed25519. Segundo o Hub, o cliente verifica essas assinaturas com a chave pública do Hub incorporada ao programa. A verificação ajuda a estabelecer a <strong>integridade</strong> do material, isto é, se continua como foi assinado, e sua <strong>autenticidade</strong>, isto é, se a assinatura corresponde à chave do Hub. A <strong>correção</strong> é uma questão distinta. Para saber se o código está correto ou se um trecho sustenta uma afirmação, ainda é preciso examinar a fonte e seu contexto.</p>
-<p>Fixar o commit preserva a referência mesmo quando o repositório continua a mudar. Uma resposta sobre o Blog em outubro de 2026, por exemplo, pode ser conferida contra os arquivos daquela versão. Para consultar o comportamento atual, é preciso escolher e identificar a versão atual.</p>
+<p>O XERJ executa a busca. O <strong>Corpus Hub</strong> organiza e distribui coleções públicas de referência, chamadas <strong>corpora</strong>. Cada ficha identifica a origem, a versão fixada e a licença do material. O Hub distribui cada coleção em um pacote com o índice já construído. Depois de baixar o pacote, o agente pode consultá-lo na própria máquina. As passagens recuperadas vêm acompanhadas do caminho do arquivo e da linha, o que permite voltar ao trecho original. <a href="https://hub.xerj.org/whats-this/">Como funciona o Corpus Hub</a></p>
+<p>Segundo a documentação, o catálogo e os pacotes são assinados digitalmente com Ed25519, e o cliente verifica as assinaturas com a chave pública do Hub incorporada ao programa. A verificação ajuda a responder às duas primeiras perguntas abaixo. A terceira exige ler a fonte.</p>
+<ul>
+<li><strong>Integridade.</strong> O material continua como foi assinado?</li>
+<li><strong>Autenticidade.</strong> A assinatura corresponde à chave do Hub?</li>
+<li><strong>Correção.</strong> O trecho encontrado realmente sustenta a afirmação?</li>
+</ul>
+<p>Um <em>commit</em> registra um estado do repositório. Pense nele como uma edição identificada de um livro. Mesmo que o código mude depois, uma referência a essa edição ainda pode ser conferida. Para responder sobre o Blog de hoje, é preciso consultar a versão de hoje.</p>
 </section>
 <section id="a-contribuição-selecionada-do-blog" class="level2">
 <h2 class="anchored" data-anchor-id="a-contribuição-selecionada-do-blog">💻 A contribuição selecionada do Blog</h2>
 <p>O Hub selecionou o commit <a href="https://github.com/marcellini-celso/blog-marcellini-pt/commit/ef47c04631b9dd64448ca2dbab70da4e96dc6f8b"><code>ef47c04631b9dd64448ca2dbab70da4e96dc6f8b</code></a>, de <strong>29 de outubro de 2026</strong>, intitulado <em>Reorganiza a página inicial e separa artigos e aulas recentes</em>. Ele registra uma situação comum em projetos de software. A apresentação de uma página precisa acompanhar a lógica que produz suas listas, e essa lógica precisa ser verificável no código.</p>
-<p>O Hub contabiliza <strong>cinco arquivos selecionados</strong> e <strong>531 linhas</strong> na contribuição. O GitHub registra <strong>onze arquivos alterados</strong> no commit completo. O corpus abrange o <strong>repositório inteiro na versão fixada por esse commit</strong>. Sua ficha indica a licença <strong>MIT</strong>, com atribuição, e a autorização para inclusão em <strong>19 de novembro de 2026</strong>. <a href="https://hub.xerj.org/corpus/marcellini-celso--blog-marcellini-pt">Ficha do corpus</a></p>
+<p>Esse caso interessa a quem mantém um site com listas geradas automaticamente. No commit publicado, o script Python passou a separar artigos das aulas pelo caminho da página e a usar a numeração dos arquivos para desempatar publicações com a mesma data. Os testes acrescentados no mesmo commit verificam, entre outros casos, a separação das listas, a exclusão de páginas de índice e a preservação do restante da home durante a atualização dos dois painéis. Assim, quem consulta a implementação pode ler a regra no script e conferir os exemplos que definem o comportamento esperado. <a href="https://github.com/marcellini-celso/blog-marcellini-pt/commit/ef47c04631b9dd64448ca2dbab70da4e96dc6f8b">Alterações e testes no commit selecionado</a></p>
+<p>Os números da contribuição descrevem três recortes da mesma versão.</p>
+<ul>
+<li><strong>Contribuição selecionada pelo Hub.</strong> Cinco arquivos e 531 linhas segundo a ficha.</li>
+<li><strong>Commit completo no GitHub.</strong> Onze arquivos alterados.</li>
+<li><strong>Corpus disponível para consulta.</strong> O repositório inteiro como estava naquele commit.</li>
+</ul>
+<p>A ficha do corpus indica a licença <strong>MIT</strong>, com atribuição a mim e ao repositório do Blog, e registra a autorização para inclusão em <strong>19 de novembro de 2026</strong>. Como a referência está fixada naquele commit, quem consulta o corpus continua encontrando o mesmo material depois que publico novas versões do Blog. A consulta ao índice acontece durante a tarefa, sem alterar os parâmetros do modelo que redige a resposta. <a href="https://hub.xerj.org/corpus/marcellini-celso--blog-marcellini-pt">Ficha do corpus</a></p>
 </section>
 <section id="código-aberto-e-recuperação-de-conhecimento" class="level2">
 <h2 class="anchored" data-anchor-id="código-aberto-e-recuperação-de-conhecimento">Código aberto e recuperação de conhecimento</h2>
-<p>Durante o treinamento, um modelo de linguagem ajusta seus parâmetros a partir de exemplos. O conhecimento incorporado a esses parâmetros é a <strong>memória paramétrica</strong>. A <strong>memória não paramétrica</strong>, no sentido usado por Lewis e colaboradores, é uma fonte externa consultável, como um índice de documentos. Se os documentos mudam, podemos atualizar ou substituir o índice sem necessariamente retreinar o modelo gerador. Os autores demonstraram essa possibilidade trocando o índice de uma versão da Wikipédia pelo de outra. <a href="https://papers.nips.cc/paper_files/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html">Lewis et al., 2020</a></p>
-<p>A <strong>recuperação de informação</strong> localiza e ordena trechos relevantes para uma consulta. Os trechos selecionados formam o <strong>contexto recuperado</strong>. Na etapa de geração, o modelo usa a pergunta e esse contexto para compor a resposta. Em um projeto de software, por exemplo, a busca pode trazer uma função, seu teste e o parágrafo da documentação que explica a regra.</p>
-<p>Na formulação original de <strong>RAG</strong> (<em>Retrieval-Augmented Generation</em>), Lewis e colaboradores combinaram um recuperador neural sobre um índice vetorial da Wikipédia com um modelo gerador. A geração ponderava as passagens recuperadas para a sequência inteira ou a cada passo de geração. Hoje, o termo também é usado em sentido mais amplo para sistemas que buscam informação externa e a fornecem ao gerador, inclusive quando a busca é uma etapa separada. Esses sistemas podem compartilhar a ideia central e adotar mecanismos diferentes dos do artigo de 2020.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Exemplo hipotético — os artigos recentes do Blog">
+<p>Ao responder a uma pergunta, um modelo pode recorrer ao que aprendeu no treinamento e, se o sistema oferecer uma busca, aos materiais consultados naquele momento. Lewis e colaboradores usaram dois termos para descrever essas fontes:</p>
+<ul>
+<li><strong>Memória paramétrica.</strong> O que o modelo aprendeu está incorporado aos parâmetros ajustados durante o treinamento.</li>
+<li><strong>Memória não paramétrica.</strong> O material permanece fora do modelo, em uma fonte consultável, como um índice de documentos.</li>
+</ul>
+<p>Essa separação permite atualizar o material consultado sem necessariamente treinar novamente o gerador. No estudo de 2020, os pesquisadores demonstraram a ideia trocando o índice de uma versão da Wikipédia pelo de outra. <a href="https://papers.nips.cc/paper_files/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html">Lewis et al., 2020</a></p>
+<p>Veja o percurso de uma pergunta sobre o Blog:</p>
+<ol type="1">
+<li><strong>Buscar.</strong> A recuperação de informação localiza e ordena trechos que podem ajudar a responder à pergunta, como uma função, seu teste ou a documentação.</li>
+<li><strong>Selecionar.</strong> Os trechos escolhidos formam o <strong>contexto recuperado</strong>, que o modelo recebe junto com a pergunta.</li>
+<li><strong>Responder.</strong> O modelo usa a pergunta e os trechos para elaborar uma explicação. As referências permitem que o leitor confira a explicação na fonte.</li>
+</ol>
+<p>Lewis e colaboradores chamaram sua formulação de <strong>RAG</strong> (<em>Retrieval-Augmented Generation</em>, ou geração aumentada por recuperação). O sistema combinava um recuperador neural que consultava um índice vetorial da Wikipédia com um modelo gerador. O estudo comparou duas maneiras de ponderar as passagens recuperadas, uma para toda a sequência e outra a cada passo da geração. Hoje, o termo também é usado para sistemas que buscam fontes externas e as entregam ao modelo como contexto, inclusive quando a busca acontece em uma etapa separada.</p>
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -313,7 +338,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-body-container callout-body">
 <p><strong>Como o Blog do Marcellini selecionava e organizava os artigos recentes na página inicial em 29 de outubro de 2026?</strong></p>
-<p>Com conhecimento geral, o modelo poderia explicar que blogs costumam usar datas para ordenar publicações. Para identificar a regra efetivamente usada naquela versão, uma resposta apoiada no corpus buscaria o código que selecionava os artigos, conferiria como a página exibia o resultado e indicaria o commit, o arquivo e as linhas que sustentam a explicação. Esse percurso ilustra como a resposta poderia ser verificada.</p>
+<p><strong>Com conhecimento geral</strong>, o modelo poderia sugerir que os artigos eram ordenados pela data de publicação. Seria uma hipótese plausível. Ainda ficariam em aberto perguntas como a inclusão de aulas e o tratamento de empates.</p>
+<p><strong>Com acesso ao corpus</strong>, o agente poderia procurar a função <code>ultimos_posts</code> em <code>atualizar_ultimos_posts.py</code> e conferir em <code>tests/test_conteudo.py</code> o caso em que três aulas têm a mesma data. Essas duas referências ajudariam a explicar a regra e a mostrar um caso concreto em que ela faz diferença. O leitor poderia abrir os mesmos arquivos naquele commit e conferir a explicação. O exemplo descreve uma consulta possível. Os nomes dos arquivos vêm da inspeção do commit.</p>
 </div>
 </div>
 <div id="fig-recuperacao-conceitual" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A consulta e o corpus alimentam a recuperação de informação. Os trechos recuperados e a consulta orientam o modelo de linguagem. O modelo gera uma resposta cujas referências podem ser conferidas na fonte.">
@@ -326,11 +352,12 @@ Figura&nbsp;1: Da consulta à resposta e à conferência das fontes. Representa�
 </figcaption>
 </figure>
 </div>
-<p>No caso do Blog, uma resposta apoiada em fontes deve distinguir <strong>o que o código faz</strong>, <strong>o que os testes cobrem</strong> e <strong>o que ainda precisa ser verificado</strong>. Uma referência com commit, caminho e linha permite voltar ao trecho exato. Para reproduzir o resultado, também é preciso conhecer o ambiente, as dependências e o procedimento de execução. O código aberto facilita essa conferência ao tornar o material inspecionável e reutilizável conforme a licença.</p>
-<p>A recuperação ajuda, mas a resposta ainda pode falhar. A busca pode omitir o trecho decisivo, a documentação pode estar desatualizada e o modelo pode interpretar mal uma função ou citar uma linha que sustenta apenas parte da afirmação. Por isso, vale abrir a referência, ler seu contexto e, quando cabível, conferir a conclusão com um teste.</p>
+<p>Se uma resposta disser que artigos e aulas seguiam regras diferentes, abra a referência e confira se ela sustenta as duas partes da afirmação. Vale distinguir <strong>o que o código faz</strong>, <strong>o que os testes cobrem</strong> e <strong>o que ainda precisa ser verificado</strong>. Para reproduzir o resultado, também é preciso conhecer o ambiente, as dependências e os passos de execução. O código aberto facilita esse trabalho ao permitir a inspeção e a reutilização do material conforme a licença.</p>
+<p>Uma citação é um ponto de partida para a conferência. A busca pode deixar de fora o trecho decisivo, a documentação pode estar desatualizada e o modelo pode interpretar mal o código. Leia as linhas ao redor da citação e, quando fizer sentido, confira a conclusão com um teste.</p>
 </section>
 <section id="perspectivas-de-investigação" class="level2">
 <h2 class="anchored" data-anchor-id="perspectivas-de-investigação">🧪 Perspectivas de investigação</h2>
+<p>Em um estudo publicado pela equipe do XERJ, o mesmo modelo concluiu com sucesso as 16 tentativas de cada condição, tanto com busca textual no código quanto com recuperação de referências pelo XERJ. A equipe registrou cerca de 26,5 mil tokens de saída com busca textual e 10 mil com o XERJ. Esses números dizem respeito às tarefas daquele estudo. O desempenho em perguntas sobre o Blog seria avaliado separadamente. <a href="https://xerj.org/case-studies/reference-coding">Metodologia e resultados do estudo de caso</a></p>
 <p>Uma investigação futura poderia comparar três cenários para as mesmas perguntas sobre uma versão fixada do Blog.</p>
 <ul>
 <li><strong>A.</strong> Modelo sem acesso ao repositório.</li>
@@ -349,6 +376,7 @@ Figura&nbsp;1: Da consulta à resposta e à conferência das fontes. Representa�
 <li><a href="https://hub.xerj.org/contributors/marcellini-celso">XERJ Corpus Hub — perfil de Celso Marcellini</a> e <a href="https://hub.xerj.org/corpus/marcellini-celso--blog-marcellini-pt">ficha do corpus do Blog do Marcellini</a>.</li>
 <li><a href="https://hub.xerj.org/whats-this/">XERJ Corpus Hub — como funciona</a>.</li>
 <li><a href="https://xerj.org/">XERJ — site oficial</a>, <a href="https://xerj.org/about">sobre o projeto</a> e <a href="https://github.com/xerj-org/xerj">repositório do motor</a>.</li>
+<li><a href="https://xerj.org/case-studies/reference-coding">XERJ — estudo de caso sobre programação com referências</a>.</li>
 <li><a href="https://github.com/marcellini-celso/blog-marcellini-pt/commit/ef47c04631b9dd64448ca2dbab70da4e96dc6f8b">Blog do Marcellini — commit selecionado, 29 de outubro de 2026</a>.</li>
 <li>Lewis, P. et al.&nbsp;(2020). <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em>. <em>Advances in Neural Information Processing Systems</em>, 33, 9459–9474. <a href="https://papers.nips.cc/paper_files/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html">Anais da NeurIPS</a>.</li>
 </ul>
