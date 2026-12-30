@@ -7,14 +7,16 @@ lang: pt-BR
 description: "Uma introdução às variedades topológicas e diferenciáveis, cartas, atlas e projeção estereográfica, com aplicações e a origem do nome ManifoldEduTech."
 categories: [matemática, geometria diferencial, educação, computação]
 tags: [variedades, manifold, topologia, geometria diferencial, atlas, ManifoldEduTech]
-bibliography: manifoldedutech-resources/references.bib
+bibliography: manifoldedutech-v09/references.bib
 image: manifoldedutech-resources/figures/f01-dimensoes.png
-nocite: '@*'
+resources:
+  - manifoldedutech-v09/atlas3d/**
+  - manifoldedutech-v09/fonts/**
 format:
   html:
-    css: manifoldedutech-resources/article.css
+    css: manifoldedutech-v09/styles.css
     toc: true
-    toc-depth: 3
+    toc-depth: 2
     toc-title: "Neste artigo"
     number-sections: false
     fig-align: center
@@ -28,961 +30,290 @@ format:
 
 [← Início](../../index.qmd) · [🧮 Matemática](index.qmd) · [🧭 Guia de Leitura de Matemática](guia-matematica.qmd)
 
-## 🌍 1. Uma pergunta para começar
+## 🌍 1. Quantos números descrevem uma posição?
 
-Imagine que você esteja caminhando por uma cidade. Para encontrar um endereço, basta consultar um mapa plano. Em uma pequena região, ele é bastante útil: podemos localizar ruas, identificar direções e descrever posições. Mas, se quisermos representar a Terra inteira, surgirá uma dificuldade: a superfície terrestre é aproximadamente esférica, e não plana.
+<span id="uma-pergunta-para-começar"></span>
 
-O que funciona em uma pequena região não descreve necessariamente o espaço como um todo.
+Imagine uma pequena esfera sobre sua mesa. Escolha um ponto de sua superfície e tente descrevê-lo para alguém que não consegue vê-lo. Quantos números seriam necessários para indicar sua posição?
 
-**Como compreender um objeto globalmente complexo utilizando descrições locais mais simples?**
+No espaço tridimensional, usamos três coordenadas: $(x,y,z)$. Mas, se o ponto está na superfície de uma esfera unitária centrada na origem, essas coordenadas satisfazem a relação
 
-Essa pergunta nos aproxima de uma das ideias centrais da geometria moderna: o conceito de **variedade**, chamado *manifold* em inglês.
+$$
+x^2+y^2+z^2=1.
+$$
 
-Uma variedade é, intuitivamente, um espaço em que, ao redor de cada ponto, é possível escolher uma região pequena e descrevê-la por um sistema de coordenadas semelhante aos que utilizamos em geometria euclidiana. O espaço inteiro, contudo, pode ter uma forma e uma organização muito diferentes.
+Elas não podem, portanto, variar independentemente. Se escolhermos um ponto do hemisfério superior, por exemplo, conhecer $x$ e $y$ basta para determinar $z$. Já no hemisfério inferior, a mesma dupla pode indicar outro ponto.
 
-Exemplos aparecem em objetos familiares, como a circunferência e a superfície de uma esfera, e em áreas aparentemente distantes, como a relatividade geral, a robótica e a inteligência artificial.
 
-Neste artigo, vamos partir dessa intuição, conhecer a estrutura matemática das variedades e compreender por que ela inspirou o nome **ManifoldEduTech**.
+![Esfera unitária. Os pontos $P_+$ e $P_-$ têm as mesmas coordenadas $x$ e $y$. Suas alturas são $+z_0$ e $-z_0$, com $z_0=\sqrt{1-x^2-y^2}$.](manifoldedutech-v09/figures/esfera-unitaria-coordenadas.png){#fig-esfera-unitaria width="75%" fig-alt="Esfera unitária em eixos tridimensionais. O hemisfério superior é azul e o inferior é laranja. Uma linha vertical tracejada liga dois pontos da superfície e cruza o plano xy em sua projeção comum."}
 
-Você pode acompanhar a narrativa principal sem conhecer topologia ou geometria diferencial. Os blocos de **aprofundamento matemático** apresentam as definições, as fórmulas e as demonstrações para quem deseja investigar as ideias com maior rigor. Eles podem ser abertos em qualquer momento, sem interromper a sequência da leitura.
 
-## 📐 2. Quantas coordenadas são necessárias?
 
-### 🟠 A circunferência
+**Quantas projeções desse tipo cobrem a esfera?** Ao descartar $z$ e fixar seu sinal, obtemos duas cartas, uma para $z>0$ e outra para $z<0$. O equador fica fora de ambas. Podemos repetir a construção descartando $x$ ou $y$.
 
-Imagine um corredor dando voltas em uma pista perfeitamente circular. Se conhecemos a posição em que ele começou e o ângulo percorrido, podemos determinar sua localização na pista. Não precisamos escolher duas coordenadas independentes.
+As próximas duas imagens mantêm a mesma vista da esfera unitária e a posição dos eixos. Em cada uma, mudamos o plano de projeção e os hemisférios destacados. Em cada vista, $P_+$ e $P_-$ são os pontos que têm as mesmas coordenadas no plano de projeção. O segmento tracejado os liga à projeção comum $P'$.
 
-Embora esteja desenhada em uma folha de papel, que tem duas dimensões, a trajetória circular possui apenas uma dimensão: é possível percorrê-la para a frente ou para trás.
+![A esfera vista com o eixo $x$ na vertical. Os pontos $P_+$, com $x>0$, e $P_-$, com $x<0$, projetam-se no mesmo ponto $P'=(0,y,z)$ do plano $yz$. Para $y^2+z^2<1$, a coordenada recuperada é $x=\pm\sqrt{1-y^2-z^2}$.](manifoldedutech-v09/figures/esfera-projecao-yz.png){#fig-hemisferios-yz width="75%" fig-alt="Esfera inteira com os eixos na mesma posição da primeira vista. Um segmento tracejado paralelo ao eixo x liga os pontos dos hemisférios azul e laranja e passa pela projeção comum no plano yz."}
 
-Dizemos que a **dimensão intrínseca** da circunferência é um. A dimensão intrínseca é a quantidade de coordenadas independentes de que precisamos para descrever, localmente, os pontos do objeto. Já as duas dimensões da folha correspondem à dimensão do **espaço ambiente**.
+![A esfera vista com o eixo $y$ na vertical. Os pontos $P_+$, com $y>0$, e $P_-$, com $y<0$, projetam-se no mesmo ponto $P'=(x,0,z)$ do plano $xz$. Para $x^2+z^2<1$, a coordenada recuperada é $y=\pm\sqrt{1-x^2-z^2}$.](manifoldedutech-v09/figures/esfera-projecao-xz.png){#fig-hemisferios-xz width="75%" fig-alt="Esfera inteira com os eixos na mesma posição da primeira vista. Um segmento tracejado paralelo ao eixo y liga os pontos dos hemisférios azul e laranja e passa pela projeção comum no plano xz."}
 
-Um ângulo que varia de $0$ a $2\pi$ dá uma volta inteira; seus extremos representam o mesmo ponto. Para evitar essa repetição, podemos interromper uma volta em um ponto e retomá-la com outro mapa angular. Chamaremos cada uma dessas descrições de **carta local**, termo que detalharemos na seção 5.
+<span id="o-número-de-cartas-depende-da-escolha-de-coordenadas"></span>
+
+**Seis bastam.** Em qualquer ponto da esfera, ao menos uma coordenada é diferente de zero. Basta escolher a carta correspondente ao sinal dessa coordenada. Por exemplo, $(1,0,0)$ está no equador das cartas que descartam $z$, mas pertence ao hemisfério $x>0$.
+
+**Nessa família, seis também são necessárias.** O ponto $(1,0,0)$ só pertence à carta $x>0$ entre as seis opções. O ponto $(-1,0,0)$ só pertence à carta $x<0$. O mesmo vale para os quatro extremos dos eixos $y$ e $z$. Ao retirar qualquer carta, deixamos descoberto um desses seis pontos. O mínimo de seis vale para projeções sobre os três planos coordenados. Na seção 4 veremos um atlas de duas cartas construído por projeção estereográfica.
+
+Escolha uma carta e mova o ponto no disco com os controles de raio e ângulo. Arraste a esfera para girá-la. A opção **Atlas completo** reúne as seis cartas em uma única esfera. O painel mostra a normal induzida pela ordem das coordenadas da carta e o fator de área da parametrização.
+
+
+```{ojs}
+//| output: false
+//| echo: false
+atlasModule = await import(new URL("manifoldedutech-v09/atlas3d/scene.js", document.baseURI).href)
+
+sceneApi = {
+  const api = atlasModule.createScene();
+  invalidation.then(() => api.dispose());
+  return api;
+}
+```
+
+```{ojs}
+//| echo: false
+viewof mode = Inputs.radio(
+  [...atlasModule.CHART_MAP.keys(), "atlas"],
+  {label: "Visualização", value: "z+",
+   format: id => id === "atlas" ? "Atlas completo (6 hemisférios)" :
+     id + " (" + atlasModule.CHART_MAP.get(id).plane + ")"}
+)
+viewof r = Inputs.range([0, 0.95], {label: "Raio r no disco", value: 0.60, step: 0.01})
+viewof theta = Inputs.range([0, 360], {label: "Ângulo θ em graus", value: 35, step: 1})
+hud = {
+  sceneApi.update({mode, r, theta});
+  return atlasModule.panel(mode, r, theta);
+}
+viewer = sceneApi.element
+```
+
+
+
+Temos aqui duas ideias fundamentais: **a superfície possui duas dimensões, embora esteja situada em um espaço de três dimensões**, e uma descrição por coordenadas que funciona em certa região pode não funcionar em toda a superfície.
+
+Imagine agora que disponhamos de várias descrições locais, cada uma válida em uma região. Se essas regiões cobrem a esfera inteira e sabemos traduzir as coordenadas nas regiões comuns, podemos estudar a superfície sem depender de uma única descrição.
+
+**Como compreender um espaço inteiro a partir de descrições locais mais simples?** Essa pergunta nos conduz ao conceito de variedade, chamado *manifold* em inglês, e às ideias de carta e atlas.
+
+## 📐 2. O que é uma variedade?
+
+<span id="quantas-coordenadas-são-necessárias"></span>
+<span id="o-que-é-precisamente-uma-variedade"></span>
+
+Compare três exemplos e observe quantas coordenadas independentes são necessárias para localizar um ponto em cada um deles.
+
+- **Numa pista circular**<span id="a-circunferência"></span>, combine um ponto de partida e um sentido de percurso. Em um arco que não contém o ponto de partida, basta um número: a distância percorrida desde a partida no sentido escolhido.
+- **Na superfície de um globo**<span id="a-superfície-da-esfera"></span>, informar apenas a latitude ainda deixa um paralelo inteiro de possibilidades, exceto nos polos. Fora deles, podemos escolher uma faixa de longitudes e usar dois números, a latitude e a longitude.
+- **Na superfície de uma rosquinha**<span id="e-o-toro"></span>, chamada **toro**, um ângulo indica a volta ao redor do furo e outro indica a posição na seção circular do tubo.
+
+<figure id="fig-dimensoes" class="quarto-figure met-responsive-figure">
+  <img class="met-wide-image" src="manifoldedutech-v09/figures/f01-dimensoes.png" alt="Circunferência, esfera e toro, com pequenas regiões em destaque." loading="lazy">
+  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f01-dimensoes-mobile.png" alt="Circunferência, esfera e toro, com pequenas regiões em destaque." loading="lazy">
+  <figcaption>Figura 1: Circunferência, esfera e toro, com pequenas regiões em destaque.</figcaption>
+</figure>
+
+O que estamos contando são as **coordenadas independentes**. Na pista, ao escolher a distância percorrida, você já determinou sua posição. No globo, ainda pode caminhar para leste ou oeste sem mudar de latitude.
+
+O número de coordenadas independentes necessárias numa região suficientemente pequena é a **dimensão intrínseca**. A circunferência tem dimensão um. A superfície esférica e o toro têm dimensão dois. O espaço tridimensional em que podemos representar esses objetos é um **espaço ambiente**. A dimensão intrínseca não depende dessa representação.
+
+Uma **variedade** é, intuitivamente, um espaço em que cada ponto tem uma vizinhança que podemos descrever por coordenadas como as de uma reta, de um plano ou de um espaço de dimensão maior. A palavra **localmente** é decisiva. Um pequeno trecho da pista pode ser descrito como um intervalo da reta. Dê uma volta completa pela pista e você voltará ao ponto de partida. Na reta, seguindo sempre no mesmo sentido, isso jamais acontecerá.
+
+**Duas maneiras de ler o artigo.** Você pode seguir as figuras e experimentar a projeção da seção 4. Se quiser conferir as definições e os cálculos, abra os cinco quadros de aprofundamento à medida que avançar.
 
 ::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — parametrizando a circunferência
+## 🔎 Aprofundamento — exemplos de coordenadas locais
 
-A circunferência unitária é
+Na circunferência unitária $S^1$, escrevemos cada ponto como $(\cos t,\sin t)$. Os ângulos $0$ e $2\pi$ indicam o mesmo ponto. Para obter uma coordenada única, podemos escolher $0<t<2\pi$. O preço dessa escolha é perder o ponto $(1,0)$.
 
-$$
-S^1=\{(x,y)\in\mathbb R^2:x^2+y^2=1\}.
-$$
+Um segundo intervalo, $-\pi<t<\pi$, inclui o ângulo zero e deixa de fora $(-1,0)$. A primeira descrição cobre justamente esse ponto, com $t=\pi$. Juntas, as duas descrições cobrem a circunferência. Experimente localizar o ponto inferior $(0,-1)$. Seus ângulos são $3\pi/2$ e $-\pi/2$, respectivamente. Eles diferem por uma volta completa.
 
-As coordenadas cartesianas não são independentes, pois estão ligadas pela equação $x^2+y^2=1$. Uma parametrização é dada por
-
-$$
-x=\cos\theta,\qquad y=\sin\theta.
-$$
-
-Se restringirmos $\theta$ a um intervalo aberto de comprimento exatamente $2\pi$, essa expressão parametriza a circunferência exceto um ponto. Em intervalos mais curtos, parametriza arcos menores. O ângulo pode, assim, funcionar como coordenada local. Não podemos utilizar um único ângulo real contínuo como coordenada bijetiva para a circunferência inteira: $\theta$ e $\theta+2\pi$ representam o mesmo ponto, e escolher um ramo global exige introduzir uma descontinuidade.
-
-O caso evidencia a distinção entre dimensão intrínseca e dimensão ambiente.
-
-**Quantas cartas são necessárias nesta parametrização?** Sejam $A=(1,0)$ e $B=(-1,0)$. Denotemos por $U_A=S^1\setminus\{A\}$ e $U_B=S^1\setminus\{B\}$ os domínios na variedade. Os domínios e as imagens das cartas são
-
-| Domínio da carta na variedade | Imagem da carta (domínio paramétrico) |
-|---|---|
-| $U_A$ | $(0,2\pi)$ |
-| $U_B$ | $(-\pi,\pi)$ |
-
-Em cada intervalo, $t\mapsto(\cos t,\sin t)$ é uma correspondência contínua, bijetiva e com inversa contínua (um homeomorfismo, estudado na seção 4) sobre o domínio correspondente, e a carta devolve o único ângulo nesse intervalo. Como $U_A\cup U_B=S^1$, bastam duas cartas. Uma só é impossível, inclusive para cartas arbitrárias, pela compacidade de $S^1$: conjuntos fechados e limitados em espaços euclidianos são compactos (teorema de Heine–Borel); a compacidade é preservada por homeomorfismos. Nenhum aberto não vazio de $\mathbb R^n$, para $n\geq1$, é compacto: para ser compacto teria de ser também fechado, logo seria todo $\mathbb R^n$ pela conexidade, o que contradiz a limitação. Logo, **o mínimo é 2**.
-:::
-
-### 🔵 A superfície da esfera
-
-Agora imagine a superfície de um globo terrestre. Para localizar um ponto nela, costumamos utilizar latitude e longitude. Precisamos de duas informações independentes, ainda que o globo esteja inserido no espaço tridimensional.
-
-A **superfície** de uma esfera tem dimensão dois. Não estamos considerando seu interior: a bola sólida é um objeto tridimensional.
-
-Latitude e longitude funcionam bem em muitas regiões da esfera, mas não fornecem uma descrição global livre de ambiguidades: nos polos, por exemplo, todas as longitudes convergem. Precisaremos de mais de uma descrição local para cobrir toda a superfície.
-
-Para visualizar outra maneira de escolher coordenadas, imagine observar a esfera de cima. Cada ponto da metade superior, exceto o equador, projeta-se verticalmente em um único ponto do interior de um disco. Essa descrição funciona como uma carta (um mapa matemático local). O equador, porém, está fora dela.
-
-::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — projeções cartesianas e cobertura da esfera
-
-A esfera unitária é o conjunto
-
-$$
-S^2=\{(x,y,z)\in\mathbb R^3:x^2+y^2+z^2=1\}.
-$$
-
-No hemisfério superior aberto, em que $z>0$, podemos escrever
+Na esfera unitária $S^2=\{(x,y,z):x^2+y^2+z^2=1\}$, o hemisfério aberto $z>0$ pode ser descrito por
 
 $$
 z=\sqrt{1-x^2-y^2},\qquad x^2+y^2<1.
 $$
 
-As duas primeiras coordenadas determinam univocamente a terceira. A projeção
+Por que especificamos $z>0$? Se $x=y=0$, a equação da esfera admite tanto $z=1$ quanto $z=-1$. A escolha do hemisfério superior elimina essa ambiguidade. A projeção $(x,y,z)\mapsto(x,y)$ tem como imagem o disco aberto unitário e como inversa a aplicação $(x,y)\mapsto\left(x,y,\sqrt{1-x^2-y^2}\right)$.
 
-$$
-(x,y,z)\longmapsto (x,y)
-$$
+Os seis hemisférios coordenados, definidos por $x>0$, $x<0$, $y>0$, $y<0$, $z>0$ e $z<0$, cobrem a esfera: todo ponto tem pelo menos uma coordenada não nula.
 
-é uma bijeção contínua desse hemisfério sobre o disco unitário aberto, com inversa contínua
+Na figura, as regiões da circunferência e da esfera são os domínios das descrições locais. Os intervalos e o disco são suas imagens no espaço de coordenadas.
 
-$$
-(x,y)\longmapsto \bigl(x,y,\sqrt{1-x^2-y^2}\bigr).
-$$
+<figure id="fig-coordenadas-locais" class="quarto-figure met-responsive-figure">
+  <img class="met-wide-image" src="manifoldedutech-v09/figures/f10-coordenadas-locais.png" alt="Duas cartas angulares da circunferência: os intervalos abertos correspondem à circunferência sem um ponto. Na esfera, o hemisfério superior aberto corresponde ao disco unitário aberto. Pontos de mesma cor têm coordenadas correspondentes." loading="lazy">
+  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f10-coordenadas-locais-mobile.png" alt="Duas cartas angulares da circunferência: os intervalos abertos correspondem à circunferência sem um ponto. Na esfera, o hemisfério superior aberto corresponde ao disco unitário aberto. Pontos de mesma cor têm coordenadas correspondentes." loading="lazy">
+  <figcaption>Figura 2: Duas descrições angulares da circunferência e a correspondência entre o hemisfério superior aberto e o disco unitário aberto. Os cinco outros hemisférios coordenados são análogos, trocando o eixo ou o sinal.</figcaption>
+</figure>
 
-Ambas as expressões são suaves em seus domínios, em relação às estruturas usuais. Obtemos, assim, uma descrição local da esfera por duas coordenadas independentes. Na seção 4 veremos que uma correspondência contínua, bijetiva e com inversa contínua recebe o nome de homeomorfismo.
-
-**Quantas cartas são necessárias usando projeções cartesianas?** O hemisfério inferior pode ser representado com a raiz de sinal negativo, mas nenhum desses dois hemisférios contém o equador. Consideremos os seis hemisférios coordenados abertos
-
-$$
-U_{i,\sigma}=\{p=(x_1,x_2,x_3)\in S^2:\sigma x_i>0\},
-\quad i\in\{1,2,3\},\quad \sigma\in\{+1,-1\}.
-$$
-
-A carta $\varphi_{i,\sigma}$ suprime a coordenada $x_i$; sua imagem é o disco aberto $D^2=\{(a,b):a^2+b^2<1\}$ e a inversa repõe $x_i=\sigma\sqrt{1-a^2-b^2}$ na posição correspondente.
-
-| Domínios na esfera | Coordenadas da carta |
-|---|---|
-| $z>0$ e $z<0$ | $(x,y)\in D^2$ |
-| $x>0$ e $x<0$ | $(y,z)\in D^2$ |
-| $y>0$ e $y<0$ | $(x,z)\in D^2$ |
-
-Como todo ponto de $S^2$ tem pelo menos uma coordenada não nula, esses seis domínios recobrem $S^2$. Cada um dos seis pontos dos eixos, $\pm e_1,\pm e_2,\pm e_3$, pertence a exatamente um desses hemisférios, portanto **o mínimo dentro dessa família fixa é 6**.
-
-Se admitirmos a mesma construção após rotações arbitrárias, o mínimo cai para **4 hemisférios abertos**. Um conjunto de quatro domínios que funciona é $x>0$, $y>0$, $z>0$ e $x+y+z<0$, todos intersectados com $S^2$. Cada um é projetado ortogonalmente sobre o disco unitário do plano perpendicular ao seu vetor normal. Todo ponto que não está nos três primeiros tem coordenadas não positivas, pelo menos uma negativa, e está no quarto. Três hemisférios não bastam: se seus vetores normais não geram $\mathbb R^3$, existe um ponto unitário ortogonal aos três; se são independentes, existe um vetor não nulo $v$ cujo produto escalar com cada normal é $-1$. Normalizando $v$, obtemos um ponto fora dos três hemisférios.
-
-Isso não contradiz o mínimo absoluto de **2 cartas**: as cartas estereográficas da seção 7 não se restringem a hemisférios.
+Essa é uma maneira de cobrir a esfera, não a única. Na seção 4 construiremos um atlas da mesma esfera com apenas duas cartas e veremos por que uma só é insuficiente [@lee2011].
 :::
+
+## 🧩 3. Do local ao global
+
+<span id="a-matemática-do-local-e-do-global"></span>
+
+Imagine duas formigas, uma caminhando sobre uma esfera e outra sobre um toro. Ao explorar uma pequena região em torno de si, cada uma encontra uma superfície que pode ser descrita com duas coordenadas. A observação local, entretanto, não revela a existência do furo central do toro.
+
+<figure id="fig-formigas" class="quarto-figure met-responsive-figure">
+  <img class="met-wide-image" src="manifoldedutech-v09/figures/f11-formigas.png" alt="Formigas explorando pequenas regiões destacadas na esfera e no toro." loading="lazy">
+  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f11-formigas-mobile.png" alt="Formigas explorando pequenas regiões destacadas na esfera e no toro." loading="lazy">
+  <figcaption>Figura 3: Duas formigas, duas superfícies. Cada região destacada admite duas coordenadas locais, embora as superfícies inteiras tenham formas diferentes.</figcaption>
+</figure>
+
+<span id="o-que-distingue-os-espaços-globalmente"></span>
+
+Há um jeito de as formigas investigarem o espaço em que vivem. Cada uma deixa um fio fechado sobre a superfície e tenta encolhê-lo até um ponto, sem romper o fio nem tirá-lo da superfície. Na esfera, qualquer laço pode ser contraído dessa maneira. No toro, um laço que dá uma volta ao redor do furo central não pode.
+
+![Acompanhe cada coluna de cima para baixo. Na esfera, o laço azul sobe em direção ao polo e termina em um ponto. No toro, o laço laranja desliza pela superfície e continua dando uma volta em torno do furo. A coluna do toro mostra exemplos de deformação.](manifoldedutech-v09/figures/lacos-na-esfera-e-no-toro.png){#fig-lacos-esfera-toro width="85%" fig-alt="Três etapas lado a lado. Na esfera, um círculo azul vira um círculo menor e depois um ponto no polo. No toro, o círculo laranja muda de posição e termina contornando o furo."}
+
+
+Esse experimento mental sugere uma diferença **global**. Para formulá-la, precisamos dizer o que significa deformar um laço continuamente. Imagine o fio como uma curva matemática, sem espessura, cujos pontos podem até se sobrepor.
+
+<span id="o-que-significa-preservar-a-continuidade"></span>
+
+Imagine um desenho sobre uma membrana elástica que esticamos gradualmente. As distâncias mudam, mas os pontos não saltam abruptamente de um lugar para outro. Essa é uma maneira de construir a intuição de **continuidade**.
+
+<figure id="fig-membrana" class="quarto-figure met-responsive-figure">
+  <img class="met-wide-image" src="manifoldedutech-v09/figures/f12-membrana.png" alt="Três estágios de deformação de uma membrana quadriculada, com os mesmos pontos P e Q." loading="lazy">
+  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f12-membrana-mobile.png" alt="Três estágios de deformação de uma membrana quadriculada, com os mesmos pontos P e Q." loading="lazy">
+  <figcaption>Figura 4: A membrana é esticada gradualmente. Os pontos coloridos continuam acompanhando o desenho, sem saltos, cortes ou colagens.</figcaption>
+</figure>
+
+A continuidade, sozinha, permite perder informação. Imagine uma lâmpada projetando verticalmente a sombra de um aro colocado de pé sobre a mesa. A sombra é um segmento. Enquanto você percorre o aro, a sombra do seu dedo se desloca sem saltos. Mas, olhando apenas para um ponto interior do segmento, você não sabe se o dedo estava na metade superior ou na inferior do aro.
+
+![Vista lateral do aro sob luz vertical. Os pontos $P_+$ e $P_-$ estão a alturas diferentes e têm a mesma posição horizontal. Ambos se projetam em $Q$, no interior do segmento de sombra.](manifoldedutech-v09/figures/projecao-sombra-do-aro.png){#fig-sombra-do-aro width="80%" fig-alt="Um aro circular está de pé sobre uma mesa. Uma linha vertical tracejada passa pelo ponto azul da metade superior do aro, pelo ponto laranja da metade inferior e pelo ponto Q no segmento de sombra."}
+
+
+Para usar um desenho como mapa, precisamos também fazer o caminho de volta. Cada posição do desenho deve indicar um único ponto do objeto, e essa leitura inversa também precisa ser contínua.
+
+<span id="homeomorfismo-quando-dois-espaços-são-topologicamente-equivalentes"></span>
+
+Por exemplo, podemos associar os pontos de uma circunferência aos pontos do contorno de um quadrado, usando os raios que partem dos centros das duas figuras. Ao variar continuamente a direção do raio, os pontos se movimentam continuamente nos dois contornos.
+
+<figure id="fig-homeomorfismo" class="quarto-figure met-responsive-figure">
+  <img class="met-wide-image" src="manifoldedutech-v09/figures/f07-homeomorfismo.png" alt="Correspondência radial entre a circunferência e o contorno de um quadrado. Os pontos de mesma cor correspondem à mesma direção." loading="lazy">
+  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f07-homeomorfismo-mobile.png" alt="Correspondência radial entre a circunferência e o contorno de um quadrado. Os pontos de mesma cor correspondem à mesma direção." loading="lazy">
+  <figcaption>Figura 5: Correspondência radial entre a circunferência e o contorno de um quadrado. Os pontos de mesma cor correspondem à mesma direção.</figcaption>
+</figure>
+
+Uma correspondência com essas propriedades recebe o nome de **homeomorfismo**. Ela não precisa conservar distâncias nem ângulos: o que importa é a continuidade e a possibilidade de voltar de maneira contínua.
+
+A área da matemática que estuda as estruturas de vizinhanças e a continuidade, inclusive sem uma noção de distância previamente definida, é chamada **topologia**.
 
 ::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — latitude, longitude e o papel dos polos
+## 🔎 Aprofundamento — abertos, continuidade e homeomorfismo
 
-Com latitude $\beta$ e longitude $\lambda$, a parametrização usual é
+**O que é um aberto?** No plano, uma região é aberta quando todo ponto seu possui um pequeno disco inteiramente contido nela. Na circunferência, uma vizinhança aberta pode ser um arco sem suas extremidades.
 
-$$
-P(\lambda,\beta)=(\cos\beta\cos\lambda,\cos\beta\sin\lambda,\sin\beta).
-$$
+<figure id="fig-abertos" class="quarto-figure met-responsive-figure">
+  <img class="met-wide-image" src="manifoldedutech-v09/figures/f13-abertos.png" alt="Disco aberto no plano e arco aberto na circunferência; as bordas e extremidades não pertencem às regiões." loading="lazy">
+  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f13-abertos-mobile.png" alt="Disco aberto no plano e arco aberto na circunferência; as bordas e extremidades não pertencem às regiões." loading="lazy">
+  <figcaption>Figura 6: Ser aberto depende do espaço em que estamos. Na circunferência, o arco é aberto relativamente à própria circunferência.</figcaption>
+</figure>
 
-Em $V=(-\pi,\pi)\times(-\pi/2,\pi/2)$ ela fornece uma carta inversa sobre $U_1=S^2\setminus C_1$, sendo $C_1=\{(x,y,z)\in S^2:y=0,\ x\leq0\}$ o semimeridiano retirado (inclui os dois polos). Alterar apenas a origem da longitude não resolve o problema dos polos: **nenhuma quantidade de cartas desse tipo com eixo polar fixo** recobre a esfera.
+Uma **topologia** é uma coleção de conjuntos chamados abertos. Ela contém o vazio e o espaço inteiro; uniões quaisquer e interseções finitas de abertos continuam sendo abertas.
 
-Se pudermos trocar o eixo polar, duas cartas bastam. Tome a segunda parametrização
+**Continuidade.** Considere $f(x)=2x$. Quais valores de entrada dão uma saída entre −2 e 2, sem incluir os extremos? Resolver $-2<2x<2$ dá $-1<x<1$. O conjunto das entradas que atendem à condição é a **pré-imagem** do intervalo $(-2,2)$ da figura 7.
 
-$$
-P_2(\lambda,\beta)=(-\cos\beta\cos\lambda,\sin\beta,\cos\beta\sin\lambda),
-\qquad (\lambda,\beta)\in V.
-$$
+Neste exemplo, a pré-imagem é aberta. Para afirmar que $f:X\to Y$ é contínua, a condição deve valer para **todo** aberto de $Y$. A pré-imagem de cada um deles deve ser aberta em $X$. Para a função que dobra números reais, cada intervalo aberto $(a,b)$ tem pré-imagem $(a/2,b/2)$. Como todo aberto da reta é união de intervalos abertos e a pré-imagem preserva uniões, isso demonstra a continuidade.
 
-Seu domínio na esfera é $U_2=S^2\setminus C_2$, onde $C_2=\{(x,y,z)\in S^2:z=0,\ x\geq0\}$. Os dois semimeridianos fechados $C_1$ e $C_2$ são disjuntos, portanto $U_1\cup U_2=S^2$. Cada parametrização fornece um homeomorfismo de $V$ sobre seu domínio na esfera. Assim, **o mínimo, permitindo eixos polares distintos, é 2**; uma carta global é excluída pela compacidade.
+<figure id="fig-continuidade" class="quarto-figure met-responsive-figure">
+  <img class="met-wide-image" src="manifoldedutech-v09/figures/f14-continuidade.png" alt="A pré-imagem do intervalo aberto menos dois a dois, pela função f(x)=2x, é o intervalo aberto menos um a um." loading="lazy">
+  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f14-continuidade-mobile.png" alt="A pré-imagem do intervalo aberto menos dois a dois, pela função f(x)=2x, é o intervalo aberto menos um a um." loading="lazy">
+  <figcaption>Figura 7: Na função f(x) = 2x, a pré-imagem de (−2, 2) é (−1, 1): a pré-imagem de um aberto continua sendo aberta.</figcaption>
+</figure>
+
+**Homeomorfismo.** Uma aplicação é bijetiva quando cada ponto do destino corresponde a exatamente um ponto da origem. Um homeomorfismo é uma aplicação bijetiva e contínua cuja inversa também é contínua. A correspondência radial entre a circunferência e o contorno do quadrado satisfaz essas condições.
+
+O contorno do quadrado é, portanto, também uma variedade topológica de dimensão um, apesar de seus vértices [@munkres2000; @lee2011].
 :::
 
-### 🍩 E o toro?
+<span id="uma-variedade-é-um-espaço-localmente-euclidiano"></span>
+<span id="localmente-euclidiano-não-significa-metricamente-plano"></span>
 
-Pense na superfície de uma rosquinha com um furo central. A idealização matemática dessa superfície é chamada **toro**. Para localizar um ponto no toro, também bastam duas coordenadas locais: uma pode acompanhar a volta ao redor do furo central e outra a volta ao redor da seção circular do tubo.
+O exemplo da sombra mostra por que precisamos escolher a região antes de projetar. Voltemos à esfera da seção 1. Escolha um ponto $p$ qualquer da superfície e gire a esfera até que $p$ fique no polo norte. O hemisfério superior aberto, que deixa o equador de fora, é uma vizinhança de $p$.
 
-Se tentarmos usar dois ângulos de uma só vez, cada um terá o mesmo problema encontrado na circunferência: uma volta completa repete o ponto inicial. Para transformar os ângulos em coordenadas sem ambiguidades, precisamos decidir onde interromper cada volta. Há mais de uma maneira de escolher essas interrupções.
+Projete esse hemisfério no plano $xy$. O ponto $p$ vai para o centro do disco aberto. Qualquer outro ponto $(x,y)$ do disco indica uma única posição no hemisfério escolhido: para voltar à esfera, recuperamos a altura pela fórmula $z=\sqrt{1-x^2-y^2}$. Em contraste com a sombra do aro inteiro, aqui sabemos de antemão de qual lado vem o ponto.
+
+A projeção é contínua, e a fórmula que recupera a altura também é contínua em todo o disco aberto. Por isso, a correspondência é um **homeomorfismo**. Uma pequena vizinhança de $p$ na esfera corresponde a uma pequena vizinhança do centro no disco. É nesse sentido que a esfera se parece localmente com o plano. Por exemplo, dois pontos do hemisfério com alturas diferentes perdem sua separação vertical no mapa, de modo que a distância em linha reta entre eles pode diminuir.
+
+<figure id="fig-localmente-euclidiana" class="quarto-figure met-responsive-figure">
+  <img class="met-wide-image" src="manifoldedutech-v09/figures/f15-localmente-euclidiana.png" alt="Uma vizinhança aberta destacada da esfera, contendo p, e sua imagem em coordenadas no plano." loading="lazy">
+  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f15-localmente-euclidiana-mobile.png" alt="Uma vizinhança aberta destacada da esfera, contendo p, e sua imagem em coordenadas no plano." loading="lazy">
+  <figcaption>Figura 8: A pequena região aberta da superfície esférica pode ser descrita por um disco aberto de coordenadas. O ponto p e suas coordenadas representam o mesmo ponto da esfera.</figcaption>
+</figure>
 
 ::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — parametrização angular e atlas do toro
+## 🔎 Aprofundamento — definição de variedade topológica
 
-Um toro de revolução, com raios $R>r>0$, pode ser parametrizado por
+Uma variedade topológica de dimensão $n$, sem bordo, é um espaço topológico com três propriedades:
 
-$$
-F(u,v)=((R+r\cos v)\cos u,(R+r\cos v)\sin u,r\sin v).
-$$
+- **Localmente euclidiano:** cada ponto pertence a um aberto $U$ homeomorfo a um aberto $V$ de $\mathbb R^n$ (figura anterior).
+- **Hausdorff:** pontos distintos admitem vizinhanças abertas disjuntas.
+- **Base enumerável:** todos os abertos são uniões de elementos de uma mesma coleção finita ou enumerável de abertos. No plano, servem os discos de centro com coordenadas racionais e raio racional positivo.
 
-Os dois parâmetros são periódicos de período $2\pi$. A aplicação induz uma identificação do toro com $S^1\times S^1$. Escolhamos três ângulos de corte $a_0=0$, $a_1=2\pi/3$, $a_2=4\pi/3$ e escrevamos $A_j=(\cos a_j,\sin a_j)$. Para $j=0,1,2$ tomemos
+<figure id="fig-axiomas" class="quarto-figure met-responsive-figure">
+  <img class="met-wide-image" src="manifoldedutech-v09/figures/f16-axiomas.png" alt="Duas vizinhanças abertas disjuntas de pontos distintos e amostra de discos com centros e raios racionais." loading="lazy">
+  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f16-axiomas-mobile.png" alt="Duas vizinhanças abertas disjuntas de pontos distintos e amostra de discos com centros e raios racionais." loading="lazy">
+  <figcaption>Figura 9: As outras duas condições: separar pontos distintos e dispor de uma coleção enumerável de abertos básicos. Desenhamos somente alguns discos da coleção.</figcaption>
+</figure>
 
-$$
-U_j=(S^1\setminus\{A_j\})\times(S^1\setminus\{A_j\}),
-\qquad
-V_j=(a_j,a_j+2\pi)^2.
-$$
-
-Identificamos esses domínios com suas imagens no toro de revolução. A restrição $F|_{V_j}$ é a inversa da carta: cada ponto possui um único par de ângulos em $V_j$. Um par de pontos $(p,q)$ pode coincidir com, no máximo, dois dos cortes distintos (um em cada fator). Assim, pertence a pelo menos um dos três $U_j$.
-
-**O mínimo usando cartas que são produtos de dois ramos angulares é 3**, e não 4: dois domínios da forma $(S^1\setminus\{A\})\times(S^1\setminus\{B\})$ e $(S^1\setminus\{C\})\times(S^1\setminus\{D\})$ sempre deixam de fora $(A,D)$. Restringir os intervalos ainda mais não melhora a cobertura.
-
-**O mínimo absoluto é 2, se admitirmos cartas de outro tipo.** É possível manter o primeiro ângulo como posição na circunferência e converter o segundo em raio no plano. Tome
-
-$$
-W_1=S^1\times(S^1\setminus\{A\}),\qquad
-W_2=S^1\times(S^1\setminus\{B\}),
-$$
-
-com $A=(1,0)$, $B=(-1,0)$. Para $i=1,2$, denote por $v_i$ o ramo angular em $(0,2\pi)$ ou $(-\pi,\pi)$, respectivamente. Se $\ell_i$ é a extremidade inferior desse intervalo, definimos
-
-$$
-\psi_i(p,q)=\left(1+\frac{v_i(q)-\ell_i}{2\pi}\right)p.
-$$
-
-A imagem de cada carta é o anel aberto $\{w\in\mathbb R^2:1<\|w\|_2<2\}$. Na inversa, recuperamos $p=w/\|w\|_2$ e o ângulo de $q$ a partir do raio $\|w\|_2$. Os dois domínios cobrem o toro; uma carta global não existe porque o toro é compacto. As cartas e suas transições são suaves.
+Uma carta basta para $\mathbb R^n$ (a identidade); a esfera de dimensão positiva exige pelo menos duas (seção 4) [@lee2011].
 :::
 
-A circunferência, a esfera e o toro ilustram a diferença entre o espaço no qual um objeto é representado e o número de coordenadas locais necessárias para descrevê-lo.
+## 🗺️ 4. Cartas e atlas
 
-Também ilustram outra distinção: **número de coordenadas por carta e número de cartas são coisas diferentes**. Uma esfera e um toro têm dimensão dois, mas o menor número de mapas necessário para cobri-los pode variar conforme o tipo de coordenada escolhido. Os aprofundamentos explicitam os domínios, a cobertura e, quando a parametrização permite, por que menos cartas não bastam.
+<span id="cartas-locais-atlas-e-mudanças-de-coordenadas"></span>
 
-| Objeto | Dimensão intrínseca | Dimensão do espaço ambiente usual |
-|---|---:|---:|
-| Circunferência | 1 | 2 |
-| Superfície esférica | 2 | 3 |
-| Toro | 2 | 3 |
+As descrições locais que encontramos na circunferência e na esfera são exemplos de cartas. A ideia é semelhante à de um atlas geográfico: reunir mapas de regiões que, juntos, cobrem o espaço estudado.
 
-![Circunferência, esfera e toro, com regiões locais em destaque. A dimensão intrínseca é independente da dimensão do espaço ambiente.](manifoldedutech-resources/figures/f01-dimensoes.png){#fig-dimensoes width="80%" fig-align="center" fig-alt="Circunferência, esfera e toro, com regiões locais em destaque. A dimensão intrínseca é independente da dimensão do espaço ambiente."}
+Em Matemática, chamamos de **carta local** um par formado por uma região aberta da variedade e um homeomorfismo dessa região para um aberto do espaço de coordenadas. Chamamos de **atlas** uma coleção de cartas cujas regiões, juntas, cobrem toda a variedade.
 
-::: {.callout-note collapse="true" appearance="simple"}
-## 💻 Clique para ver o código
+Na figura 10, procure o ponto $p$ na região comum às duas cartas. Siga primeiro a seta $\varphi_i$ e depois, partindo novamente de $p$, siga $\varphi_j$. Você obteve dois endereços para o mesmo ponto.
 
-Função de geração em Python; as importações, constantes e a função de salvamento estão no arquivo `generate_figures.py` da fonte do artigo.
+<span id="a-mudança-de-coordenadas"></span>
 
-```python
-def f01():
-    t = np.linspace(0, 2*np.pi, 160)
-    fig = plt.figure(figsize=(11.5, 3.9), layout="constrained")
-    ax = fig.add_subplot(131)
-    ax.plot(np.cos(t), np.sin(t), color=BLUE, lw=3)
-    a = np.linspace(0.25, 1.05, 32)
-    ax.plot(np.cos(a), np.sin(a), color=GOLD, lw=5, solid_capstyle="round")
-    ax.scatter([np.cos(.65)], [np.sin(.65)], color=INK, s=21, zorder=5)
-    ax.set_aspect("equal")
-    ax.set(xlim=(-1.18, 1.18), ylim=(-1.18, 1.18))
-    ax.axis("off")
-    ax.set_title(r"Circunferência $S^1$" + "\n" + r"dimensão 1 em $\mathbf{R}^2$", pad=10)
-    ax = fig.add_subplot(132, projection="3d")
-    u, v = np.meshgrid(np.linspace(0, 2*np.pi, 90), np.linspace(0, np.pi, 46))
-    x, y, z = np.cos(u)*np.sin(v), np.sin(u)*np.sin(v), np.cos(v)
-    ax.plot_surface(x, y, z, color=BLUE, alpha=.58, linewidth=.18, edgecolor="#d6e4e8", rstride=4, cstride=4)
-    U, V = np.meshgrid(np.linspace(-.95, -.15, 28), np.linspace(.65, 1.2, 21))
-    ax.plot_surface(1.004*np.cos(U)*np.sin(V), 1.004*np.sin(U)*np.sin(V), 1.004*np.cos(V),
-                    color=GOLD, alpha=.98, linewidth=0)
-    ax.set_box_aspect((1, 1, 1)); ax.view_init(20, -45); ax.set_axis_off()
-    ax.set_title(r"Esfera $S^2$" + "\n" + r"dimensão 2 em $\mathbf{R}^3$", pad=9)
-    ax = fig.add_subplot(133, projection="3d")
-    R, r = 1.48, .55
-    u, v = np.meshgrid(np.linspace(0, 2*np.pi, 100), np.linspace(0, 2*np.pi, 49))
-    ax.plot_surface((R+r*np.cos(v))*np.cos(u), (R+r*np.cos(v))*np.sin(u), r*np.sin(v),
-                    color=TEAL, alpha=.78, edgecolor="#d4e8e3", linewidth=.16, rstride=4, cstride=4)
-    U, V = np.meshgrid(np.linspace(-1.25, -.48, 28), np.linspace(.12, .95, 24))
-    rr = r+.006
-    ax.plot_surface((R+rr*np.cos(V))*np.cos(U), (R+rr*np.cos(V))*np.sin(U), rr*np.sin(V),
-                    color=GOLD, linewidth=0)
-    ax.set_box_aspect((1, 1, .45)); ax.view_init(33, -53); ax.set_axis_off()
-    ax.set_title(r"Toro $T^2$" + "\n" + r"dimensão 2 em $\mathbf{R}^3$", pad=9)
-    save(fig, "f01-dimensoes.png")
-```
-:::
+Se você conhece apenas o primeiro endereço, como encontra o segundo? Faça o percurso inverso da primeira seta até $p$ e siga a segunda. Essa operação é a **mudança de coordenadas**. Ela só faz sentido onde as duas cartas se sobrepõem. Se as cartas são $\varphi_i:U_i\to V_i$ e $\varphi_j:U_j\to V_j$, a mudança é dada por
 
-::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — dimensões superiores
-
-Em notação usual, a esfera de dimensão $n$ é
-
-$$
-S^n=\left\{x\in\mathbb R^{n+1}:
-\sum_{i=1}^{n+1}x_i^2=1\right\}.
-$$
-
-O símbolo $\mathbb R^n$ representa o espaço euclidiano real de dimensão $n$, isto é, o conjunto das listas ordenadas de $n$ números reais.
-
-| Objeto | Dimensão intrínseca | Espaço ambiente |
-|---|---:|---|
-| Circunferência $S^1$ | 1 | $\mathbb R^2$ |
-| Esfera $S^2$ | 2 | $\mathbb R^3$ |
-| Toro $T^2=S^1\times S^1$ | 2 | $\mathbb R^3$ (realização usual) |
-| Esfera $S^3$ | 3 | $\mathbb R^4$ |
-| Esfera $S^n$ | $n$ | $\mathbb R^{n+1}$ |
-
-Na teoria abstrata, não precisamos supor previamente que uma variedade esteja contida em um espaço euclidiano de dimensão maior.
-
-**Cobertura de $S^n$, para $n\geq1$.** Para o método de eliminar uma coordenada por meio da equação da esfera, as cartas de domínios $U_{i,\sigma}=\{x\in S^n:\sigma x_i>0\}$, $1\leq i\leq n+1$, têm como imagens a bola aberta unitária de $\mathbb R^n$. Os pontos $\pm e_i$ mostram que **$2(n+1)$ é o mínimo entre esses hemisférios coordenados fixos**. Permitindo rotações, o mínimo é $n+2$, com os domínios $x_i>0$ ($i=1,\ldots,n+1$) e $\sum_i x_i<0$: a mesma prova da esfera de dimensão dois usa o posto dos vetores normais em $\mathbb R^{n+1}$.
-
-Com as projeções estereográficas de polos opostos $N=(0,\ldots,0,1)$ e $S=-N$, os domínios $S^n\setminus\{N\}$ e $S^n\setminus\{S\}$ têm ambos imagem $\mathbb R^n$. A expressão geral substitui $(x,y)$ pelo vetor das primeiras $n$ coordenadas e $z$ pela última coordenada nas fórmulas da seção 7. Portanto, **o mínimo sem restrição de parametrização é 2** por compacidade.
-:::
-
-## 🧩 3. A matemática do local e do global
-
-Imagine uma formiga caminhando sobre uma superfície esférica e outra caminhando sobre um toro. Em uma região pequena de cada superfície, ambas podem utilizar duas coordenadas para localizar os pontos ao seu redor. Essa semelhança local não permite, por si só, saber que tipo de superfície estão percorrendo.
-
-Se pudéssemos examinar os objetos inteiros, reconheceríamos uma diferença decisiva: o toro possui uma passagem central, enquanto a esfera não.
-
-### 🧵 O que significa preservar a continuidade?
-
-Imagine um desenho feito sobre uma membrana elástica. Ao esticarmos a membrana de modo gradual, cada ponto marcado acompanha o movimento do material. Se dois pontos eram suficientemente próximos, não esperamos que um deles subitamente salte para uma região distante enquanto o outro permanece onde estava. As distâncias podem mudar, mas podemos acompanhar as posições sem saltos.
-
-Pense agora em um fio estendido sobre uma mesa: curvá-lo em um arco é muito diferente de deslocar instantaneamente metade da linha para outro lugar. No primeiro caso, podemos acompanhar continuamente a imagem de cada ponto; no segundo, surge uma ruptura na passagem entre as duas partes.
-
-A intuição de continuidade não exige que as distâncias permaneçam iguais. Ela também não exige reversibilidade: associar todos os pontos de um intervalo a um único ponto é uma aplicação contínua, embora não possamos recuperar os pontos originais.
-
-Para falar rigorosamente sobre continuidade, precisamos decidir o que significa estar em uma região aberta ao redor de um ponto. Imagine que você esteja no interior de uma praça: sempre haverá uma distância positiva, talvez muito pequena, que você pode caminhar em qualquer direção sem sair dela. Na fronteira da praça, essa propriedade pode falhar. É a ideia de **aberto**, quando consideramos apenas o interior da praça como região do plano. Na circunferência, as regiões abertas são consideradas relativamente à própria circunferência: uma pequena vizinhança de um ponto é um arco, e não um disco inteiro no plano.
-
-A **topologia**, como área da matemática, estuda as estruturas de abertos e as propriedades dos espaços relacionadas à continuidade. Como estrutura matemática, uma topologia especifica quais conjuntos são considerados abertos. Ela nos permite discutir proximidade e continuidade sem precisar definir previamente uma distância.
-
-::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — abertos, topologia e continuidade
-
-Comecemos pelo exemplo familiar da reta: $(0,1)$ é aberto na topologia usual de $\mathbb R$, pois para cada $x\in(0,1)$ existe $\varepsilon>0$ tal que $(x-\varepsilon,x+\varepsilon)\subseteq(0,1)$. Já $[0,1]$ não é aberto na reta, porque nenhum intervalo aberto centrado em $0$ fica inteiramente contido nele. Na topologia relativa de $[0,1]$, porém, o conjunto todo $[0,1]$ é aberto.
-
-Em geral, uma **topologia** sobre um conjunto $X$ é uma coleção $\tau$ de subconjuntos de $X$ satisfazendo:
-
-1. $\varnothing,X\in\tau$;
-2. qualquer união de elementos de $\tau$ pertence a $\tau$;
-3. qualquer interseção finita de elementos de $\tau$ pertence a $\tau$.
-
-Os elementos de $\tau$ são os abertos; $(X,\tau)$ é um espaço topológico. A topologia relativa de $A\subseteq X$ é a coleção dos conjuntos $A\cap O$, com $O\in\tau$.
-
-Dada uma aplicação $f:X\to Y$ entre espaços topológicos, dizemos que $f$ é **contínua** quando a imagem inversa de todo aberto de $Y$ é um aberto de $X$:
-
-$$
-O\in\tau_Y\ \Longrightarrow\ f^{-1}(O)\in\tau_X.
-$$
-
-Aqui $f^{-1}(O)=\{x\in X:f(x)\in O\}$ é a pré-imagem de um conjunto, mesmo que $f$ não seja bijetiva. Isso traduz a analogia: se a imagem $f(x)$ está em uma região aberta $O$, há uma região aberta em torno de $x$ cujos pontos são enviados para $O$.
-
-Por exemplo, $f:\mathbb R\to\mathbb R$, $f(x)=2x$, é contínua na topologia usual: a pré-imagem de $(a,b)$ é $(a/2,b/2)$, e todo aberto é união de intervalos abertos. Já a aplicação $g(x)=0$ para $x<0$ e $g(x)=1$ para $x\geq0$ não é contínua em $0$: a pré-imagem de $(1/2,3/2)$ é $[0,\infty)$, que não é aberta.
-
-**Cobertura por cartas:** um espaço topológico arbitrário não é necessariamente uma variedade; não existe um número universal de cartas. No exemplo $\mathbb R$ com sua topologia usual, basta a carta identidade, de domínio e imagem $\mathbb R$. Para $S^1$ com topologia relativa de $\mathbb R^2$, o mínimo é 2, com os domínios e ramos angulares da seção 2.
-:::
-
-### 🧮 O que distingue os espaços globalmente?
-
-Na linguagem dessa teoria, a esfera e o toro são espaços topologicamente diferentes. Para justificar rigorosamente a distinção, precisamos encontrar uma propriedade que não se altere por uma equivalência topológica.
-
-Imagine representar a superfície de uma esfera por uma malha de triângulos, contando seus vértices, arestas e faces. Mesmo que escolhamos uma malha mais fina, há uma combinação dessas três contagens que permanece invariável. Algo semelhante pode ser feito com o toro.
-
-Esse número recebe o nome de **característica de Euler**. No caso da esfera e do toro, os valores são, respectivamente, 2 e 0. O bloco a seguir mostra como calculá-los. A correspondência reversível e contínua que justifica a comparação será definida na próxima seção.
-
-:::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — a característica de Euler
-
-Para uma superfície compacta que admite uma triangulação finita, a característica de Euler pode ser calculada por
-
-$$
-\chi=V-E+F,
-$$
-
-em que $V$, $E$ e $F$ são, respectivamente, os números de vértices, arestas e faces da triangulação.
-
-A superfície de um tetraedro é homeomorfa (topologicamente equivalente) à esfera. Assim,
-
-$$
-\chi(S^2)=4-6+4=2.
-$$
-
-O toro pode ser obtido identificando os lados opostos de um quadrado, conforme as orientações indicadas na figura. Na decomposição celular resultante, há um vértice, duas arestas e uma face. A fórmula de Euler, válida também para essa decomposição celular, fornece
-
-$$
-\chi(T^2)=1-2+1=0.
-$$
-
-![Superfície do tetraedro e decomposição celular do toro. No quadrado, os lados de mesma cor e orientação são identificados, e os quatro vértices representam um único vértice.](manifoldedutech-resources/figures/f02-euler.png){#fig-euler width="80%" fig-align="center" fig-alt="Superfície do tetraedro e decomposição celular do toro. No quadrado, os lados de mesma cor e orientação são identificados, e os quatro vértices representam um único vértice."}
-
-::: {.callout-note collapse="true" appearance="simple"}
-## 💻 Clique para ver o código
-
-Função de geração em Python; as importações, constantes e a função de salvamento estão no arquivo `generate_figures.py` da fonte do artigo.
-
-```python
-def f02():
-    fig = plt.figure(figsize=(10.6, 4.6), layout="constrained")
-    ax = fig.add_subplot(121, projection="3d")
-    vertices = np.array([[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]])
-    from itertools import combinations
-    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-    faces = [vertices[list(ids)] for ids in combinations(range(4), 3)]
-    ax.add_collection3d(Poly3DCollection(faces, facecolors=[BLUE,TEAL,"#82b7c9","#a8c9cf"],
-                                    alpha=.36, edgecolor=INK, linewidth=1.4))
-    ax.scatter(*vertices.T,s=46,color=GOLD,depthshade=False)
-    ax.set(xlim=(-1.3,1.3),ylim=(-1.3,1.3),zlim=(-1.3,1.3))
-    ax.set_axis_off(); ax.set_box_aspect((1,1,1)); ax.view_init(18, 28)
-    ax.set_title(r"Tetraedro (homeomorfo a $S^2$)" + "\n" + r"$\chi=4-6+4=2$")
-    ax = fig.add_subplot(122); ax.set_aspect("equal"); ax.axis("off")
-    ax.add_patch(Rectangle((0,0),1,1,facecolor="#e9f0f2",edgecolor="none"))
-    for y in [0,1]:
-        ax.plot([0,1],[y,y],color=BLUE,lw=3)
-        ax.annotate("",xy=(.67,y),xytext=(.34,y), arrowprops=dict(arrowstyle="-|>",color=BLUE,lw=2.7,mutation_scale=16))
-        ax.text(.5, y+(.10 if y else -.11),"$a$",ha="center",color=BLUE,fontsize=14)
-    for x in [0,1]:
-        ax.plot([x,x],[0,1],color=TEAL,lw=3)
-        ax.annotate("",xy=(x,.67),xytext=(x,.33),arrowprops=dict(arrowstyle="-|>",color=TEAL,lw=2.7,mutation_scale=16))
-        ax.text(x+(.10 if x else -.10),.5,"$b$",ha="center",va="center",color=TEAL,fontsize=14)
-    ax.scatter([0,1,0,1],[0,0,1,1],s=46,color=GOLD,zorder=5)
-    for x,y in [(0,0),(1,0),(0,1),(1,1)]:
-        ax.text(x+(.04 if x else -.04),y+(.035 if y else -.035),"$v$",ha="left" if x else "right",va="bottom" if y else "top")
-    ax.text(.5,.5,"uma face",ha="center",va="center")
-    ax.set(xlim=(-.25,1.25),ylim=(-.28,1.28))
-    ax.set_title(r"Quadrado com lados identificados — $T^2$" + "\n" + r"$\chi=1-2+1=0$")
-    save(fig, "f02-euler.png")
-```
-:::
-
-A característica de Euler é um invariante topológico, isto é, permanece a mesma em espaços homeomorfos. Como os valores obtidos são distintos, não existe homeomorfismo entre a esfera e o toro [@lee2011; @munkres2000].
-
-**Cobertura por cartas:** a decomposição celular usada no cálculo não é um atlas; suas células não são domínios abertos de cartas da superfície. Para $S^2$ o mínimo absoluto é 2 (domínios $S^2\setminus\{N\}$ e $S^2\setminus\{S\}$); para $T^2$, o mínimo absoluto também é 2 (os domínios anulares $W_1,W_2$ da seção 2). Valores distintos de $\chi$ não implicam quantidades distintas de cartas. As provas dessas coberturas estão nas seções 2 e 7.
-::::
-
-A conclusão é fundamental: **a semelhança local não garante a equivalência global**.
-
-## 🔄 4. O que é, precisamente, uma variedade?
-
-### 🔗 Homeomorfismo: quando dois espaços são topologicamente equivalentes
-
-Considere dois contornos desenhados em uma folha: uma circunferência e o bordo de um quadrado. Suas formas geométricas são distintas: a primeira não possui cantos; o segundo possui quatro vértices. No entanto, podemos estabelecer uma correspondência entre seus pontos sem cortar, colar ou sobrepor diferentes pontos.
-
-Uma maneira concreta de imaginar essa correspondência é desenhar raios partindo do centro das duas figuras. Cada raio encontra a circunferência em um único ponto e o bordo do quadrado em um único ponto. Associamos esses pontos que estão na mesma direção. Ao variar continuamente a direção do raio, ambos os pontos se deslocam continuamente.
-
-![Um homeomorfismo radial entre a circunferência e o bordo do quadrado. Os pontos da mesma cor correspondem à mesma direção; a transformação não precisa preservar distâncias.](manifoldedutech-resources/figures/f07-homeomorfismo.png){#fig-homeomorfismo width="80%" fig-align="center" fig-alt="Um homeomorfismo radial entre a circunferência e o bordo do quadrado. Os pontos da mesma cor correspondem à mesma direção; a transformação não precisa preservar distâncias."}
-
-::: {.callout-note collapse="true" appearance="simple"}
-## 💻 Clique para ver o código
-
-Função de geração em Python; as importações, constantes e a função de salvamento estão no arquivo `generate_figures.py` da fonte do artigo.
-
-```python
-def f07():
-    """Homeomorfismo radial entre a circunferência e o bordo do quadrado."""
-    fig, axes=plt.subplots(1,2,figsize=(9.6,4.2),layout="constrained")
-    angles=np.linspace(0,2*np.pi,801)
-    circle=np.column_stack((np.cos(angles),np.sin(angles)))
-    square=circle/np.max(np.abs(circle),axis=1)[:,None]
-    marked=np.array([.20,.78,1.60,2.50,3.60,4.60,5.45])
-    points=np.column_stack((np.cos(marked),np.sin(marked)))
-    mapped=points/np.max(np.abs(points),axis=1)[:,None]
-    colors=["#c77b24","#a34d73","#1d877a","#17769d","#947023","#7b5ab4","#4f7793"]
-    for ax,curve,pts,title in [
-        (axes[0],circle,points,r"Circunferência $S^1$"),
-        (axes[1],square,mapped,r"Bordo do quadrado $\partial[-1,1]^2$")]:
-        ax.plot(curve[:,0],curve[:,1],color=INK,lw=2.2)
-        for q,col in zip(pts,colors):
-            ax.plot([0,q[0]],[0,q[1]],color=col,alpha=.34,lw=1.15,ls="--")
-            ax.scatter(*q,s=65,color=col,edgecolor="white",linewidth=.8,zorder=3)
-        ax.scatter(0,0,s=13,color=INK)
-        ax.set_title(title,fontsize=12.5,pad=8)
-        ax.set_aspect("equal")
-        ax.set(xlim=(-1.25,1.25),ylim=(-1.25,1.25))
-        ax.axis("off")
-    fig.suptitle("Mesmas direções, pontos correspondentes",fontsize=15,fontweight="bold")
-    save(fig,"f07-homeomorfismo.png")
-```
-:::
-
-Chamamos de **homeomorfismo** uma correspondência que permite identificar dois espaços do ponto de vista topológico. Para isso, três condições precisam ser satisfeitas:
-
-- **Nenhum ponto fica sem correspondente:** cada ponto do segundo espaço corresponde a algum ponto do primeiro.
-- **Não há sobreposição de pontos distintos:** dois pontos diferentes do primeiro espaço nunca correspondem ao mesmo ponto do segundo.
-- **A correspondência é contínua nos dois sentidos:** tanto na ida quanto na volta, pequenas variações locais correspondem a pequenas variações locais, no sentido da topologia considerada.
-
-As duas primeiras condições juntas constituem o que os matemáticos chamam de **bijeção**. A terceira garante a preservação da estrutura de vizinhanças.
-
-A ideia de deformar um objeto flexível, sem cortar ou colar, ajuda a formar uma intuição sobre homeomorfismos. Entretanto, essa analogia física não é a definição: a definição matemática não exige realizar uma deformação material em um espaço ambiente.
-
-Um homeomorfismo não precisa preservar distâncias, ângulos ou curvaturas. É por isso que uma circunferência e o bordo de um quadrado podem ser homeomorfos, embora não tenham a mesma forma geométrica.
-
-::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — definição e exemplo explícito de homeomorfismo
-
-Sejam $(X,\tau_X)$ e $(Y,\tau_Y)$ espaços topológicos. Uma aplicação
-
-$$
-f:X\longrightarrow Y
-$$
-
-é um **homeomorfismo** se for bijetiva e se $f$ e sua inversa $f^{-1}:Y\to X$ forem contínuas.
-
-Em termos de abertos, a continuidade de $f$ afirma que a imagem inversa de todo aberto de $Y$ é um aberto de $X$. Exigir também a continuidade da inversa garante que a correspondência preserva a topologia nos dois sentidos.
-
-No exemplo da circunferência e do bordo do quadrado, consideremos
-
-$$
-S^1=\{p\in\mathbb R^2:\|p\|_2=1\},
-$$
-
-e
-
-$$
-Q=\partial[-1,1]^2
-=\{q\in\mathbb R^2:\|q\|_\infty=1\},
-$$
-
-onde $\|(x,y)\|_2=\sqrt{x^2+y^2}$ e $\|(x,y)\|_\infty=\max\{|x|,|y|\}$.
-
-Definimos
-
-$$
-f:S^1\longrightarrow Q,\qquad
-f(p)=\frac{p}{\|p\|_\infty}.
-$$
-
-Como $\|f(p)\|_\infty=1$, a imagem pertence ao bordo do quadrado. A recíproca é
-
-$$
-g:Q\longrightarrow S^1,\qquad
-g(q)=\frac{q}{\|q\|_2}.
-$$
-
-Temos
-
-$$
-g(f(p))=p,\qquad f(g(q))=q.
-$$
-
-As normas são contínuas e os denominadores não se anulam nos respectivos domínios. Logo, $f$ e $g$ são contínuas, inversas uma da outra. Consequentemente, $f$ é um homeomorfismo.
-
-A correspondência não é uma isometria: os pontos $p=(1,0)$ e $r=(1/\sqrt2,1/\sqrt2)$ distam $\sqrt{2-\sqrt2}$, enquanto suas imagens $(1,0)$ e $(1,1)$ distam $1$ na métrica euclidiana ambiente [@munkres2000; @lee2011].
-
-**Cobertura por cartas:** o mapa $f$ é um homeomorfismo global **entre duas variedades**, e não uma carta global de $S^1$ em $\mathbb R$. As duas cartas angulares da seção 2, de domínios $U_A,U_B$ e imagens $(0,2\pi),(-\pi,\pi)$, transportam-se para $Q$: as cartas $\varphi_A\circ g$ e $\varphi_B\circ g$ têm domínios $f(U_A)=Q\setminus\{(1,0)\}$ e $f(U_B)=Q\setminus\{(-1,0)\}$, respectivamente. O mínimo para cada contorno é **2**, pois ambos são compactos.
-:::
-
-### 🧭 Uma variedade é um espaço localmente euclidiano
-
-Com o conceito de homeomorfismo, estamos preparados para voltar à pergunta central.
-
-Escolha um ponto em uma superfície esférica. Ao seu redor, podemos encontrar uma região que admite uma descrição por duas coordenadas planas. A correspondência entre a região da superfície e a região do plano é um homeomorfismo.
-
-O mesmo ocorre em qualquer ponto da esfera. Embora ela não seja globalmente equivalente ao plano, cada ponto possui uma região ao redor dele topologicamente equivalente a uma região aberta do plano.
-
-Dizemos, então, que a esfera é uma **variedade de dimensão dois**.
-
-Mais geralmente, uma variedade de dimensão $n$ é um espaço que, em torno de cada ponto, pode ser descrito topologicamente por $n$ coordenadas reais independentes, satisfazendo ainda condições de regularidade topológica que explicitamos no aprofundamento.
-
-Uma **vizinhança aberta**, intuitivamente, é uma região que contém o ponto e um pouco do espaço ao seu redor. Em um espaço euclidiano, um conjunto aberto é aquele em que podemos tomar, em torno de qualquer um de seus pontos, uma pequena bola inteiramente contida no conjunto.
-
-Há ainda duas propriedades úteis. Imagine dois endereços distintos em uma cidade: por mais próximos que estejam, podemos escolher duas regiões suficientemente pequenas e sem interseção, uma ao redor de cada endereço. Essa ideia de separar pontos por abertos é chamada **propriedade de Hausdorff**.
-
-Em um mapa plano, podemos também imaginar um catálogo de discos abertos com centros de coordenadas racionais e raios racionais positivos. Embora haja infinitos pontos no plano, esse catálogo é enumerável e permite reconstruir qualquer aberto como uma união de discos do catálogo. Uma família assim recebe o nome de **base enumerável**. Essas duas condições, junto com a existência de coordenadas locais, estão na definição usual que adotamos.
-
-::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — definição formal de variedade topológica
-
-Um espaço topológico $M$ é uma **variedade topológica de dimensão $n$, sem bordo**, se:
-
-1. $M$ é Hausdorff: dados dois pontos distintos, existem vizinhanças abertas disjuntas que os contêm.
-2. $M$ possui uma base enumerável: existe uma coleção finita ou enumerável de abertos tal que todo aberto de $M$ é uma união de elementos dessa coleção.
-3. Para todo $p\in M$, existem abertos $U\subseteq M$ e $V\subseteq\mathbb R^n$, com $p\in U$, e um homeomorfismo
-
-$$
-\varphi:U\longrightarrow V.
-$$
-
-A terceira condição formaliza a ideia de ser localmente euclidiano. As duas primeiras garantem propriedades de separação e contabilidade topológica que excluem certos exemplos patológicos e integram a definição adotada neste artigo [@lee2011].
-
-A base enumerável não significa que a variedade possua apenas uma quantidade enumerável de pontos: trata-se de uma família que gera sua topologia.
-
-Um contraexemplo é a união de duas retas distintas que se cruzam em um ponto. Ela não é uma variedade de dimensão um: ao retirar o ponto de cruzamento de uma pequena vizinhança conexa, surgem quatro ramos, enquanto um intervalo aberto privado de um de seus pontos apresenta dois.
-
-A definição também pode ser estendida para **variedades com bordo**, usando como modelo local o semiespaço
-
-$$
-\mathbb H^n=\{(x_1,\ldots,x_n)\in\mathbb R^n:x_n\geq0\},
-$$
-
-com sua topologia relativa. O disco fechado e a faixa de Möbius são exemplos bidimensionais com bordo. Neste artigo, priorizamos as variedades sem bordo.
-
-**Cobertura por cartas:** a definição exige uma cobertura, mas não fixa o número mínimo. Para $\mathbb R^n$, a identidade com domínio e imagem $\mathbb R^n$ fornece uma única carta; para a esfera compacta $S^n$ ($n\geq1$), os dois domínios de projeção estereográfica da seção 2 dão o mínimo de duas. O número de cartas deve sempre ser analisado para a variedade efetivamente considerada e para o tipo de carta admitido.
-:::
-
-### 📏 Localmente euclidiano não significa metricamente plano
-
-Eis uma distinção que merece atenção.
-
-Uma região da superfície terrestre pode ser descrita por um mapa plano. Porém, isso não significa que todas as distâncias e todos os ângulos sejam preservados nesse mapa.
-
-Da mesma maneira, afirmar que uma variedade possui coordenadas locais euclidianas não significa que ela seja geometricamente plana. O que se preserva no nível topológico é a estrutura de continuidade, não a métrica.
-
-::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — topologia, métrica e curvatura
-
-Uma esfera de raio $R$, com a métrica riemanniana induzida pela métrica euclidiana de $\mathbb R^3$, possui curvatura gaussiana constante
-
-$$
-K=\frac{1}{R^2}.
-$$
-
-O plano euclidiano tem curvatura gaussiana nula. Pelo *Theorema Egregium* de Gauss, uma isometria local preserva a curvatura gaussiana. Assim, nenhuma região aberta não vazia da esfera com sua métrica usual é isométrica a uma região aberta do plano euclidiano, embora existam homeomorfismos entre regiões adequadas [@docarmo1976; @lee2018].
-
-**Cobertura por cartas:** a curvatura não impede a existência de cartas topológicas ou suaves. A esfera de raio $R$ é coberta minimamente por duas cartas estereográficas, de domínios $S^2_R\setminus\{(0,0,R)\}$ e $S^2_R\setminus\{(0,0,-R)\}$ e imagem $\mathbb R^2$ em cada caso (basta normalizar as coordenadas por $R$ e usar a seção 7). Se exigirmos cartas que sejam isometrias locais para o plano euclidiano, nenhuma quantidade delas cobre a esfera: não existe sequer uma.
-:::
-
-## 🗺️ 5. Cartas locais, atlas e mudanças de coordenadas
-
-Retomemos o exemplo dos mapas geográficos.
-
-Uma carta geográfica descreve uma região. Para representar a Terra inteira, um atlas reúne várias cartas, que podem cobrir regiões vizinhas e se sobrepor. Nas regiões comuns, devemos ser capazes de reconhecer que determinado local representado em uma carta corresponde ao mesmo local representado em outra.
-
-Imagine dois mapas de uma cidade com origens e escalas diferentes. Um ponto pode ter coordenadas numéricas diferentes nos dois mapas, mas continua sendo o mesmo ponto da cidade. A matemática adota uma ideia semelhante:
-
-- Uma **carta local** é uma região da variedade acompanhada de uma regra que atribui coordenadas euclidianas aos seus pontos.
-- Um **atlas** é um conjunto de cartas que, juntas, recobrem toda a variedade.
-- Uma **mudança de coordenadas** traduz a descrição de um mesmo ponto de uma carta para a descrição na outra, nas regiões em que ambas podem ser utilizadas.
-
-![Exemplo em coordenadas planas: os domínios se sobrepõem e as imagens da interseção são destacadas nas duas cartas. O ponto p tem coordenadas diferentes nas duas descrições.](manifoldedutech-resources/figures/f03-cartas.png){#fig-cartas width="80%" fig-align="center" fig-alt="Exemplo em coordenadas planas: os domínios se sobrepõem e as imagens da interseção são destacadas nas duas cartas. O ponto p tem coordenadas diferentes nas duas descrições."}
-
-::: {.callout-note collapse="true" appearance="simple"}
-## 💻 Clique para ver o código
-
-Função de geração em Python; as importações, constantes e a função de salvamento estão no arquivo `generate_figures.py` da fonte do artigo.
-
-```python
-def f03():
-    # Exemplo concreto de cartas sobrepostas: duas regiões circulares de R².
-    # A segunda carta usa uma transformação afim das coordenadas da primeira.
-    fig, axes = plt.subplots(1, 3, figsize=(12, 4.25), layout="constrained")
-    a = np.linspace(0,2*np.pi,400)
-    centers = np.array([[-.43,0],[.43,0]])
-    pts = np.stack([np.cos(a),np.sin(a)],axis=-1)*.91
-    p = np.array([0.11,.20])
-    T = np.array([[.8,-.35],[.35,.8]])
-    transforms = [lambda x:x, lambda x:x-centers[0], lambda x:(x-centers[1])@T.T]
-    titles = [r"Domínios em $M$", r"Coordenadas $\varphi_i$", r"Coordenadas $\varphi_j$"]
-    for k, (ax, tr) in enumerate(zip(axes,transforms)):
-        if k == 0:
-            for c,col in zip(centers,[BLUE,GOLD]):
-                xy=tr(pts+c)
-                ax.fill(*xy.T,color=col,alpha=.27)
-                ax.plot(*xy.T,color=col,lw=2)
-        else:
-            own=k-1
-            pal=[BLUE,GOLD]
-            xy=tr(pts+centers[own])
-            own_patch=ax.fill(*xy.T,color=pal[own],alpha=.22)[0]
-            other=tr(pts+centers[1-own])
-            overlay=ax.fill(*other.T,color=pal[1-own],alpha=.40)[0]
-            overlay.set_clip_path(own_patch)
-            ax.plot(*xy.T,color=pal[own],lw=2)
-        if k==0:
-            ax.text(-.86,.05,r"$U_i$",ha="center",fontsize=14)
-            ax.text(.86,.05,r"$U_j$",ha="center",fontsize=14)
-            label="$p$"
-        else:
-            # As cores da interseção aparecem somente dentro da imagem da carta.
-            ax.axhline(0,color="#a4b6bd",lw=.8,zorder=0); ax.axvline(0,color="#a4b6bd",lw=.8,zorder=0)
-            label= r"$\varphi_i(p)$" if k==1 else r"$\varphi_j(p)$"
-        qp=tr(p)
-        ax.scatter(*qp,color=INK,s=31,zorder=6)
-        ax.annotate(label,qp,xytext=(7,9),textcoords="offset points",fontsize=12)
-        ax.set_title(titles[k],fontsize=13,pad=12); ax.set_aspect("equal")
-        ax.set_xlim(-1.8,1.8); ax.set_ylim(-1.45,1.45); ax.axis("off")
-    fig.suptitle("Uma interseção, dois sistemas de coordenadas",fontsize=15,fontweight="bold")
-    fig.text(.50,.025,r"Na sobreposição: $\varphi_j\circ\varphi_i^{-1}$",ha="center",fontsize=13)
-    save(fig, "f03-cartas.png")
-```
-:::
-
-::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — cartas, atlas e transições
-
-O par $(U,\varphi)$ da definição de variedade é chamado de **carta local**, onde $\varphi:U\to V\subseteq\mathbb R^n$ é um homeomorfismo. As coordenadas de um ponto $p\in U$ são dadas por
-
-$$
-\varphi(p)=(x_1,\ldots,x_n).
-$$
-
-Um atlas topológico é uma coleção
-
-$$
-\mathcal A=\{(U_\alpha,\varphi_\alpha)\}_{\alpha\in I}
-$$
-
-cujos domínios recobrem $M$:
-
-$$
-M=\bigcup_{\alpha\in I}U_\alpha.
-$$
-
-Se $(U_i,\varphi_i)$ e $(U_j,\varphi_j)$ são duas cartas com interseção não vazia, um ponto $p\in U_i\cap U_j$ pode ter representações distintas
-
-$$
-u=\varphi_i(p),\qquad v=\varphi_j(p).
-$$
-
-A mudança de coordenadas é dada pela composição
-
-$$
-\varphi_j\circ\varphi_i^{-1}:
-\varphi_i(U_i\cap U_j)\longrightarrow
-\varphi_j(U_i\cap U_j).
-$$
-
-Ela é um homeomorfismo entre os respectivos abertos euclidianos, e sua inversa é a transição em sentido contrário.
-
-A esfera $S^2$ não admite uma carta cujo domínio seja toda a esfera: ela é compacta, ao passo que nenhum aberto não vazio de $\mathbb R^2$ é compacto. Como homeomorfismos preservam compacidade, uma tal carta seria impossível [@lee2011].
-
-**Cobertura e minimalidade:** os dois discos da figura ilustram apenas uma interseção de cartas. Não afirmamos que eles cubram um espaço inteiro. Se $M=\mathbb R^2$, o mínimo é 1, com a carta identidade de domínio e imagem $\mathbb R^2$. Se $M=S^2$, o mínimo é 2, com $U_N=S^2\setminus\{N\}$ e $U_S=S^2\setminus\{S\}$, ambos com imagem $\mathbb R^2$ (seção 7). Como vimos, uma mesma variedade pode admitir atlas com números diferentes de cartas, e a exigência de uma parametrização específica pode alterar o mínimo.
-:::
-
-Observe como essa ideia é importante: **um objeto matemático não deve ser confundido com uma de suas representações**. As coordenadas são instrumentos que nos ajudam a descrevê-lo; a estrutura do objeto independe da escolha de uma carta particular.
-
-## 📈 6. Das variedades topológicas às variedades diferenciáveis
-
-Até aqui, privilegiamos a continuidade: podemos percorrer uma região da variedade e acompanhar seu percurso em coordenadas locais.
-
-Mas, e se desejarmos estudar a velocidade desse movimento? Ou determinar a direção em que uma grandeza varia mais rapidamente? Ou, ainda, escrever uma equação diferencial que descreva um fenômeno físico?
-
-Essas perguntas exigem o cálculo diferencial, e uma estrutura topológica, por si só, não é suficiente para definir a diferenciação de maneira consistente entre cartas.
-
-Imagine dois observadores acompanhando um automóvel, um registrando posições em metros e outro em quilômetros. Ambos podem converter suas coordenadas por uma transformação linear: derivar antes ou depois da conversão produz resultados compatíveis, atendendo à regra da cadeia. Em contrapartida, uma mudança de coordenadas na reta como $x\mapsto x^3$ é contínua e invertível, mas sua inversa, a raiz cúbica, não é diferenciável em zero. Nem toda mudança contínua de coordenadas é, portanto, adequada ao cálculo diferencial.
-
-Uma **variedade diferenciável** possui cartas cuja maneira de transformar coordenadas é suficientemente regular para que possamos realizar cálculos em diferentes descrições sem introduzir incompatibilidades. Quando as transformações entre as cartas possuem derivadas de todas as ordens, dizemos que a estrutura é suave.
-
-Podemos então estudar vetores tangentes, por exemplo, que representam direções e velocidades instantâneas de curvas no espaço.
-
-Se quisermos ir além e medir comprimentos e ângulos, precisaremos acrescentar uma regra de medida. Uma **métrica riemanniana** fornece essa informação, variando de modo suave de ponto para ponto.
-
-| Estrutura | O que nos permite estudar |
-|---|---|
-| Variedade topológica | Continuidade e relações de vizinhança |
-| Variedade diferenciável | Derivadas, direções tangentes e equações diferenciais |
-| Variedade riemanniana | Comprimentos, ângulos, distâncias e curvatura |
-
-::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — estruturas diferenciáveis e métricas
-
-Uma estrutura diferenciável suave em uma variedade topológica $M$ é um atlas maximal cujas aplicações de transição
-
-$$
-\varphi_j\circ\varphi_i^{-1}
-$$
-
-são de classe $C^\infty$ nos seus respectivos domínios. Essa condição significa que as transições têm derivadas contínuas de todas as ordens; como a exigência vale nos dois sentidos, são difeomorfismos. Um atlas suave determina um único atlas suave maximal que o contém [@lee2013].
-
-A cada ponto $p\in M$ associa-se um espaço tangente $T_pM$, um espaço vetorial real de dimensão $n$. Uma métrica riemanniana é uma família de produtos internos positivos definidos,
-
-$$
-g_p:T_pM\times T_pM\longrightarrow\mathbb R,
-$$
-
-que depende suavemente de $p$. A partir dela, podemos definir comprimentos de curvas, ângulos, distância por comprimentos de caminhos (em cada componente conexa) e curvatura [@lee2018].
-
-A geometria diferencial também estuda outras estruturas. Uma métrica lorentziana, utilizada na relatividade geral, é não degenerada, porém não positiva definida como a métrica riemanniana. Voltaremos a ela nas aplicações.
-
-**Cobertura por cartas:** a condição de suavidade restringe as transições, não determina por si só o número de cartas. Exemplos: $\mathbb R^n$ com estrutura usual (1, identidade); $S^2$ com estrutura usual (2, $U_N$ e $U_S$, de imagens $\mathbb R^2$); e $T^2$ de revolução com estrutura usual (2, $W_1$ e $W_2$, de imagens anulares). A cobertura mínima com cartas suaves coincide com a topológica nesses exemplos, pelas construções explícitas e a obstrução de compacidade. Um atlas maximal contém todas as cartas compatíveis e não se confunde com um atlas gerador mínimo.
-:::
-
-Essa passagem do cálculo em espaços euclidianos ao cálculo sobre variedades expressa uma das ideias que orientam o desenvolvimento do Curso de Cálculo associado à ManifoldEduTech.
-
-## 🧮 7. Um atlas da esfera: a projeção estereográfica
-
-Depois de tantas ideias, vale a pena observar um exemplo concreto. Vamos construir um atlas da superfície da esfera usando apenas duas cartas.
-
-Imagine uma esfera unitária com um polo norte, um polo sul e um plano que passa pelo equador. A **projeção estereográfica** utiliza esses elementos para estabelecer uma correspondência entre a esfera e o plano.
-
-### 🌐 7.1. Projetando a partir do polo norte
-
-Escolha um ponto da esfera diferente do polo norte. Trace uma reta que ligue o polo norte ao ponto escolhido e prolongue-a até encontrar o plano equatorial. O ponto em que essa reta corta o plano é a imagem do ponto da esfera.
-
-![Seção meridiana (y = 0) da esfera: a reta que liga N a P intercepta o plano equatorial no ponto projetado.](manifoldedutech-resources/figures/f04-projecao.png){#fig-projecao width="80%" fig-align="center" fig-alt="Seção meridiana (y = 0) da esfera: a reta que liga N a P intercepta o plano equatorial no ponto projetado."}
-
-::: {.callout-note collapse="true" appearance="simple"}
-## 💻 Clique para ver o código
-
-Função de geração em Python; as importações, constantes e a função de salvamento estão no arquivo `generate_figures.py` da fonte do artigo.
-
-```python
-def f04():
-    # Seção meridiana y=0: a projeção tridimensional restringe-se à reta z=0.
-    fig, ax = plt.subplots(figsize=(8.9,5.0),layout="constrained")
-    ang=np.linspace(0,2*np.pi,500)
-    theta=np.pi/3; p=np.array([np.sin(theta),np.cos(theta)])
-    u=p[0]/(1-p[1]); N=np.array([0.,1.])
-    ax.fill(np.cos(ang),np.sin(ang),color=BLUE,alpha=.065)
-    ax.plot(np.cos(ang),np.sin(ang),color=BLUE,lw=2.3)
-    ax.axhline(0,color="#728b99",lw=1.4)
-    ax.axvline(0,color="#c2d0d3",lw=.9)
-    ax.plot([0,u],[1,0],color=GOLD,lw=2.8)
-    ax.scatter([0,0,p[0],u],[1,-1,p[1],0],color=[INK,INK,BLUE,GOLD],s=[47,47,65,65],zorder=8)
-    ax.annotate("$N=(0,1)$",(0,1),xytext=(-16,12),textcoords="offset points",ha="right",fontsize=13)
-    ax.annotate("$S$",(0,-1),xytext=(8,-6),textcoords="offset points",fontsize=13)
-    ax.annotate("$P=(x,z)$",p,xytext=(9,10),textcoords="offset points",fontsize=13)
-    ax.annotate(r"$\varphi_N(P)=(u,0)$",(u,0),xytext=(10,-27),textcoords="offset points",color=GOLD,fontsize=13)
-    ax.text(-1.43,.06,"plano equatorial",color="#52717c",fontsize=11)
-    ax.annotate("$z$",xy=(0,1.27),fontsize=12); ax.annotate("$x$",xy=(2.50,.06),fontsize=12)
-    ax.set_aspect("equal"); ax.set(xlim=(-1.55,2.64),ylim=(-1.2,1.37)); ax.axis("off")
-    save(fig,"f04-projecao.png")
-```
-:::
-
-A construção associa a cada ponto da esfera, exceto o polo norte, um ponto do plano. Inversamente, cada ponto do plano determina uma reta que, além do polo norte, encontra exatamente outro ponto da esfera.
-
-O polo sul é projetado no centro do plano, enquanto os pontos que se aproximam do polo norte possuem imagens cada vez mais distantes do centro.
-
-Temos, portanto, uma primeira carta, que descreve toda a esfera, exceto um ponto.
-
-::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — dedução da projeção norte e de sua inversa
-
-Sejam
-
-$$
-N=(0,0,1),\qquad S=(0,0,-1)
-$$
-
-os polos norte e sul da esfera unitária $S^2$, e identifiquemos o plano equatorial $z=0$ com $\mathbb R^2$.
-
-Para cada $P=(x,y,z)\in S^2\setminus\{N\}$, a reta que passa por $N$ e $P$ é dada por
-
-$$
-N+t(P-N)=(tx,ty,1+t(z-1)).
-$$
-
-Na interseção com $z=0$, temos
-
-$$
-1+t(z-1)=0,\qquad t=\frac{1}{1-z}.
-$$
-
-Obtemos, portanto, a carta
-
-$$
-\boxed{\varphi_N(x,y,z)=
-\left(\frac{x}{1-z},\frac{y}{1-z}\right)}
-$$
-
-definida em $U_N=S^2\setminus\{N\}$.
-
-Escrevendo $(u,v)=\varphi_N(x,y,z)$ e $r^2=u^2+v^2$, temos
-
-$$
-x=u(1-z),\qquad y=v(1-z).
-$$
-
-Substituindo as expressões na equação da esfera,
-
-$$
-r^2(1-z)^2+z^2=1.
-$$
-
-Como $z\ne1$, dividimos a igualdade $r^2(1-z)^2=(1-z)(1+z)$ por $1-z$:
-
-$$
-r^2(1-z)=1+z,\qquad z=\frac{r^2-1}{1+r^2}.
-$$
-
-Logo,
-
-$$
-\boxed{
-\varphi_N^{-1}(u,v)=
-\left(
-\frac{2u}{1+r^2},
-\frac{2v}{1+r^2},
-\frac{r^2-1}{1+r^2}
-\right).}
-$$
-
-Para todo $(u,v)\in\mathbb R^2$, a expressão pertence a $S^2\setminus\{N\}$ e satisfaz as relações de inversão. Como a aplicação e sua inversa são contínuas, temos um homeomorfismo com o plano. Ambas são dadas por expressões racionais de denominadores não nulos em seus domínios, o que também permite verificar a suavidade em relação à estrutura diferenciável usual da esfera.
-
-Em particular, $\varphi_N(S)=(0,0)$; quando $P\to N$, $\|\varphi_N(P)\|\to\infty$.
-
-**Cobertura:** a carta norte tem domínio $U_N=S^2\setminus\{N\}$ e imagem $\mathbb R^2$. Falta precisamente $N$. Uma segunda carta, obtida projetando de $S$, é suficiente (veja a seguir); **o mínimo é 2**, não sendo possível usar apenas uma carta em toda a esfera compacta.
-:::
-
-### 🌐 7.2. Projetando a partir do polo sul
-
-Podemos repetir a construção, desta vez utilizando o polo sul como ponto de partida.
-
-Agora o polo sul fica excluído da projeção, e o polo norte é enviado ao centro do plano. Essa segunda carta cobre exatamente o ponto que faltava à primeira.
-
-A primeira carta cobre a esfera sem o norte; a segunda cobre a esfera sem o sul. Juntas, cobrem toda a esfera. Temos um atlas formado por duas cartas.
-
-::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — projeção sul e cobertura
-
-Projetando a partir de $S$, obtemos
-
-$$
-\varphi_S(x,y,z)=
-\left(\frac{x}{1+z},\frac{y}{1+z}\right),
-$$
-
-definida em $U_S=S^2\setminus\{S\}$. Sua inversa é
-
-$$
-\varphi_S^{-1}(u,v)=
-\left(
-\frac{2u}{1+r^2},
-\frac{2v}{1+r^2},
-\frac{1-r^2}{1+r^2}
-\right),
-\qquad r^2=u^2+v^2.
-$$
-
-Temos $\varphi_S(N)=(0,0)$ e
-
-$$
-U_N\cup U_S=S^2.
-$$
-
-As duas cartas constituem um atlas topológico de $S^2$.
-
-**Atlas estereográfico mínimo:**
-
-| Carta | Domínio na variedade | Imagem da carta |
-|---|---|---|
-| $\varphi_N$ | $S^2\setminus\{N\}$ | $\mathbb R^2$ |
-| $\varphi_S$ | $S^2\setminus\{S\}$ | $\mathbb R^2$ |
-
-O mínimo é 2 porque $S^2$ é compacta, mas todo aberto não vazio de $\mathbb R^2$ é não compacto. O argumento vale para quaisquer cartas topológicas ou suaves, não apenas as estereográficas.
-:::
-
-### 🔁 7.3. A mudança de coordenadas
-
-Exceto nos polos, qualquer ponto da esfera pode ser descrito em ambos os sistemas de coordenadas.
-
-Vamos imaginar um ponto muito próximo do polo norte. Na primeira carta, sua imagem está muito longe do centro do plano. Já na segunda carta, sua imagem está próxima do centro.
-
-Uma mudança de coordenadas permite passar de uma descrição à outra. Precisamos saber como traduzir as coordenadas de qualquer ponto da região de sobreposição. No nosso exemplo, essa passagem é dada por uma transformação regular, que relaciona pontos próximos à origem de uma carta a pontos distantes da origem da outra.
-
-Podemos demonstrar que as mudanças de coordenadas são suaves. O atlas que construímos é, portanto, um atlas suave da esfera.
-
-::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — dedução da transição e prova de suavidade
-
-A região de sobreposição é
-
 $$
-U_N\cap U_S=S^2\setminus\{N,S\}.
+\varphi_j\circ\varphi_i^{-1}:\varphi_i(U_i\cap U_j)\longrightarrow\varphi_j(U_i\cap U_j).
 $$
 
-Em ambas as cartas, a imagem da interseção é $\mathbb R^2\setminus\{(0,0)\}$. Com $r^2=u^2+v^2$, substituímos $\varphi_N^{-1}$ em $\varphi_S$:
+Primeiro recuperamos o ponto da variedade; depois calculamos suas coordenadas na outra carta.
 
-$$
-\begin{aligned}
-(\varphi_S\circ\varphi_N^{-1})(u,v)
-&=
-\left(
-\frac{2u/(1+r^2)}{1+(r^2-1)/(1+r^2)},
-\frac{2v/(1+r^2)}{1+(r^2-1)/(1+r^2)}
-\right)\\
-&=\left(\frac{u}{r^2},\frac{v}{r^2}\right).
-\end{aligned}
-$$
-
-Portanto,
-
-$$
-\boxed{
-(\varphi_S\circ\varphi_N^{-1})(u,v)=
-\left(\frac{u}{u^2+v^2},\frac{v}{u^2+v^2}\right),
-\quad (u,v)\ne(0,0).
-}
-$$
+<figure id="fig-cartas" class="quarto-figure met-responsive-figure">
+  <img class="met-wide-image" src="manifoldedutech-v09/figures/f03-cartas.png" alt="Duas cartas locais levam os domínios sobrepostos a dois conjuntos de coordenadas. A mudança de coordenadas relaciona as imagens do mesmo ponto na região de sobreposição." loading="lazy">
+  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f03-cartas-mobile.png" alt="Duas cartas locais levam os domínios sobrepostos a dois conjuntos de coordenadas. A mudança de coordenadas relaciona as imagens do mesmo ponto na região de sobreposição." loading="lazy">
+  <figcaption>Figura 10: Duas cartas locais levam os domínios sobrepostos a dois conjuntos de coordenadas. A mudança de coordenadas relaciona as imagens do mesmo ponto na região de sobreposição.</figcaption>
+</figure>
 
-Essa aplicação é sua própria inversa. Se $F(w)=w/\|w\|^2$ para $w\ne0$, então
-
-$$
-\|F(w)\|^2=\frac{1}{\|w\|^2},
-\qquad F(F(w))=w.
-$$
+### 🌐 Um atlas da esfera
 
-Como os denominadores não se anulam no domínio comum, ambas as transições são de classe $C^\infty$. Portanto, as duas cartas definem um atlas suave de $S^2$.
+<span id="um-atlas-da-esfera-a-projeção-estereográfica"></span>
+<span id="projetando-a-partir-do-polo-norte"></span>
 
-**Cobertura:** os mesmos domínios $U_N=S^2\setminus\{N\}$ e $U_S=S^2\setminus\{S\}$ formam o atlas suave mínimo de 2 cartas. O domínio da mudança de coordenadas é $\mathbb R^2\setminus\{0\}$, não o plano todo; a transição não precisa ser definida onde falta uma das cartas.
-:::
+A **projeção estereográfica** oferece um exemplo notável. Escolha o polo norte de uma esfera e um ponto diferente dele. Trace a reta que liga os dois pontos e prolongue-a até encontrar o plano que passa pelo equador. Essa interseção fornece as novas coordenadas do ponto.
 
-### 🎛️ 7.4. Explore a projeção estereográfica
+<span id="projetando-a-partir-do-polo-sul"></span>
 
-A seguir, podemos experimentar a construção de uma projeção a partir do polo norte em uma seção meridiana da esfera.
+O polo norte fica de fora. Mas, se repetirmos a construção a partir do polo sul, obtemos uma segunda carta que inclui o ponto que faltava à primeira. Juntas, as duas cartas cobrem toda a esfera.
 
-O controle permite variar o ângulo medido a partir do polo norte. Observe o ponto azul, que está na esfera, e a reta que o liga ao polo norte. O ponto laranja mostra onde a reta encontra o plano equatorial.
+<span id="explore-a-projeção-estereográfica"></span>
+<span id="fig-projecao"></span>
 
-Experimente:
+**Antes de mover o controle**, tente prever onde ficará a imagem de um ponto no equador. O ângulo é medido a partir do polo norte. Na figura, vemos a esfera de lado e o plano equatorial aparece como uma reta.
 
-- Em **180°**, o ponto azul é o polo sul e sua imagem está no centro do plano.
-- Em **90°**, o ponto está no equador e coincide com sua projeção.
-- Ao se aproximar de **0°**, a imagem se afasta do centro e pode sair da região exibida na figura. Seu valor numérico continua indicado. O polo norte propriamente dito não pode ser projetado.
+1. Comece em **90°**. O ponto azul já está no plano equatorial. Sua imagem laranja coincide com ele, a uma unidade do centro.
+2. Aumente até **180°**. A reta passa pelos dois polos. Onde ela atravessa o plano equatorial?
+3. Volte a **60°** e depois diminua para **30°**. Acompanhe o número indicado por $u$, a coordenada da imagem no plano. Quando o ponto laranja sai da janela, o valor continua disponível no painel.
 
 ```{ojs}
 //| echo: false
@@ -1097,316 +428,188 @@ metStereographic = {
 }
 ```
 
-::: {.callout-note collapse="true" appearance="simple"}
-## 💻 Clique para ver o código
-
-O cálculo central do interativo utiliza a identidade trigonométrica $u=\cot(\theta/2)$. O código ObservableJS completo está no arquivo-fonte Quarto.
-
-```javascript
-const theta = metTheta * Math.PI / 180;
-const x = metTheta === 180 ? 0 : Math.sin(theta);
-const z = Math.cos(theta);
-const u = metTheta === 180 ? 0 : Math.cos(theta / 2) / Math.sin(theta / 2);
-```
-:::
-
 ::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — a expressão utilizada no interativo
+## 🔎 Aprofundamento — as duas cartas estereográficas
 
-Na seção meridiana $y=0$, seja $\theta$ o ângulo polar medido a partir do polo norte. Então $P=(\sin\theta,0,\cos\theta)$ e sua coordenada projetada é
+Para a esfera unitária, sejam $N=(0,0,1)$ e $S=(0,0,-1)$. As cartas, com imagem $\mathbb R^2$, são
+
+$$
+\begin{aligned}
+\varphi_N(x,y,z)&=\left(\frac{x}{1-z},\frac{y}{1-z}\right),\\
+\varphi_S(x,y,z)&=\left(\frac{x}{1+z},\frac{y}{1+z}\right).
+\end{aligned}
+$$
+
+Seus domínios são, respectivamente, $U_N=S^2\setminus\{N\}$ e $U_S=S^2\setminus\{S\}$. Ambas são homeomorfismos, como se verifica explicitando as inversas. Para a carta norte, com $r^2=u^2+v^2$,
+
+$$
+\varphi_N^{-1}(u,v)=\left(
+\frac{2u}{1+r^2},\frac{2v}{1+r^2},\frac{r^2-1}{1+r^2}
+\right).
+$$
+
+A inversa da carta sul é obtida trocando o sinal da terceira coordenada. Na sobreposição, o mesmo ponto tem coordenadas relacionadas por
+
+$$
+(\varphi_S\circ\varphi_N^{-1})(u,v)
+=\left(\frac{u}{u^2+v^2},\frac{v}{u^2+v^2}\right),
+\qquad (u,v)\ne(0,0).
+$$
+
+**Por que uma carta só não basta?** A esfera é compacta por ser fechada e limitada em $\mathbb R^3$. Se existisse uma carta global, sua imagem seria compacta, pois a carta é contínua. Essa imagem também teria de ser um aberto não vazio de $\mathbb R^2$.
+
+Ora, num conjunto compacto não vazio, a primeira coordenada atinge um valor máximo. Num aberto, sempre podemos avançar um pouco para a direita a partir de qualquer ponto e continuar no conjunto. Logo, tal máximo é impossível. Isso prova que o atlas de duas cartas é mínimo. O mesmo raciocínio vale para a circunferência, trocando o plano pela reta.
+
+**De onde vem o número do painel?** Na seção meridiana do interativo, $x=\sin\theta$, $y=0$ e $z=\cos\theta$. Substituindo na carta norte e usando as identidades de arco duplo, obtemos
 
 $$
 u=\frac{\sin\theta}{1-\cos\theta}
-=\cot\left(\frac{\theta}{2}\right),
-\qquad 0<\theta\leq\pi.
+=\frac{2\sin(\theta/2)\cos(\theta/2)}{2\sin^2(\theta/2)}
+=\cot(\theta/2).
 $$
 
-Para $\theta=\pi$ temos $u=0$, enquanto $u\to+\infty$ quando $\theta\to0^+$. O ângulo zero é excluído porque a projeção não está definida em $N$.
-
-**Cobertura:** o controle interativo limita-se a um semimeridiano, parametrizado por $0<\theta\leq\pi$, e não constitui uma carta bidimensional da esfera. Para cobrir a variedade $S^2$, é preciso utilizar as duas cartas completas da seção 7, de domínios $S^2\setminus\{N\}$ e $S^2\setminus\{S\}$, ambas com imagem $\mathbb R^2$.
+Para $0<\theta\leq\pi$, o denominador é positivo. Em $\theta=\pi/2$ obtemos $u=1$ e em $\theta=\pi$ obtemos $u=0$. Quando $\theta$ se aproxima de zero pela direita, $u$ cresce sem limite [@lee2011; @lee2013].
 :::
 
-Este exemplo reúne os elementos essenciais da teoria: descrições locais, cobertura global e compatibilidade entre diferentes sistemas de coordenadas.
+Em **180°**, a imagem cai no centro do plano. Em **60°**, a carta norte dá aproximadamente $(1{,}732;\,0)$. Para o mesmo ponto, a carta sul dá aproximadamente $(0{,}577;\,0)$. A primeira coordenada, que vale $\sqrt{3}$ na carta norte, passa a valer $1/\sqrt{3}$ na carta sul. A inversão das distâncias ao centro, nesse exemplo, é uma consequência da mudança de coordenadas.
 
-### 🧭 O número de cartas depende da escolha de coordenadas
+A mudança de coordenadas não desloca o ponto: apenas traduz sua descrição. Do mesmo modo, um mapa que muda de escala ou de sistema de referência não altera a cidade representada. As coordenadas são ferramentas; o objetivo é compreender o objeto e suas propriedades independentemente da descrição escolhida.
 
-O quadro-resumo reúne as coberturas que construímos. Em todas elas, os domínios e as provas do mínimo estão nos respectivos aprofundamentos.
+## 🚀 5. Onde encontramos variedades?
 
-| Variedade | Tipo de carta | Mínimo nessa família |
-|---|---|---:|
-| Circunferência | Ramos angulares | 2 |
-| Esfera | Projeções dos hemisférios coordenados fixos | 6 |
-| Esfera | Projeções de hemisférios com eixos livres | 4 |
-| Esfera | Latitude e longitude com eixo fixo | Não cobre os polos |
-| Esfera | Latitude e longitude com eixos distintos | 2 |
-| Esfera | Projeções estereográficas | 2 |
-| Toro | Dois ramos angulares independentes | 3 |
-| Toro | Cartas com imagem anular | 2 |
+<span id="uma-breve-história-das-variedades"></span>
 
-O mínimo absoluto para cada uma dessas três variedades compactas é 2. Isso mostra por que é importante distinguir o objeto matemático das representações que escolhemos para estudá-lo.
+A perspectiva desenvolvida por Bernhard Riemann em sua conferência de 1854 ajudou a ampliar a geometria para além dos espaços tridimensionais habituais [@riemann1867].
 
-## 📜 8. Uma breve história das variedades
+<figure id="fig-riemann" class="quarto-figure met-portrait">
+  <img src="manifoldedutech-v09/figures/riemann-1863.jpeg" alt="Retrato histórico de Bernhard Riemann, de 1863" loading="lazy">
+  <figcaption>Figura 11: Bernhard Riemann (1826–1866), retrato de 1863. <a href="https://commons.wikimedia.org/wiki/File:Georg_Friedrich_Bernhard_Riemann.jpeg">Wikimedia Commons</a> — domínio público.</figcaption>
+</figure>
 
-A teoria moderna das variedades é resultado de uma transformação gradual da maneira como os matemáticos compreendem o espaço. O que inicialmente era estudado em curvas e superfícies familiares passou a ser concebido em espaços abstratos e de dimensões arbitrárias.
-
-**1637 — René Descartes.** Em *La Géométrie*, desenvolveu uma abordagem algébrica de problemas geométricos que, ao lado de outras contribuições do período, participou da formação da geometria analítica. Formas geométricas podiam ser estudadas por meio de relações entre números [@descartes1637].
-
-**1827/1828 — Carl Friedrich Gauss.** No trabalho *Disquisitiones generales circa superficies curvas*, apresentado em 1827 e publicado em 1828, mostrou que a curvatura gaussiana pode ser conhecida a partir das medidas realizadas na própria superfície, sem depender de sua posição no espaço ambiente. Esse resultado ficou conhecido como *Theorema Egregium* [@gauss1828].
-
-**1854 — Bernhard Riemann.** Na conferência de habilitação *Über die Hypothesen, welche der Geometrie zu Grunde liegen* (Sobre as hipóteses que fundamentam a geometria), investigou espaços de dimensões arbitrárias e diferentes relações métricas. A geometria deixou de depender necessariamente do espaço tridimensional habitual [@riemann1867].
-
-**1895 — Henri Poincaré.** Em *Analysis Situs*, investigou as propriedades globais dos espaços por meio de invariantes, isto é, características que permanecem estáveis sob equivalências topológicas. Seu trabalho contribuiu para a fundação da topologia algébrica [@poincare1895].
-
-**1913 — Hermann Weyl.** Em *Die Idee der Riemannschen Fläche*, contribuiu para o tratamento abstrato e rigoroso das superfícies de Riemann, objetos de dimensão complexa um e dimensão real dois [@weyl1913].
-
-**1936 — Hassler Whitney.** Em *Differentiable Manifolds*, desenvolveu resultados fundamentais relacionando variedades diferenciáveis abstratas à sua realização como subvariedades em espaços euclidianos [@whitney1936].
-
-::: {.callout-note collapse="true" appearance="simple"}
-## 📚 Nota histórico-documental
-
-A conferência de Riemann foi proferida em 1854. Seu texto foi publicado postumamente, associado ao volume de 1866–1867 da Sociedade de Ciências de Göttingen, cuja publicação também é datada de 1868 em referências históricas. As diferenças bibliográficas ficam registradas na fundamentação do artigo.
-
-Seria anacrônico atribuir a Riemann toda a definição axiomática moderna de variedade. Seu trabalho estabeleceu uma perspectiva decisiva para o desenvolvimento posterior da teoria.
-:::
-
-A contribuição de Riemann não consistiu apenas em solucionar um problema já formulado: ampliou o próprio universo de objetos que a matemática poderia estudar.
-
-Criar conceitos, formular novas perguntas e construir teorias é parte fundamental da atividade matemática.
-
-## 🚀 9. Onde encontramos variedades?
-
-A abstração matemática é poderosa quando permite reconhecer uma mesma estrutura em fenômenos aparentemente muito diferentes.
-
-### 🌌 Relatividade geral
-
-Na relatividade geral, espaço e tempo são estudados em conjunto. Imagine um acontecimento: precisamos indicar onde e quando ele ocorreu. Em um modelo de espaço-tempo, três coordenadas espaciais e uma temporal fornecem uma descrição local.
-
-A teoria da relatividade geral relaciona a geometria desse espaço-tempo aos fenômenos gravitacionais. Uma variedade oferece a estrutura matemática sobre a qual essa geometria pode ser formulada [@carroll1997].
+Uma variedade pode descrever todos os estados possíveis de um sistema. Na superfície de uma esfera, um ponto representa uma posição. Em outros problemas, um ponto pode representar um evento, a configuração de um braço ou até uma fotografia.
 
 ::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — a métrica do espaço-tempo
+## 🔎 Aprofundamento — do cálculo à geometria
 
-O espaço-tempo é modelado por uma variedade diferenciável de dimensão quatro dotada de uma métrica lorentziana. A assinatura usual pode ser $(-,+,+,+)$ ou $(+,-,-,-)$, conforme a convenção.
+<span id="das-variedades-topológicas-às-variedades-diferenciáveis"></span>
 
-Diferentemente da métrica riemanniana positiva definida, a métrica lorentziana distingue direções temporais, nulas e espaciais. As coordenadas servem à representação, mas as leis físicas são formuladas geometricamente [@carroll1997].
+Para calcular derivadas de primeira ordem em coordenadas, bastam mudanças de coordenadas com derivadas contínuas de primeira ordem nos dois sentidos. Quando essas mudanças admitem derivadas contínuas de todas as ordens, dizemos que o **atlas é suave**.
 
-**Cobertura por cartas:** o número depende do modelo concreto de espaço-tempo. O modelo de Minkowski usual tem variedade subjacente $\mathbb R^4$ e admite uma única carta global, de domínio e imagem $\mathbb R^4$, usando coordenadas cartesianas e temporais. A dimensão quatro ou a assinatura lorentziana, isoladamente, não determinam um mínimo para qualquer outro modelo.
+As duas cartas estereográficas da seção 4 formam um atlas suave mínimo. A fórmula de transição envolve quocientes de polinômios cujo denominador é positivo em toda a sobreposição. A transformação inversa tem a mesma expressão. Assim, ambas são suaves.
+
+As velocidades das curvas que passam por um ponto da superfície pertencem ao **plano tangente** naquele ponto. Em uma variedade de dimensão qualquer, falamos em **espaço tangente**. Uma **métrica riemanniana** atribui a cada espaço tangente um produto interno que varia suavemente com o ponto. Com ele podemos calcular comprimentos de vetores e ângulos entre vetores não nulos.
+
+<figure id="fig-tangente" class="quarto-figure met-responsive-figure">
+  <img class="met-wide-image" src="manifoldedutech-v09/figures/f17-tangente.png" alt="Uma superfície curva e o plano tangente no ponto de contato; ao lado, dois vetores tangentes com um ângulo marcado." loading="lazy">
+  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f17-tangente-mobile.png" alt="Uma superfície curva e o plano tangente no ponto de contato; ao lado, dois vetores tangentes com um ângulo marcado." loading="lazy">
+  <figcaption>Figura 12: O plano tangente aproxima a superfície perto de um ponto. A métrica fornece comprimentos e ângulos entre as direções tangentes. A existência de coordenadas planas não torna a superfície metricamente plana.</figcaption>
+</figure>
+
+Assim podemos fazer cálculo e estudar a geometria de espaços curvos [@lee2013; @lee2018].
+
+Na relatividade, o espaço-tempo tem uma **métrica lorentziana**, um tipo de métrica semi-riemanniana. Ela atribui a cada espaço tangente uma forma bilinear simétrica e não degenerada, que em quatro dimensões tem assinatura $(-,+,+,+)$ ou a convenção de sinais oposta. Essa diferença de sinais permite distinguir direções temporais, espaciais e luminosas. As direções luminosas formam o cone de luz em cada ponto, e a métrica determina o tempo próprio ao longo da trajetória de um relógio. Na relatividade especial, a geometria é plana. Na geral, a métrica pode descrever um espaço-tempo curvo. Perto da Terra, por exemplo, duas cápsulas em queda livre podem se aproximar porque suas trajetórias apontam em direção ao centro do planeta. Essa mudança na separação é um efeito de maré [@carroll1997].
 :::
 
-### 🤖 Robótica
+### Relatividade especial e geral {#aplicacao-relatividade}
 
-Imagine um braço robótico idealizado com duas juntas rotativas independentes. Se cada junta pode realizar uma volta completa, a configuração de uma junta é descrita por uma circunferência. A combinação das duas juntas dá origem a uma superfície semelhante a um toro.
+<span id="relatividade-geral"></span>
 
-Esse espaço, que reúne as diferentes configurações do robô, é útil para estudar e planejar seus movimentos.
+A variedade é o **espaço-tempo**, de dimensão quatro. Cada ponto representa um **evento**, como um flash que dispara a bordo de um trem. Para localizar o flash, usamos três coordenadas de posição e uma de tempo. A pessoa no trem e a pessoa na estação podem atribuir coordenadas diferentes ao mesmo evento.
 
-::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — espaços de configuração
+O desenho mostra apenas a posição ao longo dos trilhos e o tempo. A linha do trem reúne seus eventos sucessivos. O flash é um ponto nessa linha. O exemplo pertence à relatividade especial quando desprezamos a gravidade e consideramos o trem em movimento retilíneo uniforme. Na relatividade geral, cada evento continua sendo um ponto do espaço-tempo e pode ser localizado por quatro coordenadas locais, inclusive quando a geometria é curva.
 
-Sem restrições adicionais de colisão ou de movimento, o espaço de configurações do sistema descrito é
+![O flash é um ponto na trajetória do trem no espaço-tempo. O desenho omite as duas coordenadas espaciais transversais aos trilhos.](manifoldedutech-v09/figures/aplicacao-espaco-tempo.png){#fig-aplicacao-espaco-tempo width="85%" fig-alt="Diagrama com posição na horizontal e tempo na vertical. Uma linha inclinada indica a trajetória do trem. Um ponto sobre ela marca o evento do flash."}
 
-$$
-T^2=S^1\times S^1.
-$$
+### Robótica {#aplicacao-robotica}
 
-Planejar movimentos significa estudar trajetórias nesse espaço. Em problemas de orientação de corpos rígidos, aparece também o grupo de Lie $SO(3)$, uma variedade diferenciável de dimensão três [@lynchpark2017].
+<span id="robótica"></span>
 
-**Cobertura:** para as duas juntas livres, ambas periódicas, os 3 domínios $U_j$ e os intervalos paramétricos $V_j$ do toro na seção 2 dão o mínimo usando produtos de ramos angulares. Permitindo domínios anulares $W_1,W_2$, obtém-se o mínimo absoluto de 2 cartas. Para $SO(3)$, a determinação do mínimo dependeria da família de coordenadas explicitamente escolhida; não foi introduzida uma parametrização dessa variedade neste exemplo.
+Para um braço plano com duas juntas independentes capazes de girar livremente, a variedade das configurações é o **toro** $S^1\times S^1$. Cada ponto representa **uma posição completa do braço**, fixada pelos ângulos da base e do cotovelo. A ponta do braço ocupa um ponto do plano. A configuração de todo o braço ocupa um ponto do toro.
+
+Um movimento do braço corresponde a uma curva no toro. Se houver um obstáculo, podemos marcar as configurações em que algum trecho do braço colide com ele e procurar uma curva que passe pelas configurações permitidas. A periodicidade faz diferença no planejamento. Um ângulo de $359^{\circ}$ está a apenas $2^{\circ}$ de $1^{\circ}$ pela volta mais curta.
+
+![Os dois ângulos do braço determinam um ponto no toro de configurações. As duas curvas coloridas no toro mostram o que acontece quando variamos um ângulo por vez.](manifoldedutech-v09/figures/aplicacao-robo-toro.png){#fig-aplicacao-robo-toro width="95%" fig-alt="Um braço de duas juntas aparece ao lado de um toro. Os ângulos marcados no braço determinam o ponto em que duas curvas coloridas se encontram no toro."}
+
+### Computação gráfica {#aplicacao-computacao-grafica}
+
+<span id="computação-gráfica"></span>
+
+Ao texturizar um globo digital, a variedade é a **superfície esférica**, de dimensão dois. Cada ponto representa **um local na superfície do globo**. As três coordenadas espaciais indicam onde esse local está na cena. Dentro de um recorte, duas coordenadas de textura indicam qual posição da imagem fornece a cor daquele local.
+
+Na figura, um ponto do desenho plano corresponde a um ponto da superfície. Para colorir o globo todo, podemos organizar a imagem em vários recortes e alinhar os detalhes nas bordas. O computador costuma representar a esfera por uma malha de triângulos. Nessa malha, as coordenadas de textura dos vértices ajudam a determinar a cor dos pontos intermediários.
+
+![Uma região da textura plana é associada a uma região do globo. O ponto $Q$ da imagem fornece a cor do ponto $P$ na superfície.](manifoldedutech-v09/figures/aplicacao-textura-esfera.png){#fig-aplicacao-textura-esfera width="95%" fig-alt="Uma imagem plana quadriculada e um globo com uma região quadriculada. O ponto Q do recorte laranja da textura corresponde ao ponto P do recorte laranja do globo."}
+
+### Inteligência artificial {#aplicacao-inteligencia-artificial}
+
+<span id="ciência-de-dados-e-inteligência-artificial"></span>
+
+Imagine fotografar um objeto assimétrico numa plataforma giratória, com câmera e iluminação fixas. Cada ponto no **espaço de imagens** representa **uma fotografia inteira**. Uma foto em tons de cinza de $100\times100$ pixels é descrita por 10 mil intensidades, portanto esse espaço tem 10 mil coordenadas.
+
+Ainda assim, basta o ângulo da plataforma para gerar uma fotografia no experimento idealizado. Se a imagem variar suavemente, com velocidade de variação diferente de zero, e cada ângulo de uma volta produzir uma imagem distinta, esse conjunto forma uma **curva fechada de dimensão um** no espaço de imagens. Essa curva é a variedade do exemplo. Métodos como o Isomap procuram recuperar uma estrutura de baixa dimensão a partir das relações entre fotografias vizinhas. Simetrias podem fazer ângulos distintos produzirem a mesma imagem, e mudanças de iluminação ou ruído podem afastar as fotos da curva ideal.
+
+![Cada fotografia inteira corresponde a um ponto da curva. A volta completa da plataforma leva de volta à imagem inicial. O desenho da curva é esquemático.](manifoldedutech-v09/figures/aplicacao-imagens-rotacao.png){#fig-aplicacao-imagens-rotacao width="95%" fig-alt="Três fotografias do mesmo objeto, em ângulos diferentes, estão ligadas por setas a três pontos de uma curva fechada esquemática no espaço de imagens."}
+
+Essas ideias atravessam vários campos do conhecimento [@carroll1997; @lynchpark2017; @tenenbaum2000]. Um conceito matemático criado para compreender o espaço permite descrever fenômenos muito diferentes.
+
+## 💡 6. Por que ManifoldEduTech?
+
+<div class="met-brand">
+<img src="manifoldedutech-v09/figures/manifold-logo-light.svg" alt="ManifoldEduTech" loading="lazy">
+</div>
+
+O nome **ManifoldEduTech** combina três elementos:
+
+- **Manifold:** a Matemática, suas estruturas e múltiplas perspectivas.
+- **Edu:** a Educação, entendida como construção de conhecimento e desenvolvimento de autonomia intelectual.
+- **Tech:** a Computação e a Tecnologia, instrumentos de investigação, criação e aprendizagem.
+
+A escolha de *manifold* vai além da homenagem a um conceito geométrico. Um objeto pode ser compreendido em diferentes sistemas de coordenadas. O conhecimento também pode ser explorado sob diferentes perspectivas.
+
+A **função exponencial**, por exemplo, aparece em modelos de crescimento, no estudo de limites, nas derivadas, nas séries de potências e nas equações diferenciais. Cada abordagem ilumina propriedades diferentes da mesma função. A figura 13 reúne esses caminhos.
+
+<figure id="fig-atlas-conhecimento" class="quarto-figure met-responsive-figure">
+  <img class="met-wide-image" src="manifoldedutech-v09/figures/f06-atlas-conhecimento.png" alt="Rede conceitual em torno da função exponencial, exemplo de diferentes perspectivas conectadas." loading="lazy">
+  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f06-atlas-conhecimento-mobile.png" alt="Rede conceitual em torno da função exponencial, exemplo de diferentes perspectivas conectadas." loading="lazy">
+  <figcaption>Figura 13: Rede conceitual em torno da função exponencial, exemplo de diferentes perspectivas conectadas.</figcaption>
+</figure>
+
+Imagine agora que você puxe uma mala por uma alça inclinada. A mala se desloca na horizontal. Que parte da força contribui para o trabalho realizado ao longo desse deslocamento?
+
+O **produto escalar** da força constante pelo deslocamento fornece esse trabalho. Geometricamente, projetamos a força na direção do movimento e multiplicamos a componente obtida pela distância percorrida. Em coordenadas cartesianas ortonormais, obtemos o mesmo número multiplicando as componentes correspondentes dos dois vetores e somando os resultados. A figura 14 relaciona essas leituras com outras aplicações do produto escalar.
+
+<figure id="fig-produto-escalar" class="quarto-figure met-responsive-figure">
+  <img class="met-wide-image" src="manifoldedutech-v09/figures/f18-produto-escalar.png" alt="Rede que conecta o produto escalar à geometria, álgebra, física e computação." loading="lazy">
+  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f18-produto-escalar-mobile.png" alt="Rede que conecta o produto escalar à geometria, álgebra, física e computação." loading="lazy">
+  <figcaption>Figura 14: O produto escalar liga perspectivas matemáticas e aplicações distintas. A rede não impõe um único percurso de aprendizagem.</figcaption>
+</figure>
+
+::: {.callout-tip appearance="simple" title="Atlas do Conhecimento"}
+
+Essa analogia inspira o **Atlas do Conhecimento da ManifoldEduTech**, proposta em desenvolvimento para organizar conceitos de matemática e computação como uma rede de relações. Não afirmamos que o conhecimento seja literalmente uma variedade matemática; interessa-nos a possibilidade de construir diferentes percursos de aprendizagem e conectar as descrições entre si.
+
 :::
 
-### ⏱️ Sistemas dinâmicos
+Respeitar os pré-requisitos não significa organizar toda aprendizagem em uma única sequência linear. Podemos voltar a um conceito sob uma nova perspectiva, descobrir conexões e ampliar sua compreensão.
 
-Um sistema dinâmico descreve como uma situação evolui ao longo do tempo: a posição de um objeto em movimento, por exemplo. Podemos representar cada estado por um ponto em um espaço de estados, e sua evolução por uma trajetória nesse espaço.
+A resolução de problemas é parte importante da Matemática, mas não é toda a Matemática. Também queremos formar a capacidade de perguntar, criar conceitos, investigar estruturas, elaborar conjecturas, demonstrar resultados e compreender suas relações.
 
-Se o espaço de estados possui estrutura diferenciável, podemos utilizar ferramentas do cálculo para descrever a velocidade e a direção da evolução.
+A tecnologia, nesse projeto, não é apenas uma forma de transmitir aulas: é um instrumento para visualizar, experimentar, programar, simular e investigar.
 
-::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — equações diferenciais sobre variedades
+## ✨ 7. Considerações finais
 
-Se um sistema evolui em uma variedade diferenciável $M$, um campo vetorial suave $X$ pode definir sua evolução contínua por
+::: {.callout-note appearance="simple" title="A ideia central de um atlas"}
 
-$$
-\dot p(t)=X(p(t)),
-$$
+Voltemos à esfera do início. Três coordenadas no espaço ambiente não significam três dimensões intrínsecas. Em cada região apropriada, duas coordenadas bastam; para estudar a esfera inteira, reunimos cartas e relacionamos suas descrições nas sobreposições.
 
-em que $p(t)$ é uma curva em $M$ e $\dot p(t)\in T_{p(t)}M$. Isso generaliza a descrição por equações diferenciais ordinárias em $\mathbb R^n$.
+Essa é a ideia central de um atlas: compreender o objeto global por meio de descrições locais compatíveis, sem confundir o objeto com suas coordenadas.
 
-**Cobertura por cartas:** a equação diferencial dada não especifica uma parametrização nem determina a variedade $M$. Por exemplo, se $M=\mathbb R^n$, uma carta identidade cobre tudo; se o estado é um ponto que percorre uma circunferência com velocidade angular prescrita, $M=S^1$, e as duas cartas angulares mínimas da seção 2 são suficientes.
 :::
 
-### 🖥️ Computação gráfica
+Na educação, a pergunta que levamos dessa experiência é simples. Quando um estudante reconhece o trabalho de uma força tanto na projeção de uma seta quanto numa soma de produtos, consegue explicar por que os dois cálculos coincidem? É nessa passagem de uma representação a outra que queremos ajudá-lo.
 
-Personagens digitais, superfícies de objetos e modelos tridimensionais podem ser representados por malhas formadas por pequenos polígonos.
-
-Em muitos casos, essas malhas aproximam superfícies contínuas que podem ser estudadas por técnicas da geometria diferencial. É importante distinguir o objeto matemático idealizado da representação discreta utilizada pelo computador.
-
-### 🧠 Ciência de dados e inteligência artificial
-
-Uma fotografia digital costuma ser representada por milhares ou milhões de valores numéricos. Imagine, porém, fotografar um objeto enquanto ele gira sob condições fixas. Cada imagem envolve muitos valores, mas a principal mudança pode ser determinada por apenas um parâmetro: o ângulo de rotação.
-
-Isso ajuda a compreender a denominada **hipótese das variedades**: em determinados problemas, dados representados em espaços com muitas coordenadas podem se concentrar próximos a estruturas de dimensão intrínseca muito menor.
-
-O exemplo abaixo mostra uma folha enrolada no espaço tridimensional. Embora os pontos da folha tenham três coordenadas ambientais, são necessários apenas dois parâmetros para descrevê-los ao longo da superfície. A cor acompanha um dos parâmetros, permitindo reconhecer os mesmos pontos na representação plana.
-
-![Uma amostra de pontos da superfície enrolada, coloridos pelo parâmetro t, e suas coordenadas paramétricas conhecidas. Não se trata de uma redução de dimensionalidade aprendida por um algoritmo.](manifoldedutech-resources/figures/f05-superficie-enrolada.png){#fig-enrolada width="80%" fig-align="center" fig-alt="Uma amostra de pontos da superfície enrolada, coloridos pelo parâmetro t, e suas coordenadas paramétricas conhecidas. Não se trata de uma redução de dimensionalidade aprendida por um algoritmo."}
-
-::: {.callout-note collapse="true" appearance="simple"}
-## 💻 Clique para ver o código
-
-Função de geração em Python; as importações, constantes e a função de salvamento estão no arquivo `generate_figures.py` da fonte do artigo.
-
-```python
-def f05():
-    rng=np.random.default_rng(27)
-    t=rng.uniform(1.4*np.pi,4.5*np.pi,1900)
-    h=rng.uniform(0,12,1900)
-    x,y=t*np.cos(t),t*np.sin(t)
-    fig=plt.figure(figsize=(10.7,4.6),layout="constrained")
-    ax=fig.add_subplot(121,projection="3d")
-    ax.scatter(x,y,h,c=t,cmap="viridis",s=5,alpha=.86,linewidths=0)
-    ax.set(xlabel="$x$",ylabel="$y$",zlabel="$z$")
-    ax.view_init(32,-60); ax.set_title(r"Superfície enrolada em $\mathbf{R}^3$")
-    ax=fig.add_subplot(122)
-    ax.scatter(t,h,c=t,cmap="viridis",s=6,alpha=.86,linewidths=0)
-    ax.set(xlabel="$t$ (parâmetro angular)",ylabel="$h$ (altura)")
-    ax.grid(alpha=.14); ax.set_title(r"Parâmetros conhecidos em $\mathbf{R}^2$")
-    save(fig,"f05-superficie-enrolada.png")
-```
-:::
-
-::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — coordenadas da superfície enrolada
-
-A figura foi gerada a partir da parametrização
-
-$$
-F(t,h)=(t\cos t,t\sin t,h),\qquad
-(t,h)\in V=(1{,}4\pi,4{,}5\pi)\times(0,12).
-$$
-
-No intervalo positivo escolhido, $t=\sqrt{x^2+y^2}$ e $h=z$, de modo que a inversa sobre a imagem é suave. Além disso, os vetores $\partial_t F$ e $\partial_h F$ são linearmente independentes. A superfície contínua idealizada $M=F(V)$, com a topologia relativa, admite **uma carta global (mínimo de 1)**: de domínio $M$ e imagem $V$, dada por $(x,y,z)\mapsto(\sqrt{x^2+y^2},z)$. Os pontos discretos da figura são apenas uma amostra dessa superfície, não uma variedade bidimensional por si mesmos.
-:::
-
-Algoritmos de redução de dimensionalidade, como o Isomap, procuram descobrir estruturas de dimensão menor a partir das relações geométricas entre observações [@tenenbaum2000]. Isso pode ajudar na visualização e na análise de conjuntos de dados complexos.
-
-A hipótese não é uma verdade universal: sua adequação depende do problema, das hipóteses matemáticas, da amostragem e do ruído. A figura mostra uma superfície e seus parâmetros conhecidos, não um algoritmo de aprendizagem executado sobre os dados.
-
-## 💡 10. Por que ManifoldEduTech?
-
-O nome **ManifoldEduTech** resulta da integração de três componentes:
-
-- **Manifold** — a matemática, a abstração, as estruturas e suas conexões.
-- **Edu** — a educação concebida como construção do conhecimento, desenvolvimento intelectual e formação da autonomia.
-- **Tech** — a computação e a tecnologia como meios de investigar, representar, criar e aprender.
-
-A escolha de *manifold* possui um significado que ultrapassa a referência à geometria diferencial. Uma variedade pode ser descrita por diversas cartas, e uma carta isolada não precisa conter toda a informação sobre sua estrutura global.
-
-Essa ideia inspira uma concepção de aprendizagem em que um conceito pode ser compreendido a partir de diferentes perspectivas. Não precisamos limitar o conhecimento a uma única sequência de capítulos, fórmulas e exercícios. As conexões entre as diferentes perspectivas podem contribuir decisivamente para a compreensão.
-
-Consideremos, por exemplo, a função exponencial, utilizada para modelar processos nos quais a taxa de variação é proporcional à quantidade presente. Ela pode ser estudada por meio de seu comportamento gráfico, de processos de crescimento acumulado, de derivadas, de séries ou de equações diferenciais.
-
-Cada abordagem oferece uma perspectiva. Entretanto, compreender a função exige, também, perceber como essas ideias se relacionam.
-
-![Rede conceitual ilustrativa em torno da função exponencial. Trata-se de uma proposta de organização do conhecimento, não de uma representação de um atlas digital já implantado.](manifoldedutech-resources/figures/f06-atlas-conhecimento.png){#fig-atlas-conhecimento width="80%" fig-align="center" fig-alt="Rede conceitual ilustrativa em torno da função exponencial. Trata-se de uma proposta de organização do conhecimento, não de uma representação de um atlas digital já implantado."}
-
-::: {.callout-note collapse="true" appearance="simple"}
-## 💻 Clique para ver o código
-
-Função de geração em Python; as importações, constantes e a função de salvamento estão no arquivo `generate_figures.py` da fonte do artigo.
-
-```python
-def f06():
-    fig,ax=plt.subplots(figsize=(10,5.9),layout="constrained")
-    ax.set(xlim=(-5.1,5.1),ylim=(-3.15,3.15)); ax.axis("off")
-    nodes={
-        "Limites":(-3.5,1.9), "Derivadas":(3.5,1.9),
-        "Séries de\npotências":(-3.5,-1.8), "Equações\ndiferenciais":(3.5,-1.8),
-        "Computação\nnumérica":(0,-2.55)}
-    center=(0,.35)
-    relations=[("Limites",r"$\lim_m(1+x/m)^m$"),("Derivadas",r"$f'=f$"),
-               ("Séries de\npotências",r"$\sum x^k/k!$"),("Equações\ndiferenciais",r"$f(0)=1,\ f'=f$"),
-               ("Computação\nnumérica","aproximações")]
-    for label,relation in relations:
-        x,y=nodes[label]
-        ax.plot([center[0],x],[center[1],y],color="#829da7",lw=1.8,zorder=0)
-        midx=(center[0]+x)/2; midy=(center[1]+y)/2
-        shift=.25 if y>0 else -.18
-        if label=="Computação\nnumérica":
-            midx=.70; midy=-1.07; shift=0
-        ax.text(midx,midy+shift,relation,ha="center",va="center",fontsize=12,
-                bbox=dict(facecolor="white",edgecolor="none",pad=1.4),zorder=2)
-    for text,(x,y) in nodes.items():
-        w=2.3; h=.76
-        ax.add_patch(FancyBboxPatch((x-w/2,y-h/2),w,h,boxstyle="round,pad=.09,rounding_size=.15",
-                                   facecolor="#e8f2f5",edgecolor=BLUE,lw=1.4,zorder=3))
-        ax.text(x,y,text,ha="center",va="center",fontsize=12,zorder=4)
-    ax.add_patch(FancyBboxPatch((-1.0,-.18),2,1.06,boxstyle="round,pad=.12,rounding_size=.22",
-                               facecolor=INK,edgecolor=INK,zorder=5))
-    ax.text(0,.35,"Função exponencial\n"+r"$e^x$",ha="center",va="center",color="white",fontsize=13,zorder=6)
-    save(fig,"f06-atlas-conhecimento.png")
-```
-:::
-
-::: {.callout-tip collapse="true" appearance="simple"}
-## 🔎 Aprofundamento — diferentes caracterizações da função exponencial
-
-A função exponencial natural
-
-$$
-f(x)=e^x
-$$
-
-pode ser caracterizada como a solução única do problema de valor inicial
-
-$$
-f'(x)=f(x),\qquad f(0)=1.
-$$
-
-Também pode ser representada pela série de potências, convergente para todo $x\in\mathbb R$,
-
-$$
-e^x=\sum_{k=0}^{\infty}\frac{x^k}{k!},
-$$
-
-e pelo limite
-
-$$
-e^x=\lim_{m\to\infty}\left(1+\frac{x}{m}\right)^m.
-$$
-
-Essas expressões são distintas. A equivalência entre elas, estabelecida por demonstrações matemáticas, revela conexões entre limites, derivadas, séries e equações diferenciais. Métodos numéricos oferecem ainda outras possibilidades de investigação e aproximação.
-
-**Sobre a analogia com cartas:** estas expressões são caracterizações da mesma função, não cartas de uma variedade com transições no sentido formal. Se considerarmos apenas o gráfico $G=\{(x,e^x):x\in\mathbb R\}$ como variedade, uma única carta é suficiente, com domínio $G$, imagem $\mathbb R$ e coordenada $(x,e^x)\mapsto x$. O Atlas do Conhecimento mencionado a seguir não pressupõe essa estrutura matemática.
-:::
-
-Essa inspiração orienta a proposta do **Atlas do Conhecimento da ManifoldEduTech**, em desenvolvimento, que busca organizar os conhecimentos de matemática e computação como uma rede de conceitos e relações, possibilitando diferentes percursos de aprendizagem.
-
-Não pretendemos afirmar que o conhecimento é formalmente uma variedade topológica ou diferenciável: uma rede de conceitos não satisfaz necessariamente as condições que definem uma variedade matemática. A relação é uma **analogia pedagógica**, que inspira uma concepção de projeto educacional.
-
-Naturalmente, a aprendizagem precisa respeitar pré-requisitos e dependências lógicas. Isso não significa, contudo, que deva ser organizada exclusivamente de maneira linear. Um tema estudado em uma etapa pode voltar a aparecer posteriormente, sob uma nova perspectiva, ampliando e reorganizando nossa compreensão.
-
-A resolução de problemas ocupa um lugar importante nessa proposta, mas não esgota a atividade matemática. Formular perguntas, construir abstrações, investigar estruturas, elaborar conjecturas, demonstrar resultados e compreender conexões são atividades igualmente essenciais.
-
-A tecnologia participa desse processo não apenas como um meio de distribuir informações, mas como instrumento de investigação: experimentação numérica, visualização, programação, simulação, computação simbólica, demonstração formal e inteligência artificial.
-
-Matemática, educação e tecnologia formam, assim, três dimensões de um projeto integrado, orientado pela compreensão, pelo rigor e pela criatividade.
-
-## ✨ 11. Considerações finais
-
-Voltemos à nossa pergunta inicial: como compreender um espaço globalmente complexo a partir de descrições locais?
-
-A teoria das variedades mostra que determinados espaços admitem descrições locais familiares, que podem ser relacionadas entre si. Mostra também que compreender um objeto não significa confundi-lo com uma de suas representações.
-
-Essa ideia tem um significado matemático próprio e inspira nossa reflexão sobre a educação.
-
-Compreender não é simplesmente acumular fórmulas ou memorizar procedimentos. É reconhecer estruturas, estabelecer conexões e desenvolver a capacidade de investigar questões novas.
-
-É esse o significado que atribuímos ao nome ManifoldEduTech.
-
-**Do local ao global, das representações às estruturas, da aprendizagem à investigação: uma educação construída por meio de conexões.**
+**É esse, em essência, o significado que atribuímos ao nome ManifoldEduTech.**
 
 Conheça o projeto em [ManifoldEduTech](https://manifoldedutech.com.br/) e continue explorando matemática e computação no [Blog do Marcellini](https://blogdomarcellini.com.br/).
 
 ## 📚 Referências e sugestões de leitura
-
-::: {#refs}
-:::

@@ -1,0 +1,97 @@
+.met-projection { border: 1px solid #cbdbe0; border-radius: 14px; padding: 1.15rem; background: #fff; }
+.met-projection svg { width: 100%; height: auto; display: block; }
+.met-projection .met-readout { display: flex; gap: .8rem; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.met-projection .met-value { flex: 1; min-width: 110px; background: #f0f6f8; border-radius: 7px; padding: .65rem; }
+.met-projection .met-value strong { display:block; color: #183849; }
+.met-projection .met-alert { color: #795110; margin-top: .8rem; font-size:.92rem; }
+#refs .csl-entry { margin-bottom:.65rem; }
+@media (max-width: 575px) { .met-projection { padding:.75rem; } }
+.met-local-input { margin: 0.9rem 0; }
+.met-local-slider { display: flex; align-items: center; gap:1rem; }
+.met-local-slider input { width: min(100%, 480px); accent-color:#17769d; }
+.met-local-slider output { min-width:3rem; font-weight:700; color:#183849; font-variant-numeric: tabular-nums; }
+main, section { min-width:0; }
+main img { max-width:100%; height:auto; }
+main .math.display, main math[display="block"] { max-width:100%; overflow-x:auto; overflow-y:hidden; }
+main math[display="block"] {
+  display: block math;
+  width: max-content;
+  max-width: none;
+  margin-inline: auto;
+  padding: .4rem 0;
+}
+@media (max-width: 700px) { main .sourceCode, main pre { max-width:100%; overflow-x:auto; } }
+#refs a { overflow-wrap: anywhere; word-break: break-word; }
+main p:has(> math[display="block"]) { max-width:100%; overflow-x:auto; overflow-y:hidden; }
+@media (max-width: 575px) {
+  main math[display="block"] { font-size: .90em; }
+  .met-local-input label { font-weight: 600; }
+}
+/* Source of executable OJS cells is already provided in the expandable note. */
+.cell:has(.met-projection) .code-copy-button,
+.cell:has(.met-local-input) .code-copy-button { display:none; }
+/* Keep wide atlas tables local to the reading column on small screens. */
+@media (max-width: 575px) {
+  main table { display:block; width:100%; max-width:100%; overflow-x:auto; }
+  main th, main td { overflow-wrap:anywhere; }
+  main table th { font-size:.94em; }
+  main table td { font-size:.96em; }
+}
+/* Font chosen only for the independent MathML preview, to normalize radicals. */
+@font-face {
+  font-family: "MET Latin Modern Math";
+  src: url("fonts/latinmodern-math.otf") format("opentype");
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+}
+main math { font-family: "MET Latin Modern Math", "Latin Modern Math", "Cambria Math", "DejaVu Math TeX Gyre", math; }
+main .quarto-figure img { width: 100%; max-width: 100%; height: auto; }
+@media (max-width:575px) {
+  main .quarto-figure { margin-left:0; margin-right:0; }
+  main .quarto-figure figcaption { font-size: .92rem; }
+}
+/* Wide panels on desktop, corresponding panels reflowed vertically on phones. */
+.met-responsive-figure { margin: 1.4rem 0 1.3rem; }
+.met-responsive-figure img { display:block; width:100%; max-width:100%; }
+.met-responsive-figure .met-narrow-image { display:none; }
+.met-responsive-figure figcaption { margin-top:.55rem; text-align:center; }
+@media (max-width: 575px) {
+  .met-responsive-figure .met-wide-image { display:none; }
+  .met-responsive-figure .met-narrow-image { display:block; }
+}
+
+/* Retrato histórico: preserva proporção e tamanho confortável. */
+main .met-portrait img { display:block; width:min(100%, 245px); margin:0 auto; }
+/* As figuras já têm IDs estáveis; evite que a âncora flutuante cubra seus rótulos. */
+.met-responsive-figure > .anchorjs-link, .met-portrait > .anchorjs-link { display:none; }
+
+.atlas-canvas {
+  width: 100%;
+  height: clamp(290px, 65vw, 530px);
+  overflow: hidden;
+  border: 1px solid #dbe3eb;
+  border-radius: .65rem;
+  margin-block: .65rem 1rem;
+}
+.atlas-hud {
+  background: #f8fafc;
+  color: #0f172a;
+  border: 1px solid #dbe3eb;
+  border-radius: .65rem;
+  padding: .65rem .85rem;
+  overflow-wrap: anywhere;
+}
+.atlas-controles label { display: block; margin-block: .4rem; }
+.atlas-controles input[type="range"] { width: min(100%, 21rem); vertical-align: middle; }
+.atlas-legenda { display: flex; flex-wrap: wrap; gap: .35rem .9rem; list-style: none; padding: 0; margin: .5rem 0 0; }
+.atlas-legenda span { display: inline-block; width: .65rem; height: .65rem; border-radius: .18rem; margin-right: .3rem; }
+
+.met-brand {
+  margin: 1.15rem auto 1.5rem;
+  text-align: center;
+}
+.met-brand img {
+  width: min(82%, 320px);
+  height: auto;
+}
