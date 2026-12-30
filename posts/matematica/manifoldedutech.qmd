@@ -45,7 +45,7 @@ $$
 Elas não podem, portanto, variar independentemente. Se escolhermos um ponto do hemisfério superior, por exemplo, conhecer $x$ e $y$ basta para determinar $z$. Já no hemisfério inferior, a mesma dupla pode indicar outro ponto.
 
 
-![Esfera unitária. Os pontos $P_+$ e $P_-$ têm as mesmas coordenadas $x$ e $y$. Suas alturas são $+z_0$ e $-z_0$, com $z_0=\sqrt{1-x^2-y^2}$.](manifoldedutech-v09/figures/esfera-unitaria-coordenadas.png){#fig-esfera-unitaria width="75%" fig-alt="Esfera unitária em eixos tridimensionais. O hemisfério superior é azul e o inferior é laranja. Uma linha vertical tracejada liga dois pontos da superfície e cruza o plano xy em sua projeção comum."}
+![Esfera unitária. Os pontos $P_+$ e $P_-$ têm as mesmas coordenadas $x$ e $y$. Suas alturas são $+z_0$ e $-z_0$, com $z_0=\sqrt{1-x^2-y^2}$.](manifoldedutech-v09/figures/esfera-unitaria-coordenadas.png){#fig-esfera-unitaria width="100%" fig-alt="Esfera unitária em eixos tridimensionais. O hemisfério superior é azul e o inferior é laranja. Uma linha vertical tracejada liga dois pontos da superfície e cruza o plano xy em sua projeção comum."}
 
 
 
@@ -53,9 +53,9 @@ Elas não podem, portanto, variar independentemente. Se escolhermos um ponto do 
 
 As próximas duas imagens mantêm a mesma vista da esfera unitária e a posição dos eixos. Em cada uma, mudamos o plano de projeção e os hemisférios destacados. Em cada vista, $P_+$ e $P_-$ são os pontos que têm as mesmas coordenadas no plano de projeção. O segmento tracejado os liga à projeção comum $P'$.
 
-![A esfera vista com o eixo $x$ na vertical. Os pontos $P_+$, com $x>0$, e $P_-$, com $x<0$, projetam-se no mesmo ponto $P'=(0,y,z)$ do plano $yz$. Para $y^2+z^2<1$, a coordenada recuperada é $x=\pm\sqrt{1-y^2-z^2}$.](manifoldedutech-v09/figures/esfera-projecao-yz.png){#fig-hemisferios-yz width="75%" fig-alt="Esfera inteira com os eixos na mesma posição da primeira vista. Um segmento tracejado paralelo ao eixo x liga os pontos dos hemisférios azul e laranja e passa pela projeção comum no plano yz."}
+![A esfera vista com o eixo $x$ na vertical. Os pontos $P_+$, com $x>0$, e $P_-$, com $x<0$, projetam-se no mesmo ponto $P'=(0,y,z)$ do plano $yz$. Para $y^2+z^2<1$, a coordenada recuperada é $x=\pm\sqrt{1-y^2-z^2}$.](manifoldedutech-v09/figures/esfera-projecao-yz.png){#fig-hemisferios-yz width="100%" fig-alt="Esfera inteira com os eixos na mesma posição da primeira vista. Um segmento tracejado paralelo ao eixo x liga os pontos dos hemisférios azul e laranja e passa pela projeção comum no plano yz."}
 
-![A esfera vista com o eixo $y$ na vertical. Os pontos $P_+$, com $y>0$, e $P_-$, com $y<0$, projetam-se no mesmo ponto $P'=(x,0,z)$ do plano $xz$. Para $x^2+z^2<1$, a coordenada recuperada é $y=\pm\sqrt{1-x^2-z^2}$.](manifoldedutech-v09/figures/esfera-projecao-xz.png){#fig-hemisferios-xz width="75%" fig-alt="Esfera inteira com os eixos na mesma posição da primeira vista. Um segmento tracejado paralelo ao eixo y liga os pontos dos hemisférios azul e laranja e passa pela projeção comum no plano xz."}
+![A esfera vista com o eixo $y$ na vertical. Os pontos $P_+$, com $y>0$, e $P_-$, com $y<0$, projetam-se no mesmo ponto $P'=(x,0,z)$ do plano $xz$. Para $x^2+z^2<1$, a coordenada recuperada é $y=\pm\sqrt{1-x^2-z^2}$.](manifoldedutech-v09/figures/esfera-projecao-xz.png){#fig-hemisferios-xz width="100%" fig-alt="Esfera inteira com os eixos na mesma posição da primeira vista. Um segmento tracejado paralelo ao eixo y liga os pontos dos hemisférios azul e laranja e passa pela projeção comum no plano xz."}
 
 <span id="o-número-de-cartas-depende-da-escolha-de-coordenadas"></span>
 
