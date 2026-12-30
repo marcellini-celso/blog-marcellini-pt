@@ -3,6 +3,7 @@ title: "🗺️ O que é uma variedade? A matemática por trás do nome Manifold
 subtitle: "Da geometria local à compreensão global: como um conceito da matemática moderna inspira um projeto de educação e tecnologia."
 author: "Celso Marcellini"
 date: 2026-12-29
+date-modified: 2026-12-30
 lang: pt-BR
 description: "Uma introdução às variedades topológicas e diferenciáveis, cartas, atlas e projeção estereográfica, com aplicações e a origem do nome ManifoldEduTech."
 categories: [matemática, geometria diferencial, educação, computação]
@@ -34,37 +35,57 @@ format:
 
 <span id="uma-pergunta-para-começar"></span>
 
-Imagine uma pequena esfera sobre sua mesa. Escolha um ponto de sua superfície e tente descrevê-lo para alguém que não consegue vê-lo. Quantos números seriam necessários para indicar sua posição?
+### 📍 Coordenadas e dimensão intrínseca {#coordenadas-dimensao-intrinseca}
 
-No espaço tridimensional, usamos três coordenadas: $(x,y,z)$. Mas, se o ponto está na superfície de uma esfera unitária centrada na origem, essas coordenadas satisfazem a relação
+Imagine uma pequena esfera sobre sua mesa. Escolha um ponto da superfície e tente descrevê-lo para alguém que não consegue vê-lo. Três coordenadas localizam o ponto no espaço. Será que podemos usar apenas duas?
+
+Se a esfera é unitária e está centrada na origem, as coordenadas $(x,y,z)$ satisfazem
 
 $$
 x^2+y^2+z^2=1.
 $$
 
-Elas não podem, portanto, variar independentemente. Se escolhermos um ponto do hemisfério superior, por exemplo, conhecer $x$ e $y$ basta para determinar $z$. Já no hemisfério inferior, a mesma dupla pode indicar outro ponto.
+Na metade superior, conhecendo $x$ e $y$, você consegue recuperar $z$. Na esfera inteira, porém, a mesma dupla pode indicar dois pontos. Observe o segmento tracejado na @fig-esfera-unitaria.
 
+### 🌐 Projeções cartesianas da esfera {#projecoes-cartesianas}
 
-![Esfera unitária. Os pontos $P_+$ e $P_-$ têm as mesmas coordenadas $x$ e $y$. Suas alturas são $+z_0$ e $-z_0$, com $z_0=\sqrt{1-x^2-y^2}$.](manifoldedutech-v09/figures/esfera-unitaria-coordenadas.png){#fig-esfera-unitaria width="100%" fig-alt="Esfera unitária em eixos tridimensionais. O hemisfério superior é azul e o inferior é laranja. Uma linha vertical tracejada liga dois pontos da superfície e cruza o plano xy em sua projeção comum."}
+Nas três figuras, a câmara e os eixos ficam fixos. Mudam o plano e a direção da projeção. Em cada caso, $P_+$ e $P_-$ estão na esfera, e o segmento tracejado, perpendicular ao plano indicado, passa pela projeção comum $P'$. Ao escolher um hemisfério, escolhemos o sinal da coordenada recuperada.
 
+![Projeção ortogonal no plano $xy$. Os pontos $P_+=(x_0,y_0,+z_0)$ e $P_-=(x_0,y_0,-z_0)$ projetam-se em $P'=(x_0,y_0,0)$. Para $x_0^2+y_0^2<1$, a coordenada recuperada é $z=\pm\sqrt{1-x_0^2-y_0^2}$.](manifoldedutech-v09/figures/esfera-unitaria-coordenadas.png){#fig-esfera-unitaria width="100%" fig-alt="Esfera unitária com eixos x, y e z e o plano xy destacado. O hemisfério z positivo é azul e o z negativo é laranja. O segmento paralelo a z liga P mais e P menos e atravessa P linha."}
 
+![Projeção ortogonal no plano $yz$. Os pontos $P_+=(+x_0,y_0,z_0)$ e $P_-=(-x_0,y_0,z_0)$ projetam-se em $P'=(0,y_0,z_0)$. Para $y_0^2+z_0^2<1$, a coordenada recuperada é $x=\pm\sqrt{1-y_0^2-z_0^2}$.](manifoldedutech-v09/figures/esfera-projecao-yz.png){#fig-hemisferios-yz width="100%" fig-alt="Esfera na mesma vista, com o plano yz destacado. O hemisfério x positivo é azul e o x negativo é laranja. O segmento paralelo a x liga P mais e P menos e atravessa P linha."}
 
-**Quantas projeções desse tipo cobrem a esfera?** Ao descartar $z$ e fixar seu sinal, obtemos duas cartas, uma para $z>0$ e outra para $z<0$. O equador fica fora de ambas. Podemos repetir a construção descartando $x$ ou $y$.
+![Projeção ortogonal no plano $xz$. Os pontos $P_+=(x_0,+y_0,z_0)$ e $P_-=(x_0,-y_0,z_0)$ projetam-se em $P'=(x_0,0,z_0)$. Para $x_0^2+z_0^2<1$, a coordenada recuperada é $y=\pm\sqrt{1-x_0^2-z_0^2}$.](manifoldedutech-v09/figures/esfera-projecao-xz.png){#fig-hemisferios-xz width="100%" fig-alt="Esfera na mesma vista, com o plano xz destacado. O hemisfério y positivo é azul e o y negativo é laranja. O segmento paralelo a y liga P mais e P menos e atravessa P linha."}
 
-As próximas duas imagens mantêm a mesma vista da esfera unitária e a posição dos eixos. Em cada uma, mudamos o plano de projeção e os hemisférios destacados. Em cada vista, $P_+$ e $P_-$ são os pontos que têm as mesmas coordenadas no plano de projeção. O segmento tracejado os liga à projeção comum $P'$.
-
-![A esfera vista com o eixo $x$ na vertical. Os pontos $P_+$, com $x>0$, e $P_-$, com $x<0$, projetam-se no mesmo ponto $P'=(0,y,z)$ do plano $yz$. Para $y^2+z^2<1$, a coordenada recuperada é $x=\pm\sqrt{1-y^2-z^2}$.](manifoldedutech-v09/figures/esfera-projecao-yz.png){#fig-hemisferios-yz width="100%" fig-alt="Esfera inteira com os eixos na mesma posição da primeira vista. Um segmento tracejado paralelo ao eixo x liga os pontos dos hemisférios azul e laranja e passa pela projeção comum no plano yz."}
-
-![A esfera vista com o eixo $y$ na vertical. Os pontos $P_+$, com $y>0$, e $P_-$, com $y<0$, projetam-se no mesmo ponto $P'=(x,0,z)$ do plano $xz$. Para $x^2+z^2<1$, a coordenada recuperada é $y=\pm\sqrt{1-x^2-z^2}$.](manifoldedutech-v09/figures/esfera-projecao-xz.png){#fig-hemisferios-xz width="100%" fig-alt="Esfera inteira com os eixos na mesma posição da primeira vista. Um segmento tracejado paralelo ao eixo y liga os pontos dos hemisférios azul e laranja e passa pela projeção comum no plano xz."}
+### 🧩 As seis cartas cartesianas da esfera {#seis-cartas-cartesianas}
 
 <span id="o-número-de-cartas-depende-da-escolha-de-coordenadas"></span>
 
-**Seis bastam.** Em qualquer ponto da esfera, ao menos uma coordenada é diferente de zero. Basta escolher a carta correspondente ao sinal dessa coordenada. Por exemplo, $(1,0,0)$ está no equador das cartas que descartam $z$, mas pertence ao hemisfério $x>0$.
+**Quais são as seis cartas?** Seus domínios são os hemisférios abertos da esfera unitária $S^2$ definidos por
 
-**Nessa família, seis também são necessárias.** O ponto $(1,0,0)$ só pertence à carta $x>0$ entre as seis opções. O ponto $(-1,0,0)$ só pertence à carta $x<0$. O mesmo vale para os quatro extremos dos eixos $y$ e $z$. Ao retirar qualquer carta, deixamos descoberto um desses seis pontos. O mínimo de seis vale para projeções sobre os três planos coordenados. Na seção 4 veremos um atlas de duas cartas construído por projeção estereográfica.
+$$
+\begin{aligned}
+ x &> 0, & x &< 0,\\
+ y &> 0, & y &< 0,\\
+ z &> 0, & z &< 0.
+\end{aligned}
+$$
 
-Escolha uma carta e mova o ponto no disco com os controles de raio e ângulo. Arraste a esfera para girá-la. A opção **Atlas completo** reúne as seis cartas em uma única esfera. O painel mostra a normal induzida pela ordem das coordenadas da carta e o fator de área da parametrização.
+Em cada par, projetamos sobre o plano das outras duas coordenadas. A projeção preserva essas duas coordenadas, e o sinal fixado no hemisfério permite recuperar a terceira.
 
+**Por que as seis cartas cobrem a esfera?** Em qualquer ponto $(x,y,z)$ de $S^2$, vale $x^2+y^2+z^2=1$. Portanto, pelo menos uma coordenada é diferente de zero. O ponto pertence ao hemisfério indicado pelo sinal dessa coordenada.
+
+**Por que nenhuma dessas cartas pode faltar?** Considere os seis extremos dos eixos: $(1,0,0)$, $(-1,0,0)$, $(0,1,0)$, $(0,-1,0)$, $(0,0,1)$ e $(0,0,-1)$. Cada extremo tem uma só coordenada diferente de zero e, por isso, pertence a exatamente um dos seis hemisférios. Por exemplo, $(1,0,0)$ pertence somente ao hemisfério $x>0$. Ao retirar qualquer uma das seis cartas, deixamos o extremo correspondente descoberto.
+
+::: {.callout-note title="Seis cartas cartesianas, duas estereográficas"}
+Seis é o mínimo dentro desta família de cartas cartesianas. A [projeção estereográfica](#um-atlas-da-esfera) permite construir um atlas com duas cartas. Cada uma deixa de fora um polo, e esse polo é coberto pela outra.
+:::
+
+### 🎮 Simulação interativa em três dimensões {#simulacao-atlas-cartesiano}
+
+::: {.callout-tip title="Experimente trocar só o sinal"}
+Escolha $z>0$, fixe o raio e o ângulo, e tente prever o que acontecerá no ponto da esfera se você passar para $z<0$. Compare as coordenadas no painel. Depois, aproxime o ponto da borda do disco e observe a inclinação da superfície. Arraste a esfera para girá-la ou abra **Atlas completo** para reunir as seis cartas.
+:::
 
 ```{ojs}
 //| output: false
@@ -97,7 +118,9 @@ viewer = sceneApi.element
 
 
 
-Temos aqui duas ideias fundamentais: **a superfície possui duas dimensões, embora esteja situada em um espaço de três dimensões**, e uma descrição por coordenadas que funciona em certa região pode não funcionar em toda a superfície.
+::: {.callout-important title="Duas coordenadas bastam localmente"}
+Ao trocar o sinal de $z$, o ponto na esfera muda de hemisfério e sua projeção permanece a mesma. Cada hemisfério aberto admite duas coordenadas independentes. É nesse sentido que a superfície é bidimensional, embora esteja situada no espaço tridimensional.
+:::
 
 Imagine agora que disponhamos de várias descrições locais, cada uma válida em uma região. Se essas regiões cobrem a esfera inteira e sabemos traduzir as coordenadas nas regiões comuns, podemos estudar a superfície sem depender de uma única descrição.
 
@@ -114,15 +137,20 @@ Compare três exemplos e observe quantas coordenadas independentes são necessá
 - **Na superfície de um globo**<span id="a-superfície-da-esfera"></span>, informar apenas a latitude ainda deixa um paralelo inteiro de possibilidades, exceto nos polos. Fora deles, podemos escolher uma faixa de longitudes e usar dois números, a latitude e a longitude.
 - **Na superfície de uma rosquinha**<span id="e-o-toro"></span>, chamada **toro**, um ângulo indica a volta ao redor do furo e outro indica a posição na seção circular do tubo.
 
-<figure id="fig-dimensoes" class="quarto-figure met-responsive-figure">
-  <img class="met-wide-image" src="manifoldedutech-v09/figures/f01-dimensoes.png" alt="Circunferência, esfera e toro, com pequenas regiões em destaque." loading="lazy">
-  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f01-dimensoes-mobile.png" alt="Circunferência, esfera e toro, com pequenas regiões em destaque." loading="lazy">
-  <figcaption>Figura 1: Circunferência, esfera e toro, com pequenas regiões em destaque.</figcaption>
-</figure>
+::: {#fig-dimensoes .met-responsive-figure}
+
+<img class="met-wide-image" src="manifoldedutech-v09/figures/f01-dimensoes.png" alt="Circunferência, esfera e toro, com pequenas regiões em destaque." loading="lazy">
+<img class="met-narrow-image" src="manifoldedutech-v09/figures/f01-dimensoes-mobile.png" alt="Circunferência, esfera e toro, com pequenas regiões em destaque." loading="lazy">
+
+Circunferência, esfera e toro, com pequenas regiões em destaque.
+
+:::
 
 O que estamos contando são as **coordenadas independentes**. Na pista, ao escolher a distância percorrida, você já determinou sua posição. No globo, ainda pode caminhar para leste ou oeste sem mudar de latitude.
 
-O número de coordenadas independentes necessárias numa região suficientemente pequena é a **dimensão intrínseca**. A circunferência tem dimensão um. A superfície esférica e o toro têm dimensão dois. O espaço tridimensional em que podemos representar esses objetos é um **espaço ambiente**. A dimensão intrínseca não depende dessa representação.
+::: {.callout-note title="Dimensão intrínseca e espaço ambiente"}
+A **dimensão intrínseca** é o número de coordenadas independentes numa região suficientemente pequena. Ela vale um para a circunferência e dois para a superfície esférica e o toro. O espaço tridimensional em que desenhamos esses objetos é o **espaço ambiente**.
+:::
 
 Uma **variedade** é, intuitivamente, um espaço em que cada ponto tem uma vizinhança que podemos descrever por coordenadas como as de uma reta, de um plano ou de um espaço de dimensão maior. A palavra **localmente** é decisiva. Um pequeno trecho da pista pode ser descrito como um intervalo da reta. Dê uma volta completa pela pista e você voltará ao ponto de partida. Na reta, seguindo sempre no mesmo sentido, isso jamais acontecerá.
 
@@ -147,11 +175,14 @@ Os seis hemisférios coordenados, definidos por $x>0$, $x<0$, $y>0$, $y<0$, $z>0
 
 Na figura, as regiões da circunferência e da esfera são os domínios das descrições locais. Os intervalos e o disco são suas imagens no espaço de coordenadas.
 
-<figure id="fig-coordenadas-locais" class="quarto-figure met-responsive-figure">
-  <img class="met-wide-image" src="manifoldedutech-v09/figures/f10-coordenadas-locais.png" alt="Duas cartas angulares da circunferência: os intervalos abertos correspondem à circunferência sem um ponto. Na esfera, o hemisfério superior aberto corresponde ao disco unitário aberto. Pontos de mesma cor têm coordenadas correspondentes." loading="lazy">
-  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f10-coordenadas-locais-mobile.png" alt="Duas cartas angulares da circunferência: os intervalos abertos correspondem à circunferência sem um ponto. Na esfera, o hemisfério superior aberto corresponde ao disco unitário aberto. Pontos de mesma cor têm coordenadas correspondentes." loading="lazy">
-  <figcaption>Figura 2: Duas descrições angulares da circunferência e a correspondência entre o hemisfério superior aberto e o disco unitário aberto. Os cinco outros hemisférios coordenados são análogos, trocando o eixo ou o sinal.</figcaption>
-</figure>
+::: {#fig-coordenadas-locais .met-responsive-figure}
+
+<img class="met-wide-image" src="manifoldedutech-v09/figures/f10-coordenadas-locais.png" alt="Duas cartas angulares da circunferência: os intervalos abertos correspondem à circunferência sem um ponto. Na esfera, o hemisfério superior aberto corresponde ao disco unitário aberto. Pontos de mesma cor têm coordenadas correspondentes." loading="lazy">
+<img class="met-narrow-image" src="manifoldedutech-v09/figures/f10-coordenadas-locais-mobile.png" alt="Duas cartas angulares da circunferência: os intervalos abertos correspondem à circunferência sem um ponto. Na esfera, o hemisfério superior aberto corresponde ao disco unitário aberto. Pontos de mesma cor têm coordenadas correspondentes." loading="lazy">
+
+Duas descrições angulares da circunferência e a correspondência entre o hemisfério superior aberto e o disco unitário aberto. Os cinco outros hemisférios coordenados são análogos, trocando o eixo ou o sinal.
+
+:::
 
 Essa é uma maneira de cobrir a esfera, não a única. Na seção 4 construiremos um atlas da mesma esfera com apenas duas cartas e veremos por que uma só é insuficiente [@lee2011].
 :::
@@ -162,11 +193,14 @@ Essa é uma maneira de cobrir a esfera, não a única. Na seção 4 construiremo
 
 Imagine duas formigas, uma caminhando sobre uma esfera e outra sobre um toro. Ao explorar uma pequena região em torno de si, cada uma encontra uma superfície que pode ser descrita com duas coordenadas. A observação local, entretanto, não revela a existência do furo central do toro.
 
-<figure id="fig-formigas" class="quarto-figure met-responsive-figure">
-  <img class="met-wide-image" src="manifoldedutech-v09/figures/f11-formigas.png" alt="Formigas explorando pequenas regiões destacadas na esfera e no toro." loading="lazy">
-  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f11-formigas-mobile.png" alt="Formigas explorando pequenas regiões destacadas na esfera e no toro." loading="lazy">
-  <figcaption>Figura 3: Duas formigas, duas superfícies. Cada região destacada admite duas coordenadas locais, embora as superfícies inteiras tenham formas diferentes.</figcaption>
-</figure>
+::: {#fig-formigas .met-responsive-figure}
+
+<img class="met-wide-image" src="manifoldedutech-v09/figures/f11-formigas.png" alt="Formigas explorando pequenas regiões destacadas na esfera e no toro." loading="lazy">
+<img class="met-narrow-image" src="manifoldedutech-v09/figures/f11-formigas-mobile.png" alt="Formigas explorando pequenas regiões destacadas na esfera e no toro." loading="lazy">
+
+Duas formigas, duas superfícies. Cada região destacada admite duas coordenadas locais, embora as superfícies inteiras tenham formas diferentes.
+
+:::
 
 <span id="o-que-distingue-os-espaços-globalmente"></span>
 
@@ -181,16 +215,21 @@ Esse experimento mental sugere uma diferença **global**. Para formulá-la, prec
 
 Imagine um desenho sobre uma membrana elástica que esticamos gradualmente. As distâncias mudam, mas os pontos não saltam abruptamente de um lugar para outro. Essa é uma maneira de construir a intuição de **continuidade**.
 
-<figure id="fig-membrana" class="quarto-figure met-responsive-figure">
-  <img class="met-wide-image" src="manifoldedutech-v09/figures/f12-membrana.png" alt="Três estágios de deformação de uma membrana quadriculada, com os mesmos pontos P e Q." loading="lazy">
-  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f12-membrana-mobile.png" alt="Três estágios de deformação de uma membrana quadriculada, com os mesmos pontos P e Q." loading="lazy">
-  <figcaption>Figura 4: A membrana é esticada gradualmente. Os pontos coloridos continuam acompanhando o desenho, sem saltos, cortes ou colagens.</figcaption>
-</figure>
+::: {#fig-membrana .met-responsive-figure}
+
+<img class="met-wide-image" src="manifoldedutech-v09/figures/f12-membrana.png" alt="Três estágios de deformação de uma membrana quadriculada, com os mesmos pontos P e Q." loading="lazy">
+<img class="met-narrow-image" src="manifoldedutech-v09/figures/f12-membrana-mobile.png" alt="Três estágios de deformação de uma membrana quadriculada, com os mesmos pontos P e Q." loading="lazy">
+
+A membrana é esticada gradualmente. Os pontos coloridos continuam acompanhando o desenho, sem saltos, cortes ou colagens.
+
+:::
 
 A continuidade, sozinha, permite perder informação. Imagine uma lâmpada projetando verticalmente a sombra de um aro colocado de pé sobre a mesa. A sombra é um segmento. Enquanto você percorre o aro, a sombra do seu dedo se desloca sem saltos. Mas, olhando apenas para um ponto interior do segmento, você não sabe se o dedo estava na metade superior ou na inferior do aro.
 
 ![Vista lateral do aro sob luz vertical. Os pontos $P_+$ e $P_-$ estão a alturas diferentes e têm a mesma posição horizontal. Ambos se projetam em $Q$, no interior do segmento de sombra.](manifoldedutech-v09/figures/projecao-sombra-do-aro.png){#fig-sombra-do-aro width="80%" fig-alt="Um aro circular está de pé sobre uma mesa. Uma linha vertical tracejada passa pelo ponto azul da metade superior do aro, pelo ponto laranja da metade inferior e pelo ponto Q no segmento de sombra."}
 
+
+### 🏠 O conceito de homeomorfismo {#conceito-de-homeomorfismo}
 
 Para usar um desenho como mapa, precisamos também fazer o caminho de volta. Cada posição do desenho deve indicar um único ponto do objeto, e essa leitura inversa também precisa ser contínua.
 
@@ -198,11 +237,14 @@ Para usar um desenho como mapa, precisamos também fazer o caminho de volta. Cad
 
 Por exemplo, podemos associar os pontos de uma circunferência aos pontos do contorno de um quadrado, usando os raios que partem dos centros das duas figuras. Ao variar continuamente a direção do raio, os pontos se movimentam continuamente nos dois contornos.
 
-<figure id="fig-homeomorfismo" class="quarto-figure met-responsive-figure">
-  <img class="met-wide-image" src="manifoldedutech-v09/figures/f07-homeomorfismo.png" alt="Correspondência radial entre a circunferência e o contorno de um quadrado. Os pontos de mesma cor correspondem à mesma direção." loading="lazy">
-  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f07-homeomorfismo-mobile.png" alt="Correspondência radial entre a circunferência e o contorno de um quadrado. Os pontos de mesma cor correspondem à mesma direção." loading="lazy">
-  <figcaption>Figura 5: Correspondência radial entre a circunferência e o contorno de um quadrado. Os pontos de mesma cor correspondem à mesma direção.</figcaption>
-</figure>
+::: {#fig-homeomorfismo .met-responsive-figure}
+
+<img class="met-wide-image" src="manifoldedutech-v09/figures/f07-homeomorfismo.png" alt="Correspondência radial entre a circunferência e o contorno de um quadrado. Os pontos de mesma cor correspondem à mesma direção." loading="lazy">
+<img class="met-narrow-image" src="manifoldedutech-v09/figures/f07-homeomorfismo-mobile.png" alt="Correspondência radial entre a circunferência e o contorno de um quadrado. Os pontos de mesma cor correspondem à mesma direção." loading="lazy">
+
+Correspondência radial entre a circunferência e o contorno de um quadrado. Os pontos de mesma cor correspondem à mesma direção.
+
+:::
 
 Uma correspondência com essas propriedades recebe o nome de **homeomorfismo**. Ela não precisa conservar distâncias nem ângulos: o que importa é a continuidade e a possibilidade de voltar de maneira contínua.
 
@@ -213,23 +255,29 @@ A área da matemática que estuda as estruturas de vizinhanças e a continuidade
 
 **O que é um aberto?** No plano, uma região é aberta quando todo ponto seu possui um pequeno disco inteiramente contido nela. Na circunferência, uma vizinhança aberta pode ser um arco sem suas extremidades.
 
-<figure id="fig-abertos" class="quarto-figure met-responsive-figure">
-  <img class="met-wide-image" src="manifoldedutech-v09/figures/f13-abertos.png" alt="Disco aberto no plano e arco aberto na circunferência; as bordas e extremidades não pertencem às regiões." loading="lazy">
-  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f13-abertos-mobile.png" alt="Disco aberto no plano e arco aberto na circunferência; as bordas e extremidades não pertencem às regiões." loading="lazy">
-  <figcaption>Figura 6: Ser aberto depende do espaço em que estamos. Na circunferência, o arco é aberto relativamente à própria circunferência.</figcaption>
-</figure>
+::: {#fig-abertos .met-responsive-figure}
+
+<img class="met-wide-image" src="manifoldedutech-v09/figures/f13-abertos.png" alt="Disco aberto no plano e arco aberto na circunferência; as bordas e extremidades não pertencem às regiões." loading="lazy">
+<img class="met-narrow-image" src="manifoldedutech-v09/figures/f13-abertos-mobile.png" alt="Disco aberto no plano e arco aberto na circunferência; as bordas e extremidades não pertencem às regiões." loading="lazy">
+
+Ser aberto depende do espaço em que estamos. Na circunferência, o arco é aberto relativamente à própria circunferência.
+
+:::
 
 Uma **topologia** é uma coleção de conjuntos chamados abertos. Ela contém o vazio e o espaço inteiro; uniões quaisquer e interseções finitas de abertos continuam sendo abertas.
 
-**Continuidade.** Considere $f(x)=2x$. Quais valores de entrada dão uma saída entre −2 e 2, sem incluir os extremos? Resolver $-2<2x<2$ dá $-1<x<1$. O conjunto das entradas que atendem à condição é a **pré-imagem** do intervalo $(-2,2)$ da figura 7.
+**Continuidade.** Considere $f(x)=2x$. Quais valores de entrada dão uma saída entre −2 e 2, sem incluir os extremos? Resolver $-2<2x<2$ dá $-1<x<1$. O conjunto das entradas que atendem à condição é a **pré-imagem** do intervalo $(-2,2)$ da @fig-continuidade.
 
 Neste exemplo, a pré-imagem é aberta. Para afirmar que $f:X\to Y$ é contínua, a condição deve valer para **todo** aberto de $Y$. A pré-imagem de cada um deles deve ser aberta em $X$. Para a função que dobra números reais, cada intervalo aberto $(a,b)$ tem pré-imagem $(a/2,b/2)$. Como todo aberto da reta é união de intervalos abertos e a pré-imagem preserva uniões, isso demonstra a continuidade.
 
-<figure id="fig-continuidade" class="quarto-figure met-responsive-figure">
-  <img class="met-wide-image" src="manifoldedutech-v09/figures/f14-continuidade.png" alt="A pré-imagem do intervalo aberto menos dois a dois, pela função f(x)=2x, é o intervalo aberto menos um a um." loading="lazy">
-  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f14-continuidade-mobile.png" alt="A pré-imagem do intervalo aberto menos dois a dois, pela função f(x)=2x, é o intervalo aberto menos um a um." loading="lazy">
-  <figcaption>Figura 7: Na função f(x) = 2x, a pré-imagem de (−2, 2) é (−1, 1): a pré-imagem de um aberto continua sendo aberta.</figcaption>
-</figure>
+::: {#fig-continuidade .met-responsive-figure}
+
+<img class="met-wide-image" src="manifoldedutech-v09/figures/f14-continuidade.png" alt="A pré-imagem do intervalo aberto menos dois a dois, pela função f(x)=2x, é o intervalo aberto menos um a um." loading="lazy">
+<img class="met-narrow-image" src="manifoldedutech-v09/figures/f14-continuidade-mobile.png" alt="A pré-imagem do intervalo aberto menos dois a dois, pela função f(x)=2x, é o intervalo aberto menos um a um." loading="lazy">
+
+Na função f(x) = 2x, a pré-imagem de (−2, 2) é (−1, 1): a pré-imagem de um aberto continua sendo aberta.
+
+:::
 
 **Homeomorfismo.** Uma aplicação é bijetiva quando cada ponto do destino corresponde a exatamente um ponto da origem. Um homeomorfismo é uma aplicação bijetiva e contínua cuja inversa também é contínua. A correspondência radial entre a circunferência e o contorno do quadrado satisfaz essas condições.
 
@@ -245,11 +293,14 @@ Projete esse hemisfério no plano $xy$. O ponto $p$ vai para o centro do disco a
 
 A projeção é contínua, e a fórmula que recupera a altura também é contínua em todo o disco aberto. Por isso, a correspondência é um **homeomorfismo**. Uma pequena vizinhança de $p$ na esfera corresponde a uma pequena vizinhança do centro no disco. É nesse sentido que a esfera se parece localmente com o plano. Por exemplo, dois pontos do hemisfério com alturas diferentes perdem sua separação vertical no mapa, de modo que a distância em linha reta entre eles pode diminuir.
 
-<figure id="fig-localmente-euclidiana" class="quarto-figure met-responsive-figure">
-  <img class="met-wide-image" src="manifoldedutech-v09/figures/f15-localmente-euclidiana.png" alt="Uma vizinhança aberta destacada da esfera, contendo p, e sua imagem em coordenadas no plano." loading="lazy">
-  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f15-localmente-euclidiana-mobile.png" alt="Uma vizinhança aberta destacada da esfera, contendo p, e sua imagem em coordenadas no plano." loading="lazy">
-  <figcaption>Figura 8: A pequena região aberta da superfície esférica pode ser descrita por um disco aberto de coordenadas. O ponto p e suas coordenadas representam o mesmo ponto da esfera.</figcaption>
-</figure>
+::: {#fig-localmente-euclidiana .met-responsive-figure}
+
+<img class="met-wide-image" src="manifoldedutech-v09/figures/f15-localmente-euclidiana.png" alt="Uma vizinhança aberta destacada da esfera, contendo p, e sua imagem em coordenadas no plano." loading="lazy">
+<img class="met-narrow-image" src="manifoldedutech-v09/figures/f15-localmente-euclidiana-mobile.png" alt="Uma vizinhança aberta destacada da esfera, contendo p, e sua imagem em coordenadas no plano." loading="lazy">
+
+A pequena região aberta da superfície esférica pode ser descrita por um disco aberto de coordenadas. O ponto p e suas coordenadas representam o mesmo ponto da esfera.
+
+:::
 
 ::: {.callout-tip collapse="true" appearance="simple"}
 ## 🔎 Aprofundamento — definição de variedade topológica
@@ -260,11 +311,14 @@ Uma variedade topológica de dimensão $n$, sem bordo, é um espaço topológico
 - **Hausdorff:** pontos distintos admitem vizinhanças abertas disjuntas.
 - **Base enumerável:** todos os abertos são uniões de elementos de uma mesma coleção finita ou enumerável de abertos. No plano, servem os discos de centro com coordenadas racionais e raio racional positivo.
 
-<figure id="fig-axiomas" class="quarto-figure met-responsive-figure">
-  <img class="met-wide-image" src="manifoldedutech-v09/figures/f16-axiomas.png" alt="Duas vizinhanças abertas disjuntas de pontos distintos e amostra de discos com centros e raios racionais." loading="lazy">
-  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f16-axiomas-mobile.png" alt="Duas vizinhanças abertas disjuntas de pontos distintos e amostra de discos com centros e raios racionais." loading="lazy">
-  <figcaption>Figura 9: As outras duas condições: separar pontos distintos e dispor de uma coleção enumerável de abertos básicos. Desenhamos somente alguns discos da coleção.</figcaption>
-</figure>
+::: {#fig-axiomas .met-responsive-figure}
+
+<img class="met-wide-image" src="manifoldedutech-v09/figures/f16-axiomas.png" alt="Duas vizinhanças abertas disjuntas de pontos distintos e amostra de discos com centros e raios racionais." loading="lazy">
+<img class="met-narrow-image" src="manifoldedutech-v09/figures/f16-axiomas-mobile.png" alt="Duas vizinhanças abertas disjuntas de pontos distintos e amostra de discos com centros e raios racionais." loading="lazy">
+
+As outras duas condições: separar pontos distintos e dispor de uma coleção enumerável de abertos básicos. Desenhamos somente alguns discos da coleção.
+
+:::
 
 Uma carta basta para $\mathbb R^n$ (a identidade); a esfera de dimensão positiva exige pelo menos duas (seção 4) [@lee2011].
 :::
@@ -273,11 +327,13 @@ Uma carta basta para $\mathbb R^n$ (a identidade); a esfera de dimensão positiv
 
 <span id="cartas-locais-atlas-e-mudanças-de-coordenadas"></span>
 
+### 🗺️ Cartas locais e mudanças de coordenadas {#cartas-locais-e-mudancas}
+
 As descrições locais que encontramos na circunferência e na esfera são exemplos de cartas. A ideia é semelhante à de um atlas geográfico: reunir mapas de regiões que, juntos, cobrem o espaço estudado.
 
 Em Matemática, chamamos de **carta local** um par formado por uma região aberta da variedade e um homeomorfismo dessa região para um aberto do espaço de coordenadas. Chamamos de **atlas** uma coleção de cartas cujas regiões, juntas, cobrem toda a variedade.
 
-Na figura 10, procure o ponto $p$ na região comum às duas cartas. Siga primeiro a seta $\varphi_i$ e depois, partindo novamente de $p$, siga $\varphi_j$. Você obteve dois endereços para o mesmo ponto.
+Na @fig-cartas, procure o ponto $p$ na região comum às duas cartas. Siga primeiro a seta $\varphi_i$ e depois, partindo novamente de $p$, siga $\varphi_j$. Você obteve dois endereços para o mesmo ponto.
 
 <span id="a-mudança-de-coordenadas"></span>
 
@@ -289,13 +345,16 @@ $$
 
 Primeiro recuperamos o ponto da variedade; depois calculamos suas coordenadas na outra carta.
 
-<figure id="fig-cartas" class="quarto-figure met-responsive-figure">
-  <img class="met-wide-image" src="manifoldedutech-v09/figures/f03-cartas.png" alt="Duas cartas locais levam os domínios sobrepostos a dois conjuntos de coordenadas. A mudança de coordenadas relaciona as imagens do mesmo ponto na região de sobreposição." loading="lazy">
-  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f03-cartas-mobile.png" alt="Duas cartas locais levam os domínios sobrepostos a dois conjuntos de coordenadas. A mudança de coordenadas relaciona as imagens do mesmo ponto na região de sobreposição." loading="lazy">
-  <figcaption>Figura 10: Duas cartas locais levam os domínios sobrepostos a dois conjuntos de coordenadas. A mudança de coordenadas relaciona as imagens do mesmo ponto na região de sobreposição.</figcaption>
-</figure>
+::: {#fig-cartas .met-responsive-figure}
 
-### 🌐 Um atlas da esfera
+<img class="met-wide-image" src="manifoldedutech-v09/figures/f03-cartas.png" alt="Duas cartas locais levam os domínios sobrepostos a dois conjuntos de coordenadas. A mudança de coordenadas relaciona as imagens do mesmo ponto na região de sobreposição." loading="lazy">
+<img class="met-narrow-image" src="manifoldedutech-v09/figures/f03-cartas-mobile.png" alt="Duas cartas locais levam os domínios sobrepostos a dois conjuntos de coordenadas. A mudança de coordenadas relaciona as imagens do mesmo ponto na região de sobreposição." loading="lazy">
+
+Duas cartas locais levam os domínios sobrepostos a dois conjuntos de coordenadas. A mudança de coordenadas relaciona as imagens do mesmo ponto na região de sobreposição.
+
+:::
+
+### 🌐 Projeção estereográfica {#um-atlas-da-esfera}
 
 <span id="um-atlas-da-esfera-a-projeção-estereográfica"></span>
 <span id="projetando-a-partir-do-polo-norte"></span>
@@ -309,11 +368,13 @@ O polo norte fica de fora. Mas, se repetirmos a construção a partir do polo su
 <span id="explore-a-projeção-estereográfica"></span>
 <span id="fig-projecao"></span>
 
-**Antes de mover o controle**, tente prever onde ficará a imagem de um ponto no equador. O ângulo é medido a partir do polo norte. Na figura, vemos a esfera de lado e o plano equatorial aparece como uma reta.
+::: {.callout-tip title="Antes de mover o controle"}
+Tente prever onde ficará a imagem de um ponto no equador. O ângulo é medido a partir do polo norte. Na figura, vemos a esfera de lado e o plano equatorial aparece como uma reta.
 
 1. Comece em **90°**. O ponto azul já está no plano equatorial. Sua imagem laranja coincide com ele, a uma unidade do centro.
 2. Aumente até **180°**. A reta passa pelos dois polos. Onde ela atravessa o plano equatorial?
 3. Volte a **60°** e depois diminua para **30°**. Acompanhe o número indicado por $u$, a coordenada da imagem no plano. Quando o ponto laranja sai da janela, o valor continua disponível no painel.
+:::
 
 ```{ojs}
 //| echo: false
@@ -481,10 +542,13 @@ A mudança de coordenadas não desloca o ponto: apenas traduz sua descrição. D
 
 A perspectiva desenvolvida por Bernhard Riemann em sua conferência de 1854 ajudou a ampliar a geometria para além dos espaços tridimensionais habituais [@riemann1867].
 
-<figure id="fig-riemann" class="quarto-figure met-portrait">
-  <img src="manifoldedutech-v09/figures/riemann-1863.jpeg" alt="Retrato histórico de Bernhard Riemann, de 1863" loading="lazy">
-  <figcaption>Figura 11: Bernhard Riemann (1826–1866), retrato de 1863. <a href="https://commons.wikimedia.org/wiki/File:Georg_Friedrich_Bernhard_Riemann.jpeg">Wikimedia Commons</a> — domínio público.</figcaption>
-</figure>
+::: {#fig-riemann .met-portrait}
+
+<img src="manifoldedutech-v09/figures/riemann-1863.jpeg" alt="Retrato histórico de Bernhard Riemann, de 1863" loading="lazy">
+
+Bernhard Riemann (1826–1866), retrato de 1863. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Georg_Friedrich_Bernhard_Riemann.jpeg) — domínio público.
+
+:::
 
 Uma variedade pode descrever todos os estados possíveis de um sistema. Na superfície de uma esfera, um ponto representa uma posição. Em outros problemas, um ponto pode representar um evento, a configuração de um braço ou até uma fotografia.
 
@@ -499,11 +563,14 @@ As duas cartas estereográficas da seção 4 formam um atlas suave mínimo. A f�
 
 As velocidades das curvas que passam por um ponto da superfície pertencem ao **plano tangente** naquele ponto. Em uma variedade de dimensão qualquer, falamos em **espaço tangente**. Uma **métrica riemanniana** atribui a cada espaço tangente um produto interno que varia suavemente com o ponto. Com ele podemos calcular comprimentos de vetores e ângulos entre vetores não nulos.
 
-<figure id="fig-tangente" class="quarto-figure met-responsive-figure">
-  <img class="met-wide-image" src="manifoldedutech-v09/figures/f17-tangente.png" alt="Uma superfície curva e o plano tangente no ponto de contato; ao lado, dois vetores tangentes com um ângulo marcado." loading="lazy">
-  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f17-tangente-mobile.png" alt="Uma superfície curva e o plano tangente no ponto de contato; ao lado, dois vetores tangentes com um ângulo marcado." loading="lazy">
-  <figcaption>Figura 12: O plano tangente aproxima a superfície perto de um ponto. A métrica fornece comprimentos e ângulos entre as direções tangentes. A existência de coordenadas planas não torna a superfície metricamente plana.</figcaption>
-</figure>
+::: {#fig-tangente .met-responsive-figure}
+
+<img class="met-wide-image" src="manifoldedutech-v09/figures/f17-tangente.png" alt="Uma superfície curva e o plano tangente no ponto de contato; ao lado, dois vetores tangentes com um ângulo marcado." loading="lazy">
+<img class="met-narrow-image" src="manifoldedutech-v09/figures/f17-tangente-mobile.png" alt="Uma superfície curva e o plano tangente no ponto de contato; ao lado, dois vetores tangentes com um ângulo marcado." loading="lazy">
+
+O plano tangente aproxima a superfície perto de um ponto. A métrica fornece comprimentos e ângulos entre as direções tangentes. A existência de coordenadas planas não torna a superfície metricamente plana.
+
+:::
 
 Assim podemos fazer cálculo e estudar a geometria de espaços curvos [@lee2013; @lee2018].
 
@@ -514,11 +581,39 @@ Na relatividade, o espaço-tempo tem uma **métrica lorentziana**, um tipo de m�
 
 <span id="relatividade-geral"></span>
 
-A variedade é o **espaço-tempo**, de dimensão quatro. Cada ponto representa um **evento**, como um flash que dispara a bordo de um trem. Para localizar o flash, usamos três coordenadas de posição e uma de tempo. A pessoa no trem e a pessoa na estação podem atribuir coordenadas diferentes ao mesmo evento.
+A variedade da relatividade é o **espaço-tempo**, de quatro dimensões. Cada ponto representa um **evento**. Para localizar um flash a bordo de um trem, por exemplo, usamos três coordenadas de posição e uma de tempo. Pessoas no trem e na estação podem atribuir coordenadas diferentes ao mesmo evento.
 
-O desenho mostra apenas a posição ao longo dos trilhos e o tempo. A linha do trem reúne seus eventos sucessivos. O flash é um ponto nessa linha. O exemplo pertence à relatividade especial quando desprezamos a gravidade e consideramos o trem em movimento retilíneo uniforme. Na relatividade geral, cada evento continua sendo um ponto do espaço-tempo e pode ser localizado por quatro coordenadas locais, inclusive quando a geometria é curva.
+A **métrica lorentziana** dá significado físico a essas coordenadas. Em cada evento, ela distingue três tipos de direção. As **temporais** são as possíveis direções da trajetória de um corpo com massa. As **luminosas** são as direções locais de propagação da luz no vácuo. As **espaciais** ficam fora do cone de luz e não podem ser seguidas por um corpo ou sinal causal. A mesma métrica determina o **tempo próprio**, que é o intervalo medido por um relógio ao longo de sua própria trajetória.
+
+Na **relatividade especial**, a geometria do espaço-tempo é plana. O exemplo do trem em movimento uniforme, sem efeitos gravitacionais, pode ser descrito nessa geometria [@carroll1997]. Na **relatividade geral**, o espaço-tempo pode ter curvatura. As direções locais continuam classificadas pelo cone de luz, mas seus efeitos acumulados ao longo de trajetórias podem revelar a curvatura.
 
 ![O flash é um ponto na trajetória do trem no espaço-tempo. O desenho omite as duas coordenadas espaciais transversais aos trilhos.](manifoldedutech-v09/figures/aplicacao-espaco-tempo.png){#fig-aplicacao-espaco-tempo width="85%" fig-alt="Diagrama com posição na horizontal e tempo na vertical. Uma linha inclinada indica a trajetória do trem. Um ponto sobre ela marca o evento do flash."}
+
+![Cone de luz em um evento, com uma dimensão espacial desenhada. As direções temporais ficam no interior, as luminosas na fronteira e as espaciais no exterior. Os eixos $x$ e $ct$ têm a mesma unidade.](manifoldedutech-v09/figures/encerramento-cone-luz.png){#fig-cone-luz width="100%" fig-alt="Dois triângulos opostos formam o cone futuro e passado no plano x e ct. Três setas saem do evento: a temporal aponta para dentro, a luminosa segue uma fronteira e a espacial aponta para fora."}
+
+Imagine agora duas cápsulas muito próximas, lado a lado à mesma altura, inicialmente em repouso uma em relação à outra e liberadas perto da Terra. Desprezando o ar e aproximando a Terra por uma esfera, cada cápsula cai em direção ao centro do planeta. Como essas direções diferem ligeiramente, a separação lateral diminui. A **aceleração relativa** entre elas é um efeito de maré. Na relatividade geral, essa aceleração entre trajetórias próximas de queda livre reflete a curvatura do espaço-tempo [@carroll1997]. Veja a @fig-capsulas-queda.
+
+![Duas cápsulas em queda livre, soltas da mesma altura e inicialmente em repouso relativo. As trajetórias convergem em direção ao centro da Terra. A separação lateral diminui, como mostram os segmentos tracejados. Esquema fora de escala.](manifoldedutech-v09/figures/encerramento-capsulas.png){#fig-capsulas-queda width="100%" fig-alt="Duas cápsulas partem lado a lado no topo de duas trajetórias. Setas indicam movimento para baixo e para dentro, na direção do centro da Terra. Um segmento tracejado inferior é menor que o segmento inicial."}
+
+::: {.callout-tip collapse="true" appearance="simple"}
+## 🔎 Aprofundamento — a métrica lorentziana
+
+Uma **métrica lorentziana** é uma métrica semi-riemanniana que atribui, a cada espaço tangente $T_pM$, uma forma bilinear simétrica e não degenerada $g_p$. Essa forma varia suavemente com $p$. Em quatro dimensões, adotamos a assinatura $(-,+,+,+)$.
+
+| Vetor tangente não nulo $v$ | Valor de $g_p(v,v)$ | Posição em relação ao cone |
+|---|:---:|---|
+| Temporal | $<0$ | Interior |
+| Nulo ou luminoso | $=0$ | Fronteira |
+| Espacial | $>0$ | Exterior |
+
+Ao longo da trajetória temporal $\gamma(\lambda)$ de um relógio, o incremento de tempo próprio é dado por
+
+$$
+d\tau=\frac{1}{c}\sqrt{-g_{\gamma(\lambda)}(\dot{\gamma},\dot{\gamma})}\,d\lambda,
+$$
+
+com a trajetória parametrizada para o futuro, $\lambda$ crescente e a métrica em unidades de comprimento ao quadrado. Vetores luminosos são não nulos, embora $g_p(v,v)=0$ para eles [@carroll1997].
+:::
 
 ### Robótica {#aplicacao-robotica}
 
@@ -544,13 +639,45 @@ Na figura, um ponto do desenho plano corresponde a um ponto da superfície. Para
 
 <span id="ciência-de-dados-e-inteligência-artificial"></span>
 
-Imagine fotografar um objeto assimétrico numa plataforma giratória, com câmera e iluminação fixas. Cada ponto no **espaço de imagens** representa **uma fotografia inteira**. Uma foto em tons de cinza de $100\times100$ pixels é descrita por 10 mil intensidades, portanto esse espaço tem 10 mil coordenadas.
+Imagine um objeto assimétrico sobre uma plataforma giratória. Mantemos a câmera e a iluminação fixas e tiramos uma foto a cada orientação. Uma imagem de $100\times 100$ pixels em tons de cinza pode ser escrita como um vetor de $10\,000$ intensidades, lendo os pixels linha por linha. Cada ponto de $\mathbb{R}^{10\,000}$ representa uma fotografia inteira, e cada coordenada do vetor representa a intensidade de um pixel. Os valores admissíveis de intensidade ocupam apenas parte desse espaço.
 
-Ainda assim, basta o ângulo da plataforma para gerar uma fotografia no experimento idealizado. Se a imagem variar suavemente, com velocidade de variação diferente de zero, e cada ângulo de uma volta produzir uma imagem distinta, esse conjunto forma uma **curva fechada de dimensão um** no espaço de imagens. Essa curva é a variedade do exemplo. Métodos como o Isomap procuram recuperar uma estrutura de baixa dimensão a partir das relações entre fotografias vizinhas. Simetrias podem fazer ângulos distintos produzirem a mesma imagem, e mudanças de iluminação ou ruído podem afastar as fotos da curva ideal.
+No modelo idealizado, basta informar o ângulo da plataforma para gerar a fotografia. Uma volta completa retorna à orientação inicial. Se as imagens variarem suavemente, com velocidade não nula, e orientações distintas produzirem imagens distintas, elas formam uma **curva fechada de dimensão intrínseca um** no espaço de imagens. A @fig-aplicacao-imagens-rotacao acompanha esse caminho da plataforma até a curva.
 
-![Cada fotografia inteira corresponde a um ponto da curva. A volta completa da plataforma leva de volta à imagem inicial. O desenho da curva é esquemático.](manifoldedutech-v09/figures/aplicacao-imagens-rotacao.png){#fig-aplicacao-imagens-rotacao width="95%" fig-alt="Três fotografias do mesmo objeto, em ângulos diferentes, estão ligadas por setas a três pontos de uma curva fechada esquemática no espaço de imagens."}
+::::: {.callout-note title="💡 Ideia fundamental"}
+:::: {.met-dimensoes}
+<div><strong>Dimensão ambiente</strong><span>10.000</span>Uma intensidade por pixel para representar qualquer fotografia desse tamanho.</div>
+<div><strong>Dimensão intrínseca</strong><span>1</span>Um ângulo para gerar as fotografias do experimento idealizado.</div>
+::::
+:::::
 
-Essas ideias atravessam vários campos do conhecimento [@carroll1997; @lynchpark2017; @tenenbaum2000]. Um conceito matemático criado para compreender o espaço permite descrever fenômenos muito diferentes.
+![Da plataforma giratória ao espaço de imagens. As fotografias A, B e C têm vetores de intensidades e correspondem aos pontos A, B e C na curva esquemática. Em A, $0^\circ$ e $360^\circ$ indicam a mesma orientação. O desenho plano não representa as distâncias reais em $\mathbb{R}^{10\,000}$.](manifoldedutech-v09/figures/encerramento-espaco-imagens.png){#fig-aplicacao-imagens-rotacao width="100%" fig-alt="Uma câmera fixa fotografa um objeto assimétrico sobre uma plataforma giratória. Três miniaturas em cinza são rotuladas A, B e C. Um vetor de intensidades ilustra como se representa uma foto. As mesmas letras e cores aparecem em três pontos de uma curva fechada; A indica zero graus, igual a 360 graus."}
+
+A **hipótese das variedades** sugere que, em certos problemas, dados descritos por muitas coordenadas se concentram perto de uma estrutura de dimensão bem menor. No exemplo, essa estrutura é a curva de fotografias geradas pela rotação. O **Isomap** procura recuperar uma estrutura de baixa dimensão a partir das relações de vizinhança entre os dados, estimando distâncias ao longo de um grafo de vizinhos. O resultado depende da amostragem e de quão bem essas vizinhanças representam a geometria dos dados [@tenenbaum2000].
+
+::: {.callout-tip collapse="true" appearance="simple"}
+## 🔎 Aprofundamento — a variedade no espaço de imagens
+
+No modelo idealizado, consideramos intensidades contínuas e a aplicação
+
+$$
+F:S^1\longrightarrow\mathbb{R}^{10\,000},\qquad
+\theta\longmapsto F(\theta),
+$$
+
+em que $\theta$ é um ângulo considerado módulo $2\pi$. Se $F$ for suave, injetiva e seu diferencial for não nulo em todos os pontos, então $F$ é uma imersão injetiva. Como $S^1$ é compacto e o espaço de imagens é Hausdorff, $F$ é também um homeomorfismo sobre a imagem. Logo, $F$ é um **mergulho suave** e sua imagem é difeomorfa a $S^1$.
+
+Fotos digitais reais são amostradas e têm intensidades quantizadas. O modelo contínuo distingue a estrutura ideal dessa coleção discreta. Simetrias podem fazer ângulos distintos produzirem a mesma imagem. Oclusões podem mudar quais partes do objeto aparecem, e ruído ou mudanças na iluminação podem afastar os dados da curva prevista.
+:::
+
+::: {.callout-important title="🌐 A universalidade da Matemática"}
+O espaço-tempo da relatividade, as configurações de um robô, as superfícies da computação gráfica e os espaços de imagens estudados pela inteligência artificial são objetos de naturezas muito diferentes.
+
+Entretanto, todos podem, em condições apropriadas, ser estudados por meio de uma mesma estrutura matemática: a variedade.
+
+**Essa é uma das grandes forças da Matemática: sua capacidade de identificar estruturas comuns em fenômenos aparentemente distintos.**
+
+A abstração permite construir teorias que ultrapassam o contexto em que nasceram, estabelecendo conexões entre diferentes campos do conhecimento [@carroll1997; @lynchpark2017; @tenenbaum2000].
+:::
 
 ## 💡 6. Por que ManifoldEduTech?
 
@@ -560,55 +687,114 @@ Essas ideias atravessam vários campos do conhecimento [@carroll1997; @lynchpark
 
 O nome **ManifoldEduTech** combina três elementos:
 
-- **Manifold:** a Matemática, suas estruturas e múltiplas perspectivas.
-- **Edu:** a Educação, entendida como construção de conhecimento e desenvolvimento de autonomia intelectual.
-- **Tech:** a Computação e a Tecnologia, instrumentos de investigação, criação e aprendizagem.
+- **Manifold:** a variedade matemática como inspiração para compreender estruturas complexas por meio de diferentes descrições locais e das conexões entre elas.
+- **Edu:** a Educação como construção do conhecimento, desenvolvimento do pensamento crítico, da criatividade e da autonomia intelectual.
+- **Tech:** a Computação e a Tecnologia como instrumentos de investigação, experimentação, criação e aprendizagem.
 
-A escolha de *manifold* vai além da homenagem a um conceito geométrico. Um objeto pode ser compreendido em diferentes sistemas de coordenadas. O conhecimento também pode ser explorado sob diferentes perspectivas.
+### 🔗 Diferentes representações do conhecimento {#representacoes-do-conhecimento}
 
-A **função exponencial**, por exemplo, aparece em modelos de crescimento, no estudo de limites, nas derivadas, nas séries de potências e nas equações diferenciais. Cada abordagem ilumina propriedades diferentes da mesma função. A figura 13 reúne esses caminhos.
+Em uma variedade, podemos mudar as coordenadas e continuar descrevendo o mesmo ponto. Na educação, essa ideia inspira uma pergunta parecida: o que permanece quando passamos de um gráfico para uma fórmula ou para uma simulação? Comparar as representações ajuda o estudante a reconhecer as relações que elas têm em comum.
 
-<figure id="fig-atlas-conhecimento" class="quarto-figure met-responsive-figure">
-  <img class="met-wide-image" src="manifoldedutech-v09/figures/f06-atlas-conhecimento.png" alt="Rede conceitual em torno da função exponencial, exemplo de diferentes perspectivas conectadas." loading="lazy">
-  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f06-atlas-conhecimento-mobile.png" alt="Rede conceitual em torno da função exponencial, exemplo de diferentes perspectivas conectadas." loading="lazy">
-  <figcaption>Figura 13: Rede conceitual em torno da função exponencial, exemplo de diferentes perspectivas conectadas.</figcaption>
-</figure>
+A **função exponencial**, por exemplo, aparece em modelos de crescimento, no estudo de limites, nas derivadas, nas séries de potências e nas equações diferenciais. Cada abordagem ilumina propriedades diferentes da mesma função. A @fig-atlas-conhecimento reúne esses caminhos.
+
+:::::: {#fig-atlas-conhecimento .met-exp-figure}
+
+<div class="met-exp-origin">Função exponencial</div>
+
+:::: {.met-exp-center}
+$f(x)=e^x$
+::::
+
+::::: {.met-exp-branches}
+
+:::: {.met-exp-card}
+**Limites**
+
+$\displaystyle e^x=\lim_{n\to\infty}\left(1+\frac{x}{n}\right)^n$
+::::
+
+:::: {.met-exp-card}
+**Derivadas**
+
+$\left(e^x\right)'=e^x$
+::::
+
+:::: {.met-exp-card}
+**Séries de potências**
+
+$\displaystyle e^x=\sum_{k=0}^{\infty}\frac{x^k}{k!}$
+::::
+
+:::: {.met-exp-card}
+**Equações diferenciais**
+
+$f'=f$ e $f(0)=1$
+::::
+
+:::: {.met-exp-card .met-exp-numeric}
+**Computação numérica**
+
+As somas parciais aproximam valores de $e^x$ em um intervalo. Um gráfico permite comparar a aproximação com a função.
+::::
+
+:::::
+
+Cinco maneiras de estudar a mesma função exponencial. As quatro primeiras ligam definições e propriedades analíticas; a última leva a aproximações e visualizações.
+
+::::::
 
 Imagine agora que você puxe uma mala por uma alça inclinada. A mala se desloca na horizontal. Que parte da força contribui para o trabalho realizado ao longo desse deslocamento?
 
-O **produto escalar** da força constante pelo deslocamento fornece esse trabalho. Geometricamente, projetamos a força na direção do movimento e multiplicamos a componente obtida pela distância percorrida. Em coordenadas cartesianas ortonormais, obtemos o mesmo número multiplicando as componentes correspondentes dos dois vetores e somando os resultados. A figura 14 relaciona essas leituras com outras aplicações do produto escalar.
+![A força constante $\vec F$ forma um ângulo $\theta$ com o deslocamento horizontal $\vec d$. A componente $F_x=\|\vec F\|\cos\theta$ na direção do movimento é a que contribui para o trabalho $W=\vec F\cdot\vec d$.](manifoldedutech-v09/figures/encerramento-mala-trabalho.png){#fig-mala-trabalho width="100%" fig-alt="Uma mala sobre o chão é puxada por uma força inclinada em azul. Uma seta verde horizontal representa o deslocamento. Um arco marca o ângulo e uma seta laranja mostra a componente horizontal da força. O trabalho é o produto escalar entre força e deslocamento."}
 
-<figure id="fig-produto-escalar" class="quarto-figure met-responsive-figure">
-  <img class="met-wide-image" src="manifoldedutech-v09/figures/f18-produto-escalar.png" alt="Rede que conecta o produto escalar à geometria, álgebra, física e computação." loading="lazy">
-  <img class="met-narrow-image" src="manifoldedutech-v09/figures/f18-produto-escalar-mobile.png" alt="Rede que conecta o produto escalar à geometria, álgebra, física e computação." loading="lazy">
-  <figcaption>Figura 14: O produto escalar liga perspectivas matemáticas e aplicações distintas. A rede não impõe um único percurso de aprendizagem.</figcaption>
-</figure>
+O **produto escalar** da força constante pelo deslocamento fornece esse trabalho. Na @fig-mala-trabalho, a projeção da força na direção do movimento é multiplicada pela distância percorrida:
+
+$$
+W=\vec F\cdot\vec d
+  =\|\vec F\|\,\|\vec d\|\cos\theta
+  =F_x\,\|\vec d\|.
+$$
+
+Em coordenadas cartesianas ortonormais, o mesmo número é a soma dos produtos das componentes correspondentes. Na computação, a **similaridade por cosseno** usa o produto escalar normalizado entre dois vetores não nulos, $(\mathbf u\cdot\mathbf v)/(\|\mathbf u\|\,\|\mathbf v\|)$. Ela compara a orientação dos vetores, como quando eles representam dois textos. A @fig-produto-escalar relaciona essas leituras com outras aplicações.
+
+::: {#fig-produto-escalar .met-responsive-figure}
+
+<img class="met-wide-image" src="manifoldedutech-v09/figures/f18-produto-escalar.png" alt="Rede que conecta o produto escalar à geometria, álgebra, física e computação." loading="lazy">
+<img class="met-narrow-image" src="manifoldedutech-v09/figures/f18-produto-escalar-mobile.png" alt="Rede que conecta o produto escalar à geometria, álgebra, física e computação." loading="lazy">
+
+O produto escalar liga perspectivas matemáticas e aplicações distintas. A rede não impõe um único percurso de aprendizagem.
+
+:::
 
 ::: {.callout-tip appearance="simple" title="Atlas do Conhecimento"}
 
-Essa analogia inspira o **Atlas do Conhecimento da ManifoldEduTech**, proposta em desenvolvimento para organizar conceitos de matemática e computação como uma rede de relações. Não afirmamos que o conhecimento seja literalmente uma variedade matemática; interessa-nos a possibilidade de construir diferentes percursos de aprendizagem e conectar as descrições entre si.
+Essa analogia inspira o **Atlas do Conhecimento da ManifoldEduTech**, proposta em desenvolvimento para organizar conceitos de matemática e computação como uma rede de relações. A analogia inspira diferentes percursos de aprendizagem e a conexão entre suas descrições. Ela não estabelece uma equivalência matemática formal entre a organização do conhecimento e uma variedade.
 
 :::
 
-Respeitar os pré-requisitos não significa organizar toda aprendizagem em uma única sequência linear. Podemos voltar a um conceito sob uma nova perspectiva, descobrir conexões e ampliar sua compreensão.
+::: {.callout-important title="🎓 Nossa concepção de Educação"}
+A Matemática não se reduz à resolução de problemas. Aprender Matemática significa também formular perguntas, construir conceitos, reconhecer estruturas, investigar relações, elaborar conjecturas e demonstrar resultados.
 
-A resolução de problemas é parte importante da Matemática, mas não é toda a Matemática. Também queremos formar a capacidade de perguntar, criar conceitos, investigar estruturas, elaborar conjecturas, demonstrar resultados e compreender suas relações.
+A tecnologia amplia essas possibilidades, permitindo visualizar, experimentar, programar, simular e investigar.
 
-A tecnologia, nesse projeto, não é apenas uma forma de transmitir aulas: é um instrumento para visualizar, experimentar, programar, simular e investigar.
+**Respeitar os pré-requisitos não significa restringir a aprendizagem a um único percurso linear.**
+:::
 
 ## ✨ 7. Considerações finais
 
-::: {.callout-note appearance="simple" title="A ideia central de um atlas"}
+Partimos de uma esfera e de uma pergunta aparentemente simples: quantas coordenadas são necessárias para descrever a posição de um ponto?
 
-Voltemos à esfera do início. Três coordenadas no espaço ambiente não significam três dimensões intrínsecas. Em cada região apropriada, duas coordenadas bastam; para estudar a esfera inteira, reunimos cartas e relacionamos suas descrições nas sobreposições.
+Essa investigação nos conduziu aos conceitos de dimensão intrínseca, variedade, carta local, atlas e mudança de coordenadas.
 
-Essa é a ideia central de um atlas: compreender o objeto global por meio de descrições locais compatíveis, sem confundir o objeto com suas coordenadas.
+Descobrimos que um objeto matemático pode admitir diferentes representações e que compreender as relações entre elas é parte essencial de sua compreensão.
 
-:::
+Essa mesma perspectiva inspira nossa concepção de Educação. O conhecimento não deve ser apresentado apenas como uma sequência de conteúdos isolados, mas como uma construção na qual conceitos, teorias e aplicações se relacionam.
 
-Na educação, a pergunta que levamos dessa experiência é simples. Quando um estudante reconhece o trabalho de uma força tanto na projeção de uma seta quanto numa soma de produtos, consegue explicar por que os dois cálculos coincidem? É nessa passagem de uma representação a outra que queremos ajudá-lo.
+A Matemática fornece estruturas e linguagens. A Educação promove a compreensão e a autonomia intelectual. A Tecnologia amplia nossas possibilidades de investigação, experimentação e criação.
 
-**É esse, em essência, o significado que atribuímos ao nome ManifoldEduTech.**
+**É da integração dessas três dimensões que nasce a ManifoldEduTech.**
+
+<div class="met-assinatura" aria-label="Assinatura institucional da ManifoldEduTech"><img src="manifoldedutech-v09/figures/manifold-logo-dark.svg" alt="ManifoldEduTech" width="560" height="120" loading="lazy"><div class="met-assinatura-texto"><p class="met-assinatura-linha">Matemática · Educação · Tecnologia</p><p class="met-assinatura-lema">Do conhecimento local à compreensão global.</p></div></div>
 
 Conheça o projeto em [ManifoldEduTech](https://manifoldedutech.com.br/) e continue explorando matemática e computação no [Blog do Marcellini](https://blogdomarcellini.com.br/).
 
